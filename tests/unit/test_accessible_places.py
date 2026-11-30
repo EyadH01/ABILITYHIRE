@@ -115,7 +115,7 @@ def test_without_google_key_places_come_from_openstreetmap(monkeypatch):
         "tags": {"name": "Cafe", "wheelchair": "yes", "toilets:wheelchair": "yes", "phone": "+962 6 000 0000"},
     }]}
 
-    def fake_post(url, data, timeout):
+    def fake_post(url, data, headers, timeout):
         sent.append((url, data["data"]))
         return FakeResponse(payload)
 
@@ -146,7 +146,7 @@ def test_rehabilitation_centers_are_not_filtered_by_wheelchair_tag(monkeypatch):
     monkeypatch.delenv("GOOGLE_PLACES_API_KEY", raising=False)
     queries = []
     monkeypatch.setattr(
-        service.requests, "post", lambda url, data, timeout: queries.append(data["data"]) or FakeResponse({})
+        service.requests, "post", lambda url, data, headers, timeout: queries.append(data["data"]) or FakeResponse({})
     )
     service.find_accessible_places("rehabilitation_centers", 31.95, 35.93, 1000)
     assert '"wheelchair"' not in queries[0]
@@ -158,9 +158,22 @@ def test_street_features_query_overpass(monkeypatch):
         {"type": "node", "id": 1, "lat": 31.9, "lon": 35.9, "tags": {"highway": "elevator"}},
         {"type": "node", "id": 2, "lat": 31.9, "lon": 35.9, "tags": {"kerb": "raised"}},
     ]}
-    monkeypatch.setattr(service.requests, "post", lambda url, data, timeout: FakeResponse(payload))
+    monkeypatch.setattr(service.requests, "post", lambda url, data, headers, timeout: FakeResponse(payload))
     places = service.find_accessible_places("street_features", 31.95, 35.93, 1000)
     assert [place["features"] for place in places] == [["elevator"]]
+
+
+@pytest.mark.parametrize("category", ["clinics", "street_features"])
+def test_overpass_requests_identify_the_application(monkeypatch, category):
+    monkeypatch.delenv("GOOGLE_PLACES_API_KEY", raising=False)
+    sent_headers = []
+    monkeypatch.setattr(
+        service.requests,
+        "post",
+        lambda url, data, headers, timeout: sent_headers.append(headers) or FakeResponse({}),
+    )
+    service.find_accessible_places(category, 31.95, 35.93, 1000)
+    assert sent_headers[0]["User-Agent"] == "ABILITYHIRE/1.0 (+https://github.com/EyadH01/ABILITYHIRE)"
 
 
 def test_endpoint_returns_places(client, monkeypatch):

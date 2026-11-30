@@ -6,6 +6,7 @@ import requests
 GOOGLE_NEARBY_URL = "https://places.googleapis.com/v1/places:searchNearby"
 GOOGLE_TEXT_URL = "https://places.googleapis.com/v1/places:searchText"
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
+OVERPASS_HEADERS = {"User-Agent": "ABILITYHIRE/1.0 (+https://github.com/EyadH01/ABILITYHIRE)"}
 GOOGLE_FIELDS = "places.id,places.displayName,places.formattedAddress,places.location,places.accessibilityOptions,places.nationalPhoneNumber,places.googleMapsUri"
 MAX_RADIUS_METERS = 5000
 CACHE_SECONDS = 6 * 60 * 60
@@ -108,7 +109,12 @@ def search_osm_places(category, latitude, longitude, radius):
     around = f"(around:{radius},{latitude},{longitude})"
     accessible_only = "" if category == "rehabilitation_centers" else '["wheelchair"~"^(yes|limited)$"]'
     statements = "".join(f"{query}{accessible_only}{around};" for query in OSM_PLACE_QUERIES[category])
-    response = requests.post(OVERPASS_URL, data={"data": f"[out:json][timeout:15];({statements});out center;"}, timeout=20)
+    response = requests.post(
+        OVERPASS_URL,
+        data={"data": f"[out:json][timeout:15];({statements});out center;"},
+        headers=OVERPASS_HEADERS,
+        timeout=20,
+    )
     response.raise_for_status()
     places = []
     for element in response.json().get("elements", []):
@@ -149,7 +155,12 @@ def street_feature_of(tags):
 def search_street_features(latitude, longitude, radius):
     around = f"(around:{radius},{latitude},{longitude})"
     statements = "".join(f"{query}{around};" for query, _ in STREET_FEATURES.values())
-    response = requests.post(OVERPASS_URL, data={"data": f"[out:json][timeout:15];({statements});out center;"}, timeout=20)
+    response = requests.post(
+        OVERPASS_URL,
+        data={"data": f"[out:json][timeout:15];({statements});out center;"},
+        headers=OVERPASS_HEADERS,
+        timeout=20,
+    )
     response.raise_for_status()
     places = []
     for element in response.json().get("elements", []):
