@@ -105,6 +105,10 @@ def osm_accessibility_features(tags, category):
     return features
 
 
+def osm_address(tags):
+    return " ".join(filter(None, [tags.get("addr:street"), tags.get("addr:city")])) or None
+
+
 def search_osm_places(category, latitude, longitude, radius):
     around = f"(around:{radius},{latitude},{longitude})"
     accessible_only = "" if category == "rehabilitation_centers" else '["wheelchair"~"^(yes|limited)$"]'
@@ -124,7 +128,7 @@ def search_osm_places(category, latitude, longitude, radius):
             category=category,
             features=osm_accessibility_features(tags, category),
             phone_number=tags.get("phone"),
-            address=" ".join(filter(None, [tags.get("addr:street"), tags.get("addr:city")])) or None,
+            address=osm_address(tags),
         )
         places.append(place)
     return places

@@ -1,0 +1,510 @@
+{
+ "elements": [
+  {
+   "type": "node",
+   "id": 535400294,
+   "lat": 31.963401,
+   "lon": 35.8568498,
+   "tags": {
+    "name": "Geneva Hotel",
+    "name:en": "Geneva Hotel",
+    "stars": "4",
+    "tourism": "hotel",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1076050960,
+   "lat": 31.965633,
+   "lon": 35.8861697,
+   "tags": {
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "Al Istishari Hospital",
+    "name:ar": "المستشفى الاستشاري",
+    "name:en": "Al Istishari Hospital"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1128148805,
+   "lat": 31.952309,
+   "lon": 35.9319361,
+   "tags": {
+    "addr:housenumber": "2",
+    "amenity": "fast_food",
+    "cuisine": "middle_eastern;arab",
+    "diet:vegan": "yes",
+    "drive_through": "no",
+    "name": "هاشم",
+    "name:en": "Hashem",
+    "note": "Felafel, hummus, beans, bread, onions, leaves and tea",
+    "outdoor_seating": "yes",
+    "toilets:wheelchair": "no",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1678143324,
+   "lat": 31.7229785,
+   "lon": 35.9838645,
+   "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing",
+    "kerb": "flush"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1858598060,
+   "lat": 32.0046303,
+   "lon": 35.8749665,
+   "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Jordan University Hospital"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2109018160,
+   "lat": 31.9526005,
+   "lon": 35.9125105,
+   "tags": {
+    "amenity": "restaurant",
+    "cuisine": "italian",
+    "name": "Romero",
+    "name:en": "Romero",
+    "operator": "Romero Group",
+    "toilets:wheelchair": "no",
+    "website": "https://www.romero-jordan.com/",
+    "wheelchair": "limited"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2115393192,
+   "lat": 31.9805054,
+   "lon": 35.8383449,
+   "tags": {
+    "brand": "Carrefour",
+    "brand:wikidata": "Q217599",
+    "brand:wikipedia": "fr:Carrefour (enseigne)",
+    "name": "Carrefour",
+    "name:ar": "كارفور",
+    "name:en": "Carrefour",
+    "shop": "supermarket",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2539792315,
+   "lat": 31.9537249,
+   "lon": 35.8842041,
+   "tags": {
+    "name": "Cosmo",
+    "name:en": "Cosmo",
+    "note": "Mini-Cosmo, located on ground floor. Entrance by side street.",
+    "shop": "supermarket",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2698240009,
+   "lat": 31.9745696,
+   "lon": 35.88427,
+   "tags": {
+    "name": "Habiba",
+    "name:ar": "حبيبة",
+    "name:en": "Habiba",
+    "shop": "supermarket",
+    "wheelchair": "limited"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2807828757,
+   "lat": 31.9492835,
+   "lon": 35.9291193,
+   "tags": {
+    "addr:city": "Amman",
+    "addr:postcode": "11183",
+    "addr:street": "شارع الرينبو",
+    "amenity": "restaurant",
+    "cuisine": "regional;arabic",
+    "name": "Sufra",
+    "name:ar": "سُفرة",
+    "name:en": "Sufra",
+    "phone": "079 7000207",
+    "toilets:wheelchair": "no",
+    "website": "https://www.romero-jordan.com/sufra.html",
+    "wheelchair": "limited"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3442695596,
+   "lat": 31.9485269,
+   "lon": 35.8647107,
+   "tags": {
+    "name": "The Meat Master",
+    "shop": "butcher",
+    "toilets:wheelchair": "no",
+    "wheelchair": "limited"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9297593802,
+   "lat": 31.9535469,
+   "lon": 35.9006799,
+   "tags": {
+    "addr:city": "amman",
+    "addr:housenumber": "3",
+    "addr:street": "شارع مثقال الفايز",
+    "amenity": "hospital",
+    "ele": "0",
+    "healthcare": "dentist",
+    "healthcare:speciality": "orthodontics;dentist",
+    "image": "https://www.facebook.com/Dr.TareqShalan/photos/a.1683571721870933/2820753124819448",
+    "name": "DENTALINE ORTHODONTICS",
+    "phone": "0789220013",
+    "shop": "packaging",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10875971085,
+   "lat": 31.9520202,
+   "lon": 35.9288654,
+   "tags": {
+    "air_conditioning": "yes",
+    "check_date": "2023-05-07",
+    "contact:website": "https://www.hotel-philosophy.com/",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "internet_access:ssid": "Hotel Philosophy",
+    "name": "Hotel Philosophy",
+    "reservation": "yes",
+    "tourism": "hotel",
+    "wheelchair": "limited"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13758944613,
+   "lat": 31.9062215,
+   "lon": 35.9264134,
+   "tags": {
+    "access": "customers",
+    "highway": "elevator",
+    "level": "0;1",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 179095761,
+   "center": {
+    "lat": 31.9536821,
+    "lon": 35.9118579
+   },
+   "nodes": [
+    1894348128,
+    1894348126,
+    1894348120,
+    1894348122,
+    1894348121,
+    1894348123,
+    1894348124,
+    1894348125,
+    1894348128
+   ],
+   "tags": {
+    "addr:housenumber": "82",
+    "addr:street": "شارع الكلية العلمية الإسلامية",
+    "amenity": "hospital",
+    "building": "hospital",
+    "healthcare": "hospital",
+    "name": "مستشفى عمان",
+    "name:en": "Amman Hospital"
+   }
+  },
+  {
+   "type": "way",
+   "id": 199813527,
+   "center": {
+    "lat": 31.9804052,
+    "lon": 35.83775
+   },
+   "nodes": [
+    2098099084,
+    2098098798,
+    9137412196,
+    9137225220,
+    2098098607,
+    9137412195,
+    2098098880,
+    9137225221,
+    9137190513,
+    9137190514,
+    9137190515,
+    9137225230,
+    2098099084
+   ],
+   "tags": {
+    "addr:city": "amman",
+    "addr:street": "King Abdullah Bin Al-Hussein II",
+    "building": "retail",
+    "building:levels": "7",
+    "level": "6",
+    "name": "سيتي مول",
+    "name:ar": "سيتي مول",
+    "name:en": "City Mall",
+    "shop": "mall",
+    "smoking": "no",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 200921049,
+   "center": {
+    "lat": 31.9605509,
+    "lon": 35.8997313
+   },
+   "nodes": [
+    2108823015,
+    9124151644,
+    9124151643,
+    2108822897,
+    2108822880,
+    2108822892,
+    2108822862,
+    2108822856,
+    2108822998,
+    6456350712,
+    2108823068,
+    9124151647,
+    2108823075,
+    9124151646,
+    2108823079,
+    2108823077,
+    9124151645,
+    2108823074,
+    2108823015
+   ],
+   "tags": {
+    "amenity": "hospital",
+    "contact:email": "public.relations@jordan-hospital.com",
+    "contact:fax": "+96265607575",
+    "contact:phone": "+96265608080",
+    "contact:website": "http://www.jordan-hospital.com/",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "مستشفى الأردن",
+    "name:ar": "مستشفى الأردن",
+    "name:en": "Jordan Hospital"
+   }
+  },
+  {
+   "type": "way",
+   "id": 200945992,
+   "center": {
+    "lat": 31.9558349,
+    "lon": 35.9096878
+   },
+   "nodes": [
+    2109018241,
+    2109018239,
+    2109018234,
+    2109018235,
+    2109018231,
+    2109018232,
+    2109018233,
+    2109018256,
+    2109018260,
+    2109018259,
+    2109018253,
+    2109018248,
+    2109018249,
+    2109018246,
+    2109018250,
+    2109018238,
+    2109018237,
+    2109018236,
+    2109018241
+   ],
+   "tags": {
+    "addr:city": "Amman",
+    "addr:postcode": "11183",
+    "addr:street": "Hussein Bin Ali St",
+    "air_conditioning": "yes",
+    "bar": "yes",
+    "brand": "Grand Hyatt",
+    "brand:wikidata": "Q115794899",
+    "building": "yes",
+    "contact:facebook": "GrandHyattAmman",
+    "email": "amman.grand@hyatt.com",
+    "fax": "+962 6 465 1634",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Grand Hyatt Amman",
+    "name:ar": "فندق جراند حياة عمان",
+    "opening_hours": "24/7",
+    "operator": "Hyatt",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+962 6 465 1234",
+    "reservation": "yes",
+    "smoking": "no",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "https://www.hyatt.com/grand-hyatt/en-US/ammgh-grand-hyatt-amman",
+    "wheelchair": "yes",
+    "wikidata": "Q111399739"
+   }
+  },
+  {
+   "type": "way",
+   "id": 281215225,
+   "center": {
+    "lat": 31.9904554,
+    "lon": 35.8662097
+   },
+   "nodes": [
+    2851922239,
+    2851922240,
+    2851922241,
+    2851922242,
+    2851922243,
+    2851922244,
+    2851922245,
+    2851922246,
+    2851922247,
+    2851922239
+   ],
+   "tags": {
+    "building": "yes",
+    "name": "عمّان مول",
+    "name:ar": "عمّان مول",
+    "name:en": "Amman Mall",
+    "shop": "mall",
+    "wheelchair": "limited"
+   }
+  },
+  {
+   "type": "way",
+   "id": 420072717,
+   "center": {
+    "lat": 31.9636837,
+    "lon": 35.9085847
+   },
+   "nodes": [
+    4200543286,
+    9083650208,
+    4200543287,
+    9083650209,
+    8756191067,
+    8756182104,
+    4200543288,
+    9105741758,
+    9105741757,
+    9105741764,
+    4200543589,
+    9124127179,
+    5902415274,
+    5902415277,
+    9124127178,
+    9124127177,
+    9124127176,
+    4200543286
+   ],
+   "tags": {
+    "building": "yes",
+    "name": "العبدلي مول",
+    "name:en": "Al-Abdali Mall",
+    "shop": "mall",
+    "toilets:wheelchair": "yes",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 509603245,
+   "center": {
+    "lat": 31.9487029,
+    "lon": 35.931694
+   },
+   "nodes": [
+    4988058629,
+    4988058630,
+    4988058631,
+    4988058632,
+    4988058629
+   ],
+   "tags": {
+    "amenity": "cafe",
+    "building": "yes",
+    "name": "Montage Cafe",
+    "name:en": "Montage Cafe",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 688433011,
+   "center": {
+    "lat": 31.9880771,
+    "lon": 35.8663533
+   },
+   "nodes": [
+    6455610457,
+    6455610455,
+    4349057991,
+    6455610456,
+    6455610457
+   ],
+   "tags": {
+    "addr:city": "Amman",
+    "addr:housenumber": "191",
+    "addr:street": "Al-Madina Al-Munawwara Street",
+    "building": "hotel",
+    "name": "فندق الف ليلة",
+    "name:ar": "الفندق الف ليلة وليلة",
+    "name:en": "Thousand Nights Hotel",
+    "opening_hours": "24/7",
+    "stars": "5",
+    "tourism": "hotel",
+    "wheelchair": "limited"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13288923684,
+   "lat": 31.9635129,
+   "lon": 35.9081242,
+   "tags": {
+    "highway": "elevator"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13288923684,
+   "lat": 31.9635129,
+   "lon": 35.9081242,
+   "tags": {
+    "highway": "elevator"
+   }
+  }
+ ]
+}
