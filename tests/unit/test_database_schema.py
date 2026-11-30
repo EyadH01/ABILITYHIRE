@@ -28,3 +28,8 @@ def test_jobseeker_schema_has_every_column_the_application_uses():
 
 def test_jobseeker_schema_contains_no_rows():
     assert "INSERT INTO" not in read_dump(DATABASE_DIRECTORY / "abilityhire_jobseeker.sql")
+
+
+def test_dumps_use_a_collation_supported_by_mariadb_and_mysql():
+    incompatible = [path.name for path in DATABASE_DIRECTORY.glob("*.sql") if "utf8mb4_0900_ai_ci" in read_dump(path)]
+    assert incompatible == []

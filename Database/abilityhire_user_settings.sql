@@ -35,7 +35,7 @@ CREATE TABLE `user_settings` (
   CONSTRAINT `user_settings_ibfk_1` FOREIGN KEY (`seeker_id`) REFERENCES `jobseeker` (`seekerID`) ON DELETE CASCADE,
   CONSTRAINT `user_settings_ibfk_2` FOREIGN KEY (`publisher_id`) REFERENCES `jobpublisher` (`PublisherID`) ON DELETE CASCADE,
   CONSTRAINT `chk_user_type` CHECK ((((`seeker_id` is not null) and (`publisher_id` is null)) or ((`seeker_id` is null) and (`publisher_id` is not null))))
-) ENGINE=InnoDB AUTO_INCREMENT=53 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=53 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --

@@ -30,7 +30,7 @@ CREATE TABLE `applyto` (
   KEY `fk_applyto_job` (`jobid`),
   CONSTRAINT `fk_applyto_job` FOREIGN KEY (`jobid`) REFERENCES `job` (`JobID`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `fk_applyto_seeker` FOREIGN KEY (`seekerid`) REFERENCES `jobseeker` (`seekerID`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --

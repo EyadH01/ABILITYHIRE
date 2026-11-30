@@ -39,7 +39,7 @@ CREATE TABLE `notifications` (
   CONSTRAINT `fk_notifications_receiver` FOREIGN KEY (`receiver_id`) REFERENCES `jobpublisher` (`PublisherID`) ON DELETE CASCADE,
   CONSTRAINT `fk_notifications_sender` FOREIGN KEY (`sender_id`) REFERENCES `jobseeker` (`seekerID`) ON DELETE CASCADE,
   CONSTRAINT `notifications_chk_1` CHECK ((`status` in (_utf8mb4'read',_utf8mb4'unread')))
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
