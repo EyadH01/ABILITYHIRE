@@ -45,7 +45,7 @@ flowchart LR
 
 ## Getting started
 
-**Prerequisites:** Python 3.11, MySQL 8
+**Prerequisites:** Python 3.11, MySQL 8 or MariaDB 10.11
 
 ```bash
 git clone https://github.com/EyadH01/ABILITYHIRE.git
@@ -53,10 +53,13 @@ cd ABILITYHIRE
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env              # set SECRET_KEY and MySQL credentials
-mysql -u root -p -e "CREATE DATABASE abilityhire"
-for f in Database/*.sql; do mysql -u root -p abilityhire < "$f"; done
+./scripts/setup_local_database.sh abilityhire -u root -p
 python main.py                    # http://127.0.0.1:5000
 ```
+
+`scripts/setup_local_database.sh` creates the database and imports every file in `Database/`. It stops if the database already exists. Options after the database name go to the `mysql` client.
+
+If `python main.py` reports a missing `libmysqlclient`, install `libmariadb-dev` (MariaDB) or `libmysqlclient-dev` (MySQL), then rebuild the driver: `pip install --force-reinstall --no-cache-dir --no-binary mysqlclient mysqlclient==2.2.7`.
 
 | Variable | Description |
 |---|---|
@@ -102,6 +105,7 @@ website/
   static/         CSS, JS, images
 accessibility_map/  standalone map page
 Database/           MySQL table dumps
+scripts/            local database setup
 tests/              Playwright e2e test, unit tests in tests/unit
 ```
 
