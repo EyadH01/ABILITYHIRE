@@ -1,0 +1,126 @@
+import os
+import time
+
+import requests
+
+GOOGLE_NEARBY_URL = "https://places.googleapis.com/v1/places:searchNearby"
+GOOGLE_TEXT_URL = "https://places.googleapis.com/v1/places:searchText"
+OVERPASS_URL = "https://overpass-api.de/api/interpreter"
+GOOGLE_FIELDS = "places.id,places.displayName,places.formattedAddress,places.location,places.accessibilityOptions,places.nationalPhoneNumber,places.googleMapsUri"
+MAX_RADIUS_METERS = 5000
+CACHE_SECONDS = 6 * 60 * 60
+
+PLACE_CATEGORIES = {
+    "restaurants": {"types": ["restaurant", "cafe"]},
+    "hotels": {"types": ["hotel", "lodging"]},
+    "shops": {"types": ["shopping_mall", "supermarket", "store"]},
+    "clinics": {"types": ["doctor", "hospital", "physiotherapist"]},
+    "rehabilitation_centers": {"text": "rehabilitation center for people with disabilities"},
+}
+
+STREET_FEATURES = {
+    "elevator": ('node["highway"="elevator"]', lambda tags: tags.get("highway") == "elevator"),
+    "ramp": ('way["ramp:wheelchair"="yes"]', lambda tags: tags.get("ramp:wheelchair") == "yes"),
+    "accessible_toilet": ('node["toilets:wheelchair"="yes"]', lambda tags: tags.get("toilets:wheelchair") == "yes"),
+    "lowered_kerb": ('node["kerb"~"^(lowered|flush)$"]', lambda tags: tags.get("kerb") in {"lowered", "flush"}),
+    "accessible_parking": (
+        'node["amenity"="parking_space"]["parking_space"="disabled"]',
+        lambda tags: tags.get("parking_space") == "disabled",
+    ),
+}
+
+ACCESSIBILITY_LABELS = {
+    "wheelchairAccessibleEntrance": "wheelchair_entrance",
+    "wheelchairAccessibleRestroom": "wheelchair_restroom",
+    "wheelchairAccessibleSeating": "wheelchair_seating",
+    "wheelchairAccessibleParking": "wheelchair_parking",
+}
+
+_cache: dict[tuple, tuple[float, list[dict]]] = {}
+
+
+def _cached(key, fetch):
+    hit = _cache.get(key)
+    if hit and time.time() - hit[0] < CACHE_SECONDS:
+        return hit[1]
+    result = fetch()
+    _cache[key] = (time.time(), result)
+    return result
+
+
+def parse_google_place(place, category):
+    options = place.get("accessibilityOptions", {})
+    features = [label for field, label in ACCESSIBILITY_LABELS.items() if options.get(field)]
+    location = place.get("location", {})
+    return {
+        "source": "google",
+        "id": place.get("id"),
+        "name": place.get("displayName", {}).get("text"),
+        "category": category,
+        "address": place.get("formattedAddress"),
+        "phone_number": place.get("nationalPhoneNumber"),
+        "latitude": location.get("latitude"),
+        "longitude": location.get("longitude"),
+        "features": features,
+        "google_maps_url": place.get("googleMapsUri"),
+    }
+
+
+def parse_osm_element(element, feature):
+    latitude = element.get("lat", element.get("center", {}).get("lat"))
+    longitude = element.get("lon", element.get("center", {}).get("lon"))
+    return {
+        "source": "openstreetmap",
+        "id": f"osm-{element['type']}-{element['id']}",
+        "name": element.get("tags", {}).get("name"),
+        "category": "street_features",
+        "address": None,
+        "phone_number": None,
+        "latitude": latitude,
+        "longitude": longitude,
+        "features": [feature],
+        "google_maps_url": None,
+    }
+
+
+def search_google_places(category, latitude, longitude, radius, language):
+    api_key = os.environ.get("GOOGLE_PLACES_API_KEY")
+    if not api_key:
+        raise RuntimeError("GOOGLE_PLACES_API_KEY is not set")
+    config = PLACE_CATEGORIES[category]
+    circle = {"circle": {"center": {"latitude": latitude, "longitude": longitude}, "radius": radius}}
+    headers = {"X-Goog-Api-Key": api_key, "X-Goog-FieldMask": GOOGLE_FIELDS}
+    if "types" in config:
+        body = {"includedTypes": config["types"], "maxResultCount": 20, "locationRestriction": circle, "languageCode": language}
+        url = GOOGLE_NEARBY_URL
+    else:
+        body = {"textQuery": config["text"], "pageSize": 20, "locationBias": circle, "languageCode": language}
+        url = GOOGLE_TEXT_URL
+    response = requests.post(url, json=body, headers=headers, timeout=10)
+    response.raise_for_status()
+    return [parse_google_place(place, category) for place in response.json().get("places", [])]
+
+
+def street_feature_of(tags):
+    return next((name for name, (_, matches) in STREET_FEATURES.items() if matches(tags)), None)
+
+
+def search_street_features(latitude, longitude, radius):
+    around = f"(around:{radius},{latitude},{longitude})"
+    statements = "".join(f"{query}{around};" for query, _ in STREET_FEATURES.values())
+    response = requests.post(OVERPASS_URL, data={"data": f"[out:json][timeout:15];({statements});out center;"}, timeout=20)
+    response.raise_for_status()
+    places = []
+    for element in response.json().get("elements", []):
+        feature = street_feature_of(element.get("tags", {}))
+        if feature:
+            places.append(parse_osm_element(element, feature))
+    return places
+
+
+def find_accessible_places(category, latitude, longitude, radius, language="en"):
+    radius = min(radius, MAX_RADIUS_METERS)
+    key = (category, round(latitude, 3), round(longitude, 3), radius, language)
+    if category == "street_features":
+        return _cached(key, lambda: search_street_features(latitude, longitude, radius))
+    return _cached(key, lambda: search_google_places(category, latitude, longitude, radius, language))

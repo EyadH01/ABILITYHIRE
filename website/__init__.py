@@ -60,9 +60,11 @@ def create_app():
 
     from .auth import auth
     from .views import views
+    from .accessible_places import accessible_places
 
     app.register_blueprint(auth)
     app.register_blueprint(views)
+    app.register_blueprint(accessible_places)
 
     # Add health check endpoint
     @app.route('/health')
