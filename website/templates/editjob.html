@@ -312,7 +312,7 @@
 
     <div class="form-group">
         <label for="salary">Salary (USD)</label>
-        <input type="number" id="salary" name="salary" value="{{ job.salary }}" required>
+        <input type="number" id="salary" name="salary" value="{{ job.salary | int if job.salary == job.salary | int else job.salary }}" required>
     </div>
 
     <div class="form-group">
