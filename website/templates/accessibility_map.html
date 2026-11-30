@@ -117,6 +117,7 @@
 
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAtdrNZT1dNgQLDT6wy_ZZsLil795tupKw&libraries=places&callback=initMap" async defer></script>
 <script src="https://unpkg.com/@googlemaps/markerclustererplus/dist/index.min.js"></script>
+<script src="{{ url_for('static', filename='js/accessible_places_layer.js') }}"></script>
 
 <script>
     let currentLang = localStorage.getItem('abilityHireLang') || 'en';
@@ -241,6 +242,7 @@
         });
 
         loadAccessibleLocations();
+        addAccessiblePlacesLayer(map, () => currentLang);
 
         // Setup locate button to get user location
         document.getElementById('locate-btn').addEventListener('click', () => {
