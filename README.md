@@ -21,6 +21,7 @@ Job seekers with disabilities often struggle to find employers that offer the ac
 - Publishers post, edit and delete jobs; seekers search and apply
 - Favorites list and in-app notifications with unread count
 - Accessibility map (Google Maps) backed by an `accessible_locations` API
+- Accessible places layer: restaurants, hotels, shops, clinics and rehabilitation centers with wheelchair-accessible entrances, restrooms, seating or parking (Google Places), plus ramps, elevators, accessible toilets, lowered kerbs and disabled parking (OpenStreetMap)
 - English and Arabic UI with RTL support (Flask-Babel)
 - Per-user settings and a training page for new users
 
@@ -62,8 +63,16 @@ python main.py                    # http://127.0.0.1:5000
 | `SECRET_KEY` | Flask session key |
 | `MYSQL_HOST`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DB` | Local MySQL connection |
 | `DATABASE_URL` | Optional. Overrides the MySQL settings in production |
+| `GOOGLE_PLACES_API_KEY` | Server key for Places API (New), used by the accessible places layer |
 
 **Production:** `gunicorn wsgi:app` (see `Procfile`).
+
+**Unit tests:**
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest tests/unit
+```
 
 ## Main routes
 
@@ -78,6 +87,7 @@ python main.py                    # http://127.0.0.1:5000
 | `/add_favorite`, `/remove_favorite`, `/favorites` | POST, GET | Favorites |
 | `/notifications`, `/notifications/count` | GET | Notifications |
 | `/api/accessible_locations` | GET, POST, PUT, DELETE | Accessibility map data |
+| `/api/accessible_places?category=&lat=&lng=&radius=&lang=` | GET | Accessible places near a point. `category`: `restaurants`, `hotels`, `shops`, `clinics`, `rehabilitation_centers`, `street_features`. `radius` up to 5000 m |
 | `/api/cities` | GET | City list |
 | `/health` | GET | Health check |
 
@@ -92,7 +102,7 @@ website/
   static/         CSS, JS, images
 accessibility_map/  standalone map page
 Database/           MySQL table dumps
-tests/              Playwright e2e test
+tests/              Playwright e2e test, unit tests in tests/unit
 ```
 
 ## Roadmap
