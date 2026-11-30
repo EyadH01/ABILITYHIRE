@@ -236,25 +236,25 @@
     <form method="POST" action="{{ url_for('auth.publisher_info') }}">
       <div class="form-group">
         <label id="phone-label">Phone Number</label>
-        <input type="tel" name="phone" required />
+        <input type="tel" name="phone" value="{{ request.form.get('phone', '') }}" required />
       </div>
       <div class="form-group">
         <label id="address-label">Address</label>
-        <input type="text" name="address" required />
+        <input type="text" name="address" value="{{ request.form.get('address', '') }}" required />
       </div>
       <div class="form-group">
         <label id="city-label">City</label>
-        <input type="text" name="city" required />
+        <input type="text" name="city" value="{{ request.form.get('city', '') }}" required />
       </div>
       <div class="form-group">
         <label id="country-label">Country</label>
-        <input type="text" name="country" required />
+        <input type="text" name="country" value="{{ request.form.get('country', '') }}" required />
       </div>
       <div class="form-group">
         <label id="gender-label">Gender:</label>
         <div class="gender-options">
-          <label><input type="radio" name="gender" value="male" required /> <span id="male-label">Male</span></label>
-          <label><input type="radio" name="gender" value="female" /> <span id="female-label">Female</span></label>
+          <label><input type="radio" name="gender" value="male" {{ 'checked' if request.form.get('gender') == 'male' }} required /> <span id="male-label">Male</span></label>
+          <label><input type="radio" name="gender" value="female" {{ 'checked' if request.form.get('gender') == 'female' }} /> <span id="female-label">Female</span></label>
         </div>
       </div>
       <div class="btn-container">
