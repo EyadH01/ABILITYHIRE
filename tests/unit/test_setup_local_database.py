@@ -35,7 +35,7 @@ def test_imports_every_dump_with_foreign_key_checks_off(run_setup):
     result, sql, _ = run_setup("abilityhire")
     assert result.returncode == 0
     foreign_key_checks_off = sql.index("SET FOREIGN_KEY_CHECKS=0;")
-    for dump in (REPOSITORY / "Database").glob("*.sql"):
+    for dump in (REPOSITORY / "Database").rglob("*.sql"):
         assert sql.index(dump.read_bytes().decode("utf-8")) > foreign_key_checks_off
 
 
@@ -56,3 +56,10 @@ def test_rejects_a_missing_or_invalid_database_name(run_setup, arguments):
     assert result.returncode == 1
     assert "Usage" in result.stderr
     assert sql == ""
+
+
+def test_migrations_run_after_every_dump(run_setup):
+    _, sql, _ = run_setup("abilityhire")
+    last_dump = max(sql.index(path.read_bytes().decode("utf-8")) for path in (REPOSITORY / "Database").glob("*.sql"))
+    for migration in (REPOSITORY / "Database" / "migrations").glob("*.sql"):
+        assert sql.index(migration.read_text(encoding="utf-8")) > last_dump
