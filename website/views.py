@@ -1,6 +1,7 @@
 from flask import Blueprint, render_template, redirect, url_for, session, flash, request
 import MySQLdb
 from . import mysql  
+from .accessible_locations_filters import disabilities_served, location_conditions, parse_location_filters
 import base64
 
 from flask import jsonify
@@ -43,17 +44,26 @@ def api_accessible_locations():
     logger = logging.getLogger(__name__)
     if request.method == 'GET':
         try:
+            filters = parse_location_filters(request.args)
+        except ValueError as error:
+            return jsonify({'error': str(error)}), 400
+        try:
+            conditions, parameters = location_conditions(filters)
             cur = mysql.connection.cursor()
             cur.execute("""
-                SELECT id, name, type, features, address, latitude, longitude, phone_number, opening_hours
+                SELECT id, name, type, features, address, latitude, longitude, phone_number, opening_hours,
+                       category, city, source, wheelchair_access
                 FROM accessible_locations
                 WHERE latitude IS NOT NULL AND longitude IS NOT NULL
-            """)
+            """ + conditions, parameters)
             rows = cur.fetchall()
             locations = []
             for row in rows:
                 # Assuming features stored as comma-separated string
                 features_list = row[3].split(',') if row[3] else []
+                disabilities = disabilities_served(row[3], row[2], row[12])
+                if filters['disability'] and filters['disability'] not in disabilities:
+                    continue
                 locations.append({
                     'id': row[0],
                     'name': row[1],
@@ -63,7 +73,12 @@ def api_accessible_locations():
                     'latitude': row[5],
                     'longitude': row[6],
                     'phone_number': row[7],
-                    'opening_hours': row[8]
+                    'opening_hours': row[8],
+                    'category': row[9],
+                    'city': row[10],
+                    'source': row[11],
+                    'wheelchair_access': row[12],
+                    'disabilities': disabilities
                 })
             cur.close()
             return jsonify({'locations': locations})
