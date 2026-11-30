@@ -57,7 +57,7 @@ cp .env.example .env              # set SECRET_KEY and MySQL credentials
 python main.py                    # http://127.0.0.1:5000
 ```
 
-`scripts/setup_local_database.sh` creates the database and imports every file in `Database/`. It stops if the database already exists. Options after the database name go to the `mysql` client.
+`scripts/setup_local_database.sh` creates the database and imports every file in `Database/`, then applies `Database/migrations/`. It stops if the database already exists. Options after the database name go to the `mysql` client.
 
 If `python main.py` reports a missing `libmysqlclient`, install `libmariadb-dev` (MariaDB) or `libmysqlclient-dev` (MySQL), then rebuild the driver: `pip install --force-reinstall --no-cache-dir --no-binary mysqlclient mysqlclient==2.2.7`.
 
@@ -67,6 +67,25 @@ If `python main.py` reports a missing `libmysqlclient`, install `libmariadb-dev`
 | `MYSQL_HOST`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DB` | Local MySQL connection |
 | `DATABASE_URL` | Optional. Overrides the MySQL settings in production |
 | `GOOGLE_PLACES_API_KEY` | Optional. Server key for Places API (New). Without it, all categories come from OpenStreetMap |
+
+**Existing database:** apply new files in `Database/migrations/` in order, once each, before starting the new version:
+
+```bash
+mysql -u root -p abilityhire < Database/migrations/001_accessible_locations_sources.sql
+```
+
+**Accessible places:** load them from OpenStreetMap for Amman, Irbid, Zarqa, Madaba, Ma'an and Jerash. Each run adds new places and updates changed ones. It never deletes places or changes hand-added rows.
+
+```bash
+python scripts/sync_accessible_places.py                                   # all cities and categories
+python scripts/sync_accessible_places.py --cities Irbid --categories hotels --dry-run
+```
+
+To run it every Sunday at 03:00, add this line with `crontab -e` (change the path):
+
+```cron
+0 3 * * 0 cd /path/to/ABILITYHIRE && .venv/bin/python scripts/sync_accessible_places.py >> sync_accessible_places.log 2>&1
+```
 
 **Production:** `gunicorn wsgi:app` (see `Procfile`).
 
@@ -89,7 +108,7 @@ python -m pytest tests/unit
 | `/apply_job` | POST | Apply to a job |
 | `/add_favorite`, `/remove_favorite`, `/favorites` | POST, GET | Favorites |
 | `/notifications`, `/notifications/count` | GET | Notifications |
-| `/api/accessible_locations` | GET, POST, PUT, DELETE | Accessibility map data |
+| `/api/accessible_locations` | GET, POST, PUT, DELETE | Accessibility map data. Without filters GET returns the hand-added centers. Filters: `city`, `category`, `disability` (`mobility`, `visual`, `hearing`, `cognitive`), and `north`, `south`, `east`, `west` together |
 | `/api/accessible_places?category=&lat=&lng=&radius=&lang=` | GET | Accessible places near a point. `category`: `restaurants`, `hotels`, `shops`, `clinics`, `rehabilitation_centers`, `street_features`. `radius` up to 5000 m |
 | `/api/cities` | GET | City list |
 | `/health` | GET | Health check |
