@@ -12,6 +12,8 @@ const ACCESSIBLE_FEATURE_LABELS = {
     wheelchair_restroom: { en: "Accessible restroom", ar: "دورة مياه مهيأة" },
     wheelchair_seating: { en: "Wheelchair seating", ar: "جلوس للكراسي المتحركة" },
     wheelchair_parking: { en: "Accessible parking", ar: "موقف مهيأ" },
+    wheelchair_limited: { en: "Partly wheelchair accessible", ar: "مهيأ جزئياً للكراسي المتحركة" },
+    rehabilitation_services: { en: "Rehabilitation services", ar: "خدمات تأهيل" },
     elevator: { en: "Elevator", ar: "مصعد" },
     ramp: { en: "Wheelchair ramp", ar: "منحدر للكراسي" },
     accessible_toilet: { en: "Accessible toilet", ar: "دورة مياه مهيأة" },

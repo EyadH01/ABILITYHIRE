@@ -29,6 +29,14 @@ STREET_FEATURES = {
     ),
 }
 
+OSM_PLACE_QUERIES = {
+    "restaurants": ['node["amenity"~"^(restaurant|cafe|fast_food)$"]'],
+    "hotels": ['node["tourism"~"^(hotel|guest_house|hostel)$"]', 'way["tourism"~"^(hotel|guest_house|hostel)$"]'],
+    "shops": ['node["shop"]', 'way["shop"~"^(mall|supermarket)$"]'],
+    "clinics": ['node["amenity"~"^(clinic|doctors|hospital)$"]', 'way["amenity"~"^(clinic|hospital)$"]'],
+    "rehabilitation_centers": ['node["healthcare"="rehabilitation"]', 'way["healthcare"="rehabilitation"]'],
+}
+
 ACCESSIBILITY_LABELS = {
     "wheelchairAccessibleEntrance": "wheelchair_entrance",
     "wheelchairAccessibleRestroom": "wheelchair_restroom",
@@ -83,6 +91,39 @@ def parse_osm_element(element, feature):
     }
 
 
+def osm_accessibility_features(tags, category):
+    features = []
+    if tags.get("wheelchair") == "yes":
+        features.append("wheelchair_entrance")
+    elif tags.get("wheelchair") == "limited":
+        features.append("wheelchair_limited")
+    if tags.get("toilets:wheelchair") == "yes":
+        features.append("wheelchair_restroom")
+    if category == "rehabilitation_centers":
+        features.append("rehabilitation_services")
+    return features
+
+
+def search_osm_places(category, latitude, longitude, radius):
+    around = f"(around:{radius},{latitude},{longitude})"
+    accessible_only = "" if category == "rehabilitation_centers" else '["wheelchair"~"^(yes|limited)$"]'
+    statements = "".join(f"{query}{accessible_only}{around};" for query in OSM_PLACE_QUERIES[category])
+    response = requests.post(OVERPASS_URL, data={"data": f"[out:json][timeout:15];({statements});out center;"}, timeout=20)
+    response.raise_for_status()
+    places = []
+    for element in response.json().get("elements", []):
+        tags = element.get("tags", {})
+        place = parse_osm_element(element, None)
+        place.update(
+            category=category,
+            features=osm_accessibility_features(tags, category),
+            phone_number=tags.get("phone"),
+            address=" ".join(filter(None, [tags.get("addr:street"), tags.get("addr:city")])) or None,
+        )
+        places.append(place)
+    return places
+
+
 def search_google_places(category, latitude, longitude, radius, language):
     api_key = os.environ.get("GOOGLE_PLACES_API_KEY")
     if not api_key:
@@ -123,4 +164,6 @@ def find_accessible_places(category, latitude, longitude, radius, language="en")
     key = (category, round(latitude, 3), round(longitude, 3), radius, language)
     if category == "street_features":
         return _cached(key, lambda: search_street_features(latitude, longitude, radius))
+    if not os.environ.get("GOOGLE_PLACES_API_KEY"):
+        return _cached(key, lambda: search_osm_places(category, latitude, longitude, radius))
     return _cached(key, lambda: search_google_places(category, latitude, longitude, radius, language))

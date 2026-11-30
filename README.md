@@ -63,7 +63,7 @@ python main.py                    # http://127.0.0.1:5000
 | `SECRET_KEY` | Flask session key |
 | `MYSQL_HOST`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DB` | Local MySQL connection |
 | `DATABASE_URL` | Optional. Overrides the MySQL settings in production |
-| `GOOGLE_PLACES_API_KEY` | Server key for Places API (New), used by the accessible places layer |
+| `GOOGLE_PLACES_API_KEY` | Optional. Server key for Places API (New). Without it, all categories come from OpenStreetMap |
 
 **Production:** `gunicorn wsgi:app` (see `Procfile`).
 
