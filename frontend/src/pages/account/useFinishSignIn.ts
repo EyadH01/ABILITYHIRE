@@ -1,8 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback } from "react";
-import { matchRoutes, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import type { CurrentUser } from "../../api/auth";
-import { APP_PATHS } from "../../navigation";
 import { destinationAfterSignIn } from "./accountRoutes";
 
 export function useFinishSignIn() {
@@ -10,16 +9,9 @@ export function useFinishSignIn() {
   const queryClient = useQueryClient();
   return useCallback(
     async (user: CurrentUser, returnPath: string | null) => {
+      queryClient.removeQueries({ predicate: ({ queryKey }) => queryKey[0] !== "currentUser" });
       queryClient.setQueryData(["currentUser"], user);
-      const destination = destinationAfterSignIn(user.role, returnPath);
-      if (
-        matchRoutes(
-          APP_PATHS.map((path) => ({ path })),
-          destination,
-        )
-      )
-        await navigate(destination, { replace: true });
-      else window.location.assign(destination);
+      await navigate(destinationAfterSignIn(returnPath), { replace: true });
     },
     [navigate, queryClient],
   );

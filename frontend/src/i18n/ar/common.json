@@ -8,7 +8,7 @@
     "jobs": "الوظائف",
     "map": "الخريطة",
     "assistant": "المساعد",
-    "account": "حسابي",
+    "account": "حسابي وإعداداتي",
     "skipToContent": "انتقل إلى المحتوى",
     "openMenu": "افتح القائمة",
     "menu": "القائمة",
@@ -25,7 +25,16 @@
     "signUp": "إنشاء حساب",
     "signOut": "تسجيل الخروج",
     "footer": "تذييل الصفحة",
-    "askAssistant": "اسأل AbilityHire"
+    "askAssistant": "اسأل AbilityHire",
+    "dashboard": "لوحة التحكم",
+    "findJobs": "البحث عن وظائف",
+    "applications": "طلباتي",
+    "saved": "الوظائف المحفوظة",
+    "postJob": "نشر وظيفة",
+    "myJobs": "وظائفي",
+    "applicants": "المتقدمون",
+    "accountTab": "حسابي",
+    "openDashboard": "افتح لوحة التحكم"
   },
   "preferences": {
     "open": "إعدادات سهولة الاستخدام",
@@ -325,5 +334,21 @@
   },
   "location": {
     "allOf": "كل محافظة {{governorate}}"
+  },
+  "access": {
+    "title": "هذه الصفحة ليست لنوع حسابك",
+    "publishersOnly": "هذه الصفحة لأصحاب العمل فقط",
+    "seekersOnly": "هذه الصفحة للباحثين عن عمل فقط",
+    "text": "تعرض لوحة التحكم كل ما يمكن لحسابك أن يفعله.",
+    "openDashboard": "افتح لوحة التحكم"
+  },
+  "applicationStatus": {
+    "submitted": "أُرسل",
+    "viewed": "تمت مشاهدته",
+    "shortlisted": "في القائمة المختصرة",
+    "interview": "مقابلة",
+    "hired": "تم التوظيف",
+    "not_selected": "لم يقع الاختيار عليه",
+    "withdrawn": "تم سحبه"
   }
 }

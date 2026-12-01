@@ -1,3 +1,4 @@
+import re
 from mimetypes import guess_type
 from pathlib import Path
 
@@ -6,7 +7,21 @@ from werkzeug.exceptions import HTTPException
 
 frontend = Blueprint("frontend", __name__)
 
-FRONTEND_PATHS = ["/jobs", "/jobs/<int:job_id>", "/map", "/assistant", "/account"]
+FRONTEND_PATHS = [
+    "/jobs",
+    "/jobs/<int:job_id>",
+    "/map",
+    "/assistant",
+    "/account",
+    "/account/<section>",
+    "/dashboard",
+    "/applications",
+    "/saved",
+    "/post-job",
+    "/my-jobs",
+    "/my-jobs/<int:job_id>/edit",
+    "/applicants",
+]
 MIGRATED_PAGES = [
     "/login",
     "/signup",
@@ -85,7 +100,7 @@ def flashed_messages():
 
 
 for path in FRONTEND_PATHS:
-    frontend.add_url_rule(path, endpoint=f"page_{path.strip('/').split('/<')[0]}_{path.count('/')}", view_func=serve_app)
+    frontend.add_url_rule(path, endpoint=f"page_{re.sub(r'[^a-z]+', '_', path.strip('/'))}", view_func=serve_app)
 
 
 @frontend.route("/assets/<path:name>")

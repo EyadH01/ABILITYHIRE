@@ -6,11 +6,15 @@ import { BottomTabs } from "./BottomTabs";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { OfflineNotice } from "./OfflineNotice";
+import { Page } from "./Page";
 import { RouteAnnouncer } from "./RouteAnnouncer";
 import { ServerMessages } from "./ServerMessages";
+import { Sidebar } from "./Sidebar";
+import { useShellRole } from "./useShellRole";
 
 export function Layout() {
   const { t } = useTranslation();
+  const role = useShellRole();
   return (
     <div className="flex min-h-dvh flex-col">
       <a
@@ -19,21 +23,24 @@ export function Layout() {
       >
         {t("navigation.skipToContent")}
       </a>
-      <Header />
+      <Header role={role} />
       <OfflineNotice />
-      <main id="main" tabIndex={-1} className="grow outline-none">
-        <Suspense
-          fallback={
-            <div className="page-width py-10">
-              <Skeleton lines={5} />
-            </div>
-          }
-        >
-          <Outlet />
-        </Suspense>
-      </main>
+      <div className="flex grow">
+        {role && <Sidebar role={role} />}
+        <main id="main" tabIndex={-1} className="min-w-0 grow outline-none">
+          <Suspense
+            fallback={
+              <Page>
+                <Skeleton lines={6} />
+              </Page>
+            }
+          >
+            <Outlet />
+          </Suspense>
+        </main>
+      </div>
       <Footer />
-      <BottomTabs />
+      <BottomTabs role={role} />
       <RouteAnnouncer />
       <ServerMessages />
     </div>

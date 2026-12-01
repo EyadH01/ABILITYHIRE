@@ -123,18 +123,14 @@ describe("sign in", () => {
 
   it.each([
     ["/jobs/1", "/jobs/1"],
-    ["//evil.example", "/seekerdashboard"],
-    ["/\\evil.example", "/seekerdashboard"],
-    ["https://evil.example", "/seekerdashboard"],
-    ["javascript:alert", "/seekerdashboard"],
-    ["", "/seekerdashboard"],
-    [null, "/seekerdashboard"],
+    ["//evil.example", "/dashboard"],
+    ["/\\evil.example", "/dashboard"],
+    ["https://evil.example", "/dashboard"],
+    ["javascript:alert", "/dashboard"],
+    ["", "/dashboard"],
+    [null, "/dashboard"],
   ])("return path %s leads to %s", (path, destination) => {
-    expect(destinationAfterSignIn("seeker", path)).toBe(destination);
-  });
-
-  it("sends publishers to their dashboard", () => {
-    expect(destinationAfterSignIn("publisher", null)).toBe("/publisherdashboard");
+    expect(destinationAfterSignIn(path)).toBe(destination);
   });
 });
 

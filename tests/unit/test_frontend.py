@@ -5,7 +5,8 @@ from website import create_app
 OLD_PAGES = ["/", "/about", "/help", "/accessibility_map_v2"]
 MIGRATED_PAGES = ["/login", "/signup", "/seekerinfo", "/publisherinfo", "/forgot-password", "/forget_password", "/verify",
                   "/reset-password-otp", "/reset_password/token"]
-APP_PAGES = ["/jobs", "/jobs/123", "/map", "/map?city=Irbid", "/assistant", "/account"]
+APP_PAGES = ["/jobs", "/jobs/123", "/map", "/map?city=Irbid", "/assistant", "/account", "/account/password", "/dashboard",
+             "/applications", "/saved", "/post-job", "/my-jobs", "/my-jobs/5/edit", "/applicants"]
 
 
 @pytest.fixture

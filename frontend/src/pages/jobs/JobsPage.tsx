@@ -23,7 +23,7 @@ const NO_FILTERS = readFilters(new URLSearchParams());
 
 export function JobsPage() {
   const { t } = useTranslation();
-  usePageTitle(t("navigation.jobs"));
+  usePageTitle(t("navigation.findJobs"));
   return (
     <div className="page-width grid gap-6 py-8">
       <h1 tabIndex={-1} className="text-title">

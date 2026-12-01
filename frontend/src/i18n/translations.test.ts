@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import ar from "./ar.json";
-import en from "./en.json";
+import { ar } from "./ar";
+import { en } from "./en";
 
 const PLURAL_SUFFIX = /_(zero|one|two|few|many|other)$/;
 

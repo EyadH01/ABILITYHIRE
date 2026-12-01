@@ -4,7 +4,18 @@ import { EmptyState } from "../components/EmptyState";
 import { usePageTitle } from "../layout/usePageTitle";
 
 interface PlaceholderPageProps {
-  name: "navigation.jobs" | "navigation.map" | "navigation.assistant" | "navigation.account";
+  name:
+    | "navigation.dashboard"
+    | "navigation.postJob"
+    | "navigation.myJobs"
+    | "navigation.applicants"
+    | "navigation.applications"
+    | "navigation.saved"
+    | "navigation.findJobs"
+    | "navigation.notifications"
+    | "navigation.account"
+    | "navigation.map"
+    | "navigation.assistant";
   currentPage?: string;
 }
 

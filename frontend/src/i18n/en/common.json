@@ -8,7 +8,7 @@
     "jobs": "Jobs",
     "map": "Map",
     "assistant": "Assistant",
-    "account": "Profile",
+    "account": "Profile and settings",
     "skipToContent": "Skip to main content",
     "openMenu": "Open menu",
     "menu": "Menu",
@@ -21,7 +21,16 @@
     "signUp": "Create account",
     "signOut": "Sign out",
     "footer": "Footer",
-    "askAssistant": "Ask AbilityHire"
+    "askAssistant": "Ask AbilityHire",
+    "dashboard": "Dashboard",
+    "findJobs": "Find jobs",
+    "applications": "My applications",
+    "saved": "Saved jobs",
+    "postJob": "Post a job",
+    "myJobs": "My jobs",
+    "applicants": "Applicants",
+    "accountTab": "Profile",
+    "openDashboard": "Open your dashboard"
   },
   "preferences": {
     "open": "Accessibility settings",
@@ -308,5 +317,21 @@
   },
   "location": {
     "allOf": "All of {{governorate}} governorate"
+  },
+  "access": {
+    "title": "This page is not for your account",
+    "publishersOnly": "Only employers can use this page",
+    "seekersOnly": "Only job seekers can use this page",
+    "text": "Your dashboard shows everything your account can do.",
+    "openDashboard": "Open your dashboard"
+  },
+  "applicationStatus": {
+    "submitted": "Submitted",
+    "viewed": "Viewed",
+    "shortlisted": "Shortlisted",
+    "interview": "Interview",
+    "hired": "Hired",
+    "not_selected": "Not selected",
+    "withdrawn": "Withdrawn"
   }
 }

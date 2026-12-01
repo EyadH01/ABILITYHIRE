@@ -84,10 +84,10 @@ test("the page can be used with the keyboard only", async ({ page, isMobile }) =
   await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
-  await page.getByRole("link", { name: "Jobs", exact: true }).focus();
+  await page.getByRole("link", { name: "Find jobs", exact: true }).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { level: 1, name: "Find a job" })).toBeFocused();
-  await expect(page).toHaveTitle("Jobs - AbilityHire");
+  await expect(page).toHaveTitle("Find jobs - AbilityHire");
 });
 
 test("focus is never hidden behind the header or the tabs", async ({ page, browserName }) => {

@@ -6,7 +6,7 @@ import { createMemoryRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { AppProviders } from "../AppProviders";
 import { i18n } from "../i18n/i18n";
-import { NAVIGATION } from "../navigation";
+import { navigationFor } from "../navigation";
 import { platform } from "../platform";
 import { routes } from "../routes";
 import { accessibilityProblems } from "../test/renderWithApp";
@@ -45,11 +45,11 @@ beforeEach(() => {
 describe("every page", () => {
   it.each([
     ["/", "Home - AbilityHire"],
-    ["/jobs", "Jobs - AbilityHire"],
-    ["/jobs/123", "Jobs - AbilityHire"],
+    ["/jobs", "Find jobs - AbilityHire"],
+    ["/jobs/123", "Find jobs - AbilityHire"],
     ["/map?city=Irbid", "Map - AbilityHire"],
     ["/assistant", "Assistant - AbilityHire"],
-    ["/account", "Profile - AbilityHire"],
+    ["/account", "Sign in - AbilityHire"],
     ["/nowhere", "Page not found - AbilityHire"],
   ])("%s has its title, one h1, landmarks and no problems", async (path, title) => {
     await openPage(path);
@@ -87,19 +87,19 @@ describe("navigation", () => {
         .getAllByRole("link")
         .map((link) => link.getAttribute("href")),
     );
-    expect(targets[0]).toEqual(NAVIGATION.map(({ to }) => to));
+    expect(targets[0]).toEqual(navigationFor(null).map(({ to }) => to));
     expect(targets[1]).toEqual(targets[0]);
   });
 
   it("moves focus to the new heading and announces the page", async () => {
     await openPage("/");
-    const [jobs] = screen.getAllByRole("link", { name: "Jobs" });
+    const [jobs] = screen.getAllByRole("link", { name: "Find jobs" });
     if (jobs) await userEvent.click(jobs);
     await waitFor(() =>
       expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1, name: "Find a job" })),
     );
-    expect(screen.getByText("Jobs - AbilityHire")).toBeTruthy();
-    expect(screen.getAllByRole("link", { name: "Jobs", current: "page" })).toHaveLength(2);
+    expect(screen.getByText("Find jobs - AbilityHire")).toBeTruthy();
+    expect(screen.getAllByRole("link", { name: "Find jobs", current: "page" })).toHaveLength(2);
   });
 
   it("announces nothing on the first page", async () => {
