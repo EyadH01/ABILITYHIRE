@@ -6,9 +6,9 @@ import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { PlaceholderPage } from "./pages/PlaceholderPage";
 
-const DesignPage = lazy(() => import("./design/DesignPage"));
+const DesignPage = import.meta.env.DEV ? lazy(() => import("./design/DesignPage")) : null;
 
-const designRoutes: RouteObject[] = import.meta.env.DEV ? [{ path: "design", element: <DesignPage /> }] : [];
+const designRoutes: RouteObject[] = DesignPage ? [{ path: "design", element: <DesignPage /> }] : [];
 
 export const routes: RouteObject[] = [
   {

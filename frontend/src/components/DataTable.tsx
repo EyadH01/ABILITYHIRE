@@ -46,10 +46,10 @@ export function DataTable<Row>({ caption, columns, rows, rowId }: DataTableProps
 
   return (
     <>
-      <table className="block w-full border-collapse md:table">
+      <table role="table" className="block w-full border-collapse md:table">
         <caption className="mb-3 block text-start text-lg font-semibold md:table-caption">{caption}</caption>
-        <thead className="block md:table-header-group">
-          <tr className="mb-3 flex flex-wrap gap-2 md:table-row">
+        <thead role="rowgroup" className="block md:table-header-group">
+          <tr role="row" className="mb-3 flex flex-wrap gap-2 md:table-row">
             {columns.map(({ id, header, sortValue: isSortable }) => {
               const direction = sort?.columnId === id ? sort.direction : "none";
               const Icon = SORT_ICONS[direction];
@@ -57,6 +57,7 @@ export function DataTable<Row>({ caption, columns, rows, rowId }: DataTableProps
                 <th
                   key={id}
                   scope="col"
+                  role="columnheader"
                   aria-sort={isSortable ? direction : undefined}
                   className={
                     isSortable
@@ -81,14 +82,19 @@ export function DataTable<Row>({ caption, columns, rows, rowId }: DataTableProps
             })}
           </tr>
         </thead>
-        <tbody className="grid gap-3 md:table-row-group">
+        <tbody role="rowgroup" className="grid gap-3 md:table-row-group">
           {sortedRows.map((row) => (
             <tr
               key={rowId(row)}
+              role="row"
               className="block rounded-slab border-2 border-border p-4 md:table-row md:border-0 md:p-0"
             >
               {columns.map(({ id, header, render }) => (
-                <td key={id} className="flex gap-3 py-1 md:table-cell md:border-b md:border-border md:p-3">
+                <td
+                  key={id}
+                  role="cell"
+                  className="flex gap-3 py-1 md:table-cell md:border-b md:border-border md:p-3"
+                >
                   <span aria-hidden className="min-w-28 text-text-muted md:hidden">
                     {header}
                   </span>

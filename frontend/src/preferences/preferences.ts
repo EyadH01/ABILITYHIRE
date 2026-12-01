@@ -1,6 +1,6 @@
-export const LANGUAGES = ["en", "ar"] as const;
-export const THEMES = ["light", "dark"] as const;
-export const CONTRASTS = ["normal", "more"] as const;
+const LANGUAGES = ["en", "ar"] as const;
+const THEMES = ["light", "dark"] as const;
+const CONTRASTS = ["normal", "more"] as const;
 export const TEXT_SIZES = ["1", "2", "3", "4", "5"] as const;
 
 export type Language = (typeof LANGUAGES)[number];

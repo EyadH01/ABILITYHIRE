@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Logo } from "../brand/Logo";
 
-const FOOTER_LINK = "inline-flex min-h-12 items-center text-on-brand-panel";
+const FOOTER_LINK = "inline-flex min-h-12 min-w-12 items-center justify-center text-on-brand-panel";
 
 export function Footer() {
   const { t } = useTranslation();

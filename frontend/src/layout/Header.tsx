@@ -87,7 +87,7 @@ export function Header() {
   const { t } = useTranslation();
   const [isPreferencesOpen, setIsPreferencesOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-border bg-page pt-[env(safe-area-inset-top)]">
+    <header className="@container/header sticky top-0 z-30 border-b-2 border-border bg-page pt-[env(safe-area-inset-top)]">
       <div className="page-width flex min-h-16 items-center gap-2 lg:gap-4">
         <Link to="/" className="me-auto inline-flex min-h-12 items-center text-text no-underline lg:me-0">
           <Logo name={t("app.name")} />

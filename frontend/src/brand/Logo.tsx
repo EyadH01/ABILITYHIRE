@@ -16,7 +16,7 @@ export function Logo({ name }: { name: string }) {
       <span className="rounded-slab bg-brand-panel text-on-brand-panel">
         <LogoMark className="size-10" />
       </span>
-      <bdi className="text-xl font-bold">{name}</bdi>
+      <bdi className="text-xl font-bold @max-[19rem]/header:sr-only">{name}</bdi>
     </span>
   );
 }

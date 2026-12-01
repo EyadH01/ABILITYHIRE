@@ -19,7 +19,7 @@ export function BottomTabs() {
               onClick={platform.haptics.tap}
               className="group flex min-h-16 flex-col items-center justify-center gap-0.5 px-0.5 py-1 text-center text-text no-underline"
             >
-              <span className="rounded-bar px-4 py-1 group-aria-[current=page]:bg-brand group-aria-[current=page]:text-on-brand">
+              <span className="flex w-full max-w-14 justify-center rounded-bar py-1 group-aria-[current=page]:bg-brand group-aria-[current=page]:text-on-brand">
                 <Icon aria-hidden className="size-6" />
               </span>
               <span className="max-w-full text-xs [overflow-wrap:anywhere] group-aria-[current=page]:font-bold">
