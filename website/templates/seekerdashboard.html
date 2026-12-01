@@ -475,7 +475,7 @@
             <p>{{ job.city }}</p>
             <p>Salary: {{ job.salary }} </p>
             <p>Posted: {{ job.postingdate }}</p>
-            <p><strong>Disability Type:</strong> {{ job.disability_type }}</p>
+            <p><strong>Accessibility needs:</strong> {{ job.disability_type }}</p>
             <form
               method="POST"
               action="{{ url_for('views.apply_job') }}"
@@ -511,7 +511,7 @@
                 <p>Salary: {{ job.salary }} </p>
                 <p>Posted: {{ job.postingdate }}</p>
                 <p>Status: {{ job.status }}</p>
-                <p><strong>Disability Type:</strong> {{ job.disability_type }}</p>
+                <p><strong>Accessibility needs:</strong> {{ job.disability_type }}</p>
                 <form method="POST" action="{{ url_for('views.add_favorite') }}" style="display: inline;" class="favorite-form">
                   <input type="hidden" name="job_id" value="{{ job.jobID }}" />
                   {% if job.jobID in favorite_job_ids %}

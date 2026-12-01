@@ -161,7 +161,7 @@ async function loadAccessibleLocations(center) {
     const placeTypes = ['restaurant', 'hospital', 'school', 'university', 'parking', 'health', 'gym', 'library', 'point_of_interest'];
 
     // Define accessibility keywords to filter places (Google Places API does not have direct accessibility filter, so use keywords)
-    const accessibilityKeywords = ['wheelchair accessible', 'accessible', 'disability friendly', 'handicap accessible'];
+    const accessibilityKeywords = ['wheelchair accessible', 'accessible', 'disability friendly'];
 
     // Get current map bounds
     const bounds = map.getBounds();

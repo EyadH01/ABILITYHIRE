@@ -9,6 +9,8 @@ from flask import jsonify
 
 views = Blueprint('views', __name__)
 
+JOB_FIELD_REQUIRED = {'disability_type': 'Accessibility needs are required'}
+
 @views.route('/accessibility_map')
 def accessibility_map():
     return render_template('accessibility_map.html')
@@ -886,7 +888,7 @@ def postjobs():
             required_fields = ['jobtitle', 'jobdescription', 'city', 'salary', 'status', 'disability_type']
             for field in required_fields:
                 if not job_data[field]:
-                    flash(f"{field.capitalize()} is required", 'danger')
+                    flash(JOB_FIELD_REQUIRED.get(field, f"{field.capitalize()} is required"), 'danger')
                     return redirect(url_for('views.postjobs'))
 
             # Convert salary to integer

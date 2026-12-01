@@ -18,7 +18,7 @@ const ACCESSIBLE_FEATURE_LABELS = {
     ramp: { en: "Wheelchair ramp", ar: "منحدر للكراسي" },
     accessible_toilet: { en: "Accessible toilet", ar: "دورة مياه مهيأة" },
     lowered_kerb: { en: "Lowered kerb", ar: "رصيف منخفض" },
-    accessible_parking: { en: "Disabled parking space", ar: "موقف لذوي الإعاقة" },
+    accessible_parking: { en: "Accessible parking space", ar: "موقف مخصص لذوي الهمم" },
 };
 
 function addAccessiblePlacesLayer(map, getLanguage) {

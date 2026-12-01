@@ -164,7 +164,7 @@
             <p>Salary: {{ job.salary }}</p>
             <p>Posted: {{ job.postingdate }}</p>
             <p>Status: {{ job.status }}</p>
-            <p><strong>Disability Type:</strong> {{ job.disability_type }}</p>
+            <p><strong>Accessibility needs:</strong> {{ job.disability_type }}</p>
             <form method="POST" action="{{ url_for('views.remove_favorite') }}" style="display: inline;">
               <input type="hidden" name="job_id" value="{{ job.jobID }}" />
               <button type="submit" class="favorite-btn" title="Remove from favorites">❤️ Remove</button>

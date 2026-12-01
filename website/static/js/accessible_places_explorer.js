@@ -16,7 +16,7 @@ const PLACE_FEATURES = {
     ramp: { en: "Wheelchair ramp", ar: "منحدر للكراسي المتحركة" },
     accessible_toilet: { en: "Accessible toilet", ar: "دورة مياه مهيأة" },
     lowered_kerb: { en: "Lowered kerb", ar: "رصيف منخفض" },
-    accessible_parking: { en: "Disabled parking space", ar: "موقف لذوي الإعاقة" },
+    accessible_parking: { en: "Accessible parking space", ar: "موقف مخصص لذوي الهمم" },
     tactile_paving: { en: "Tactile paving", ar: "أرضية ملموسة للمكفوفين" },
     braille: { en: "Braille signs", ar: "لوحات برايل" },
     speech_output: { en: "Speech output", ar: "إرشاد صوتي" },
@@ -36,7 +36,7 @@ const MAP_CITIES = {
 const EXPLORER_TEXTS = {
     en: {
         title: "Accessible places in Jordan",
-        filterLabel: "Filter by disability type:",
+        filterLabel: "Filter by accessibility needs:",
         filterAll: "All",
         filterMobility: "Mobility",
         filterVisual: "Visual",
@@ -60,8 +60,8 @@ const EXPLORER_TEXTS = {
         nearestIs: "The nearest center to you is:",
     },
     ar: {
-        title: "مراكز ذوي الاحتياجات الخاصة في الأردن",
-        filterLabel: "تصفية حسب نوع الإعاقة:",
+        title: "أماكن سهلة الوصول في الأردن",
+        filterLabel: "تصفية حسب الاحتياجات:",
         filterAll: "الكل",
         filterMobility: "حركية",
         filterVisual: "بصرية",

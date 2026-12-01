@@ -484,9 +484,9 @@
               />
             </div>
             <div class="form-group">
-              <label for="disabilityType" id="disabilityTypeLabel">Disability Type</label>
+              <label for="disabilityType" id="disabilityTypeLabel">Accessibility needs</label>
               <select id="disabilityType" name="disabilityType" class="form-control">
-                <option value="">All Disabilities</option>
+                <option value="">All needs</option>
                 {% for dtype in disability_types %}
                 <option value="{{ dtype }}" {% if dtype == selected_disability %}selected{% endif %}>{{ dtype }}</option>
                 {% endfor %}
@@ -531,7 +531,7 @@
                 <span><strong>Location:</strong> {{ job.city }}</span>
                 <span><strong>Salary:</strong> {{ job.salary }}</span>
                 <span><strong>Posted:</strong> {{ job.postingdate }}</span>
-                <span><strong>Disability Type:</strong> {{ job.disability_type }}</span>
+                <span><strong>Accessibility needs:</strong> {{ job.disability_type }}</span>
               </div>
               <form
                 method="POST"
@@ -559,7 +559,7 @@
                 <span><strong>Salary:</strong> {{ job.salary }}</span>
                 <span><strong>Posted:</strong> {{ job.postingdate }}</span>
                 <span><strong>Status:</strong> {{ job.status }}</span>
-                <span><strong>Disability Type:</strong> {{ job.disability_type }}</span>
+                <span><strong>Accessibility needs:</strong> {{ job.disability_type }}</span>
               </div>
             </div>
             {% endfor %} {% else %}

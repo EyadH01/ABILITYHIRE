@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مراكز ذوي الاحتياجات الخاصة في الأردن</title>
+  <title>أماكن سهلة الوصول في الأردن</title>
   <style>
     body { margin: 0; font-family: sans-serif; background-color: #121212; color: white; }
     #map { height: 80vh; width: 100%; }
@@ -48,7 +48,7 @@
 <body>
   <div id="controls">
     <div>
-      <label for="filter" data-text="filterLabel">تصفية حسب نوع الإعاقة:</label>
+      <label for="filter" data-text="filterLabel">تصفية حسب الاحتياجات:</label>
       <select id="filter">
         <option value="all" data-text="filterAll">الكل</option>
         <option value="حركي" data-disability="mobility" data-text="filterMobility">حركية</option>
@@ -177,7 +177,7 @@
           const infoContent = `
             <div>
               <b>${center.name}</b><br>
-              <b>أنواع الإعاقات:</b> ${(center.types && center.types.length > 0) ? center.types.join(", ") : 'غير متوفر'}<br>
+              <b>التسهيلات:</b> ${(center.types && center.types.length > 0) ? center.types.join(", ") : 'غير متوفر'}<br>
               ${center.phone ? `<b>رقم الهاتف:</b> ${center.phone}<br>` : '<b>رقم الهاتف:</b> غير متوفر<br>'}
               ${center.openingHours ? `<b>ساعات العمل:</b> ${center.openingHours}<br>` : '<b>ساعات العمل:</b> غير متوفر<br>'}
               ${center.address ? `<b>العنوان:</b> ${center.address}` : '<b>العنوان:</b> غير متوفر'}

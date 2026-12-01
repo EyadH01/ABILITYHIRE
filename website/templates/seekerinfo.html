@@ -257,9 +257,9 @@
         </div>
       </div>
       <div class="form-group">
-        <label for="disabilityType">Disability Type:</label>
+        <label for="disabilityType">Accessibility needs:</label>
         <select name="disabilityType" id="disabilityType" required>
-          <option value="" disabled selected>Select your disability type</option>
+          <option value="" disabled selected>Select your accessibility needs</option>
           <option value="visual" {{ 'selected' if request.form.get('disabilityType') == 'visual' }}>Visual</option>
           <option value="hearing" {{ 'selected' if request.form.get('disabilityType') == 'hearing' }}>Hearing</option>
           <option value="mobility" {{ 'selected' if request.form.get('disabilityType') == 'mobility' }}>Mobility</option>
@@ -268,7 +268,7 @@
         </select>
       </div>
       <div class="form-group">
-        <label for="document" id="doc-label">Disability Document:</label>
+        <label for="document" id="doc-label">Supporting document:</label>
         <input type="file" name="document" id="document" accept=".jpg,.jpeg,.png,.pdf" required>
       </div>
       <div class="btn-container">
@@ -324,7 +324,7 @@
           genderLabel: "Gender:",
           maleLabel: "Male",
           femaleLabel: "Female",
-          docLabel: "Disability Document:",
+          docLabel: "Supporting document:",
           submitBtn: "Submit",
           backBtn: "Back",
           aboutBtn: "About",
@@ -341,7 +341,7 @@
           genderLabel: "الجنس:",
           maleLabel: "ذكر",
           femaleLabel: "أنثى",
-          docLabel: "وثيقة الإعاقة:",
+          docLabel: "وثيقة داعمة:",
           submitBtn: "إرسال",
           backBtn: "رجوع",
           aboutBtn: "حول",

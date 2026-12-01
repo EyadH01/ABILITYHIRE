@@ -99,7 +99,7 @@
     <button id="locate-btn">تحديد موقعي</button>
 </div>
 
-<!-- Disability Type Filter UI -->
+<!-- Accessibility needs filter -->
 <div id="filter-controls" style="margin: 10px 0; font-family: Arial, sans-serif;">
     <label><input type="checkbox" class="disability-filter" value="visual" checked> بصري (Visual)</label>
     <label><input type="checkbox" class="disability-filter" value="mobility" checked> حركي (Mobility)</label>
@@ -326,7 +326,7 @@
             });
 
             const infoWindow = new google.maps.InfoWindow({
-                content: `<h3>${location.name}</h3><p>${location.address}</p><p>${currentLang === 'ar' ? 'الميزات' : 'Features'}: ${location.features.join(', ')}</p><p>${currentLang === 'ar' ? 'نوع الإعاقة' : 'Disability Type'}: ${location.type}</p>`
+                content: `<h3>${location.name}</h3><p>${location.address}</p><p>${currentLang === 'ar' ? 'الميزات' : 'Features'}: ${location.features.join(', ')}</p><p>${currentLang === 'ar' ? 'الاحتياجات' : 'Accessibility needs'}: ${location.type}</p>`
             });
 
             marker.addListener('click', () => {
