@@ -260,8 +260,8 @@ def inject_unread_notifications():
             cur = mysql.connection.cursor()
             cur.execute("""
                 SELECT COUNT(*) FROM notifications
-                WHERE receiver_id = %s AND status = 'unread'
-            """, (session['user_id'],))
+                WHERE receiver_id = %s AND receiver_role = %s AND status = 'unread'
+            """, (session['user_id'], session.get('role')))
             unread_count = cur.fetchone()[0]
             cur.close()
         except Exception:
@@ -380,8 +380,8 @@ def notifications_count():
         cur = mysql.connection.cursor()
         cur.execute("""
             SELECT COUNT(*) FROM notifications
-            WHERE receiver_id = %s AND status = 'unread'
-        """, (user_id,))
+            WHERE receiver_id = %s AND receiver_role = %s AND status = 'unread'
+        """, (user_id, session.get('role')))
         count = cur.fetchone()[0]
         cur.close()
         return jsonify({'unread_count': count})
@@ -404,10 +404,10 @@ def notifications():
             LEFT JOIN job j ON n.job_id = j.jobID
             LEFT JOIN jobseeker s ON n.sender_id = s.seekerID
             LEFT JOIN jobpublisher p ON n.sender_id = p.publisherID
-            WHERE n.receiver_id = %s
+            WHERE n.receiver_id = %s AND n.receiver_role = %s
             ORDER BY n.timestamp DESC
             LIMIT 50
-        """, (session['user_id'],))
+        """, (session['user_id'], session.get('role')))
         notifications = cur.fetchall()
         cur.close()
         return render_template('notifications.html', notifications=notifications)
@@ -425,8 +425,8 @@ def mark_all_read():
         cur.execute("""
             UPDATE notifications
             SET status = 'read'
-            WHERE receiver_id = %s AND status = 'unread'
-        """, (user_id,))
+            WHERE receiver_id = %s AND receiver_role = %s AND status = 'unread'
+        """, (user_id, session.get('role')))
         mysql.connection.commit()
         cur.close()
         return jsonify({'success': True})
