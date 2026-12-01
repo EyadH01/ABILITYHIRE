@@ -1,0 +1,140 @@
+{
+  "app": {
+    "name": "AbilityHire"
+  },
+  "navigation": {
+    "main": "Main",
+    "home": "Home",
+    "jobs": "Jobs",
+    "map": "Map",
+    "assistant": "Assistant",
+    "account": "Profile",
+    "skipToContent": "Skip to main content",
+    "openMenu": "Open menu",
+    "menu": "Menu",
+    "notifications": "Notifications",
+    "unread_one": "{{count}} unread notification",
+    "unread_other": "{{count}} unread notifications",
+    "help": "Help",
+    "about": "About",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "signOut": "Sign out",
+    "footer": "Footer",
+    "askAssistant": "Ask AbilityHire"
+  },
+  "preferences": {
+    "open": "Accessibility settings",
+    "title": "Accessibility settings",
+    "language": "Language",
+    "theme": "Colors",
+    "light": "Light",
+    "dark": "Dark",
+    "switchToDark": "Switch to dark colors",
+    "switchToLight": "Switch to light colors",
+    "contrast": "High contrast",
+    "contrastHint": "Stronger colors and borders",
+    "textSize": "Text size",
+    "textSize1": "Small",
+    "textSize2": "Normal",
+    "textSize3": "Large",
+    "textSize4": "Very large",
+    "textSize5": "Largest"
+  },
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "loading": "Loading",
+    "required": "required",
+    "optional": "optional",
+    "tryAgain": "Try again",
+    "refresh": "Refresh",
+    "releaseToRefresh": "Release to refresh",
+    "breadcrumbs": "Breadcrumbs",
+    "dismiss": "Dismiss message",
+    "messages": "Messages",
+    "errorSummary_one": "Fix {{count}} problem to continue",
+    "errorSummary_other": "Fix {{count}} problems to continue",
+    "offline": "You are offline. You can still read what is saved on this device.",
+    "openList": "Show options",
+    "noOptions": "No matching options",
+    "directions": "Directions",
+    "call": "Call",
+    "sortedBy": "Sorted by {{column}}"
+  },
+  "status": {
+    "success": "Done",
+    "info": "Information",
+    "warning": "Warning",
+    "danger": "Problem",
+    "neutral": "Note"
+  },
+  "pagination": {
+    "label": "Pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "current": "Page {{page}} of {{total}}"
+  },
+  "job": {
+    "salary": "Salary",
+    "city": "City",
+    "posted": "Posted",
+    "welcomes": "Welcomes",
+    "open": "Open",
+    "closed": "Closed",
+    "inProgress": "In progress",
+    "save": "Save {{title}}",
+    "unsave": "Remove {{title}} from saved jobs"
+  },
+  "place": {
+    "features": "Accessibility",
+    "address": "Address",
+    "phone": "Phone",
+    "distance": "{{distance}} away",
+    "directionsTo": "Directions to {{name}}",
+    "callPlace": "Call {{name}}"
+  },
+  "home": {
+    "pageTitle": "Home",
+    "title": "Work that fits the way you work",
+    "introduction": "AbilityHire connects people with disabilities in Jordan with employers who are ready for them.",
+    "findJobs": "Find a job",
+    "postJob": "Post a job",
+    "pathTitle": "From first visit to first day",
+    "step1Title": "Tell us how you work",
+    "step1Text": "Create an account and say what you need. You decide what to share.",
+    "step2Title": "Find a job that fits",
+    "step2Text": "Search by city, salary and the disabilities an employer is ready to support.",
+    "step3Title": "Apply in one step",
+    "step3Text": "Send your application. The employer is told right away.",
+    "mapTitle": "Know before you go",
+    "mapText": "Check places in Amman, Irbid, Zarqa, Madaba, Ma'an and Jerash before you leave home.",
+    "openMap": "Open the map",
+    "employersTitle": "Hiring?",
+    "employersText": "Say which disabilities your workplace is ready for, and reach people who match.",
+    "sceneAlt": "Four people on a path of tactile paving: one uses a white cane, one uses a wheelchair, one is signing, and one wears a sunflower lanyard for a hidden disability.",
+    "ramps": "Ramps",
+    "elevators": "Elevators",
+    "toilets": "Accessible toilets",
+    "parking": "Disabled parking"
+  },
+  "placeholder": {
+    "title": "This screen is being built",
+    "text": "The current version of the site still works.",
+    "openCurrent": "Open the current page"
+  },
+  "notFound": {
+    "pageTitle": "Page not found",
+    "title": "We could not find this page",
+    "text": "The address may be wrong, or the page may have moved.",
+    "goHome": "Go to the home page"
+  },
+  "crash": {
+    "title": "Something went wrong on this page",
+    "text": "Reload the page. If it happens again, go back to the home page."
+  },
+  "footer": {
+    "line": "Every ability has a place at work.",
+    "contact": "Contact"
+  }
+}
