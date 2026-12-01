@@ -165,6 +165,20 @@ describe("ErrorSummary", () => {
     expect(screen.getByRole("heading").textContent).toBe(text);
   });
 
+  it("focuses the field without changing the address", async () => {
+    Element.prototype.scrollIntoView = () => undefined;
+    const address = window.location.href;
+    renderWithApp(
+      <>
+        <ErrorSummary problems={[{ fieldId: "email", message: "Enter an email" }]} />
+        <TextField id="email" label="Email" />
+      </>,
+    );
+    await userEvent.click(screen.getByRole("link", { name: "Enter an email" }));
+    expect(document.activeElement).toBe(screen.getByLabelText(/Email/));
+    expect(window.location.href).toBe(address);
+  });
+
   it("renders nothing without problems", () => {
     renderWithApp(<ErrorSummary problems={[]} />);
     expect(screen.queryByRole("alert")).toBeNull();

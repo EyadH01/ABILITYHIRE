@@ -1,9 +1,17 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 
 interface FieldProblem {
   fieldId: string;
   message: string;
+}
+
+function focusField(event: MouseEvent, fieldId: string) {
+  const field = document.getElementById(fieldId);
+  if (!field) return;
+  event.preventDefault();
+  field.scrollIntoView({ block: "center" });
+  field.focus({ preventScroll: true });
 }
 
 export function ErrorSummary({ problems }: { problems: FieldProblem[] }) {
@@ -26,7 +34,11 @@ export function ErrorSummary({ problems }: { problems: FieldProblem[] }) {
       <ul className="mt-2 list-disc ps-6">
         {problems.map(({ fieldId, message }) => (
           <li key={fieldId}>
-            <a href={`#${fieldId}`} className="inline-flex min-h-11 items-center">
+            <a
+              href={`#${fieldId}`}
+              onClick={(event) => focusField(event, fieldId)}
+              className="inline-flex min-h-12 items-center"
+            >
               {message}
             </a>
           </li>

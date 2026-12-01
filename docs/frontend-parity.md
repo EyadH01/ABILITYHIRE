@@ -74,30 +74,30 @@ Everyone. No data.
 
 ### Sign in `/login`
 Logged out. Email and password.
-- [ ] Seeker table first, then publisher table
-- [ ] Seeker goes to `/seekerdashboard`, publisher to `/publisherdashboard`
-- [ ] "Invalid email or password." without saying which one is wrong
-- [ ] Plain text passwords are replaced with a hash
-- [ ] `/logout` clears the session and returns to sign in
+- [x] Seeker table first, then publisher table
+- [x] Seeker goes to `/seekerdashboard`, publisher to `/publisherdashboard`
+- [x] "Invalid email or password." without saying which one is wrong
+- [x] Plain text passwords are replaced with a hash
+- [x] `/logout` clears the session and returns to sign in
 
 ### Sign up `/signup`, `/seekerinfo`, `/publisherinfo`
 Logged out, two steps.
-- [ ] First name, last name, email, password, repeated password, role (seeker or publisher)
-- [ ] Password: 8 characters or more, upper case, lower case, number, special character
-- [ ] Passwords must match; email must be unused in both tables
-- [ ] Step two: phone, address, city, country, gender; seekers add their accessibility needs (`disability_type`: visual, hearing, mobility, cognitive, other) and a document (jpg, jpeg, png, pdf), both required
-- [ ] Phone number must be unused in both tables; the message is in English and Arabic and the form stays filled
-- [ ] Step one expires after one hour or 10 rejected attempts
-- [ ] Signed in and sent to the dashboard afterwards
+- [x] First name, last name, email, password, repeated password, role (seeker or publisher)
+- [x] Password: 8 characters or more, upper case, lower case, number, special character
+- [x] Passwords must match; email must be unused in both tables
+- [x] Step two: phone, address, city, country, gender; seekers add their accessibility needs (`disability_type`: visual, hearing, mobility, cognitive, other) and a document (jpg, jpeg, png, pdf), both required
+- [x] Phone number must be unused in both tables; the message is in English and Arabic and the form stays filled
+- [x] Step one expires after one hour or 10 rejected attempts
+- [x] Signed in and sent to the dashboard afterwards
 
 ### Reset password `/forgot-password`, `/verify`, `/reset-password-otp`
-- [ ] Email or phone number; message when it is not found
-- [ ] Six digit code, 5 minutes, 5 attempts, 5 requests an hour
-- [ ] New password twice with the same rules
-- [ ] Verified code works for 15 minutes, only in the same session, and once
+- [x] Email or phone number; message when it is not found
+- [x] Six digit code, 5 minutes, 5 attempts, 5 requests an hour
+- [x] New password twice with the same rules
+- [x] Verified code works for 15 minutes, only in the same session, and once
 
 ### Reset by link `/forget_password`, `/reset_password/<token>`
-- [ ] Email link valid for one hour; invalid and expired messages
+- [x] Email link valid for one hour; invalid and expired messages
 
 ### Seeker dashboard `/seekerdashboard`
 Signed in.
