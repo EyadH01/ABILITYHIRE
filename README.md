@@ -67,6 +67,7 @@ If `python main.py` reports a missing `libmysqlclient`, install `libmariadb-dev`
 | `MYSQL_HOST`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DB` | Local MySQL connection |
 | `DATABASE_URL` | Optional. Overrides the MySQL settings in production |
 | `GOOGLE_MAPS_BROWSER_KEY` | Browser key for the Maps JavaScript API, restricted to your website addresses. Without it, the map pages show a message instead of the map |
+| `CORS_ORIGINS` | Optional. Extra origins that may call the API, separated by commas. The native app origins are always allowed |
 | `GOOGLE_PLACES_API_KEY` | Optional. Server key for Places API (New). Without it, all categories come from OpenStreetMap |
 
 **Existing database:** apply new files in `Database/migrations/` in order, once each, before starting the new version:
@@ -102,7 +103,19 @@ To run it every Sunday at 03:00, add this line with `crontab -e` (change the pat
 0 3 * * 0 cd /path/to/ABILITYHIRE && .venv/bin/python scripts/sync_accessible_places.py >> sync_accessible_places.log 2>&1
 ```
 
-**Production:** `gunicorn wsgi:app` (see `Procfile`).
+**Front end:** needs Node 22. The old pages stay in place while screens move to the new front end in `frontend/`.
+
+```bash
+cd frontend
+npm install
+npm run dev                       # http://localhost:5173, sends /api to Flask on port 5000
+```
+
+`FLASK_URL=http://127.0.0.1:5055 npm run dev` uses another Flask address. The style guide is at http://localhost:5173/design (development only). `npm run build` writes `frontend/dist`, and Flask serves it at `/jobs`, `/jobs/<id>`, `/map`, `/assistant` and `/account`. Set `VITE_API_BASE_URL` while building to use an API on another address.
+
+`npm run lint`, `npm run typecheck`, `npm run knip`, `npm run test` and `npm run e2e` check the front end. See `docs/design-direction.md`, `docs/frontend-parity.md` and `docs/mobile-apps.md`.
+
+**Production:** run `npm ci && npm run build` in `frontend/`, then `gunicorn wsgi:app` (see `Procfile`).
 
 **Unit tests:**
 
@@ -125,6 +138,8 @@ python -m pytest tests/unit
 | `/notifications`, `/notifications/count` | GET | Notifications |
 | `/api/accessible_locations` | GET, POST, PUT, DELETE | Accessibility map data. Reading is public; changes need sign-in (401, or 403 without a seeker or publisher role). Without filters GET returns the hand-added centers. Filters: `city`, `category`, `disability` (`mobility`, `visual`, `hearing`, `cognitive`), and `north`, `south`, `east`, `west` together |
 | `/api/accessible_places?category=&lat=&lng=&radius=&lang=` | GET | Accessible places near a point. `category`: `restaurants`, `hotels`, `shops`, `clinics`, `rehabilitation_centers`, `street_features`. `radius` up to 5000 m |
+| `/api/auth/login`, `/api/auth/refresh`, `/api/auth/logout` | POST | Sign-in for the new front end and the apps. Needs the header `X-AbilityHire-Client: web` or `native` |
+| `/api/auth/me` | GET | Signed-in user, or `null` |
 | `/api/get_user_role` | GET | Role of the signed-in user, or `null` |
 | `/help` | GET | Help page |
 | `/update_settings` | POST | Save font size and notification settings |
@@ -143,6 +158,8 @@ website/
 accessibility_map/  standalone map page
 Database/           MySQL table dumps
 scripts/            local database setup
+frontend/           React and TypeScript front end
+docs/               design, parity checklist, mobile apps
 tests/              Playwright e2e test, unit tests in tests/unit
 ```
 
