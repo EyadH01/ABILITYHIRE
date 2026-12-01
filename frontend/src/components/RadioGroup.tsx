@@ -1,20 +1,20 @@
 import { useId } from "react";
 import { FieldError, RequirementNote, type FieldTexts } from "./FormField";
 
-interface RadioOption {
-  value: string;
+interface RadioOption<Value extends string> {
+  value: Value;
   label: string;
   hint?: string;
 }
 
-interface RadioGroupProps extends FieldTexts {
+interface RadioGroupProps<Value extends string> extends FieldTexts {
   name: string;
-  options: RadioOption[];
-  value: string | null;
-  onChange: (value: string) => void;
+  options: RadioOption<Value>[];
+  value: Value | null;
+  onChange: (value: Value) => void;
 }
 
-export function RadioGroup({
+export function RadioGroup<Value extends string>({
   label,
   hint,
   error,
@@ -23,7 +23,7 @@ export function RadioGroup({
   options,
   value,
   onChange,
-}: RadioGroupProps) {
+}: RadioGroupProps<Value>) {
   const id = useId();
   const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ");
   return (

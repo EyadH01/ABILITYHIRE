@@ -40,7 +40,7 @@ const PLACE: Place = {
 };
 
 describe("buttons", () => {
-  it.each(["primary", "secondary", "ghost", "danger", "link", "onPanel"] as const)(
+  it.each(["primary", "secondary", "ghost", "danger", "link", "onBand"] as const)(
     "%s runs its action",
     async (variant) => {
       const onPress = vi.fn();

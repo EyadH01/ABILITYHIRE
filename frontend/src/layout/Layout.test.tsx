@@ -154,12 +154,36 @@ describe("preferences", () => {
     expect(document.documentElement.dir).toBe("ltr");
   });
 
-  it("switches colors from the header", async () => {
+  it.each([
+    ["Dark", "dark"],
+    ["Calm", "calm"],
+    ["Light", "light"],
+  ])("switches to the %s colors from the header", async (label, theme) => {
+    document.documentElement.dataset.theme = theme === "light" ? "dark" : "light";
     await openPage("/");
-    await userEvent.click(screen.getByRole("button", { name: "Switch to dark colors" }));
-    expect(document.documentElement.dataset.theme).toBe("dark");
-    expect(localStorage.getItem("abilityHireMode")).toBe("dark");
-    expect(screen.getByRole("button", { name: "Switch to light colors" })).toBeTruthy();
+    await userEvent.click(screen.getByRole("button", { name: /^Colors:/ }));
+    await userEvent.click(screen.getByRole("menuitemradio", { name: label }));
+    expect(document.documentElement.dataset.theme).toBe(theme);
+    expect(localStorage.getItem("abilityHireMode")).toBe(theme);
+    expect(screen.getByRole("button", { name: `Colors: ${label}` })).toBeTruthy();
+  });
+
+  it("marks the chosen colors in the menu and works with the keyboard", async () => {
+    await openPage("/");
+    screen.getByRole("button", { name: "Colors: Light" }).focus();
+    await userEvent.keyboard("{Enter}");
+    expect(screen.getByRole("menuitemradio", { name: "Light", checked: true })).toBeTruthy();
+    expect(await accessibilityProblems()).toEqual([]);
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}{Enter}");
+    expect(document.documentElement.dataset.theme).toBe("calm");
+  });
+
+  it("offers the calm colors in the panel, in Arabic too", async () => {
+    await openPage("/", "ar");
+    await userEvent.click(screen.getByRole("button", { name: "إعدادات سهولة الاستخدام" }));
+    await userEvent.click(screen.getByRole("radio", { name: /هادئة/ }));
+    expect(document.documentElement.dataset.theme).toBe("calm");
+    expect(await accessibilityProblems()).toEqual([]);
   });
 
   it("changes contrast and text size from the panel", async () => {
@@ -184,7 +208,8 @@ describe("preferences", () => {
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
       throw new Error("blocked");
     });
-    await userEvent.click(screen.getByRole("button", { name: "Switch to dark colors" }));
+    await userEvent.click(screen.getByRole("button", { name: "Colors: Light" }));
+    await userEvent.click(screen.getByRole("menuitemradio", { name: "Dark" }));
     expect(document.documentElement.dataset.theme).toBe("dark");
   });
 });

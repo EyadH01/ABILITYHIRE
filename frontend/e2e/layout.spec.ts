@@ -14,7 +14,7 @@ async function open(page: Page, path: string, settings: Record<string, string> =
 }
 
 for (const language of ["en", "ar"]) {
-  for (const mode of ["light", "dark"]) {
+  for (const mode of ["light", "dark", "calm"]) {
     for (const contrast of ["normal", "more"]) {
       test(`no accessibility violations: ${language}, ${mode}, ${contrast} contrast`, async ({ page }) => {
         await page.emulateMedia({ reducedMotion: "reduce" });
@@ -140,6 +140,24 @@ test("reduced motion turns transitions off", async ({ page }) => {
     .getByRole("link", { name: "Find a job" })
     .evaluate((element) => parseFloat(getComputedStyle(element).transitionDuration));
   expect(duration).toBeLessThan(0.001);
+});
+
+test("the calm colors have no movement and more space between lines", async ({ page }) => {
+  const lineHeight = () =>
+    page
+      .locator("main p")
+      .first()
+      .evaluate((element) => parseFloat(getComputedStyle(element).lineHeight));
+  const transition = () =>
+    page
+      .getByRole("link", { name: "Find a job" })
+      .evaluate((element) => getComputedStyle(element).transitionProperty);
+  await open(page, "/", { abilityHireLang: "en", abilityHireMode: "light" });
+  const usual = await lineHeight();
+  expect(await transition()).not.toBe("none");
+  await page.evaluate(() => document.documentElement.setAttribute("data-theme", "calm"));
+  expect(await lineHeight()).toBeGreaterThan(usual);
+  expect(await transition()).toBe("none");
 });
 
 test("the app shell opens offline", async ({ page, context, browserName }) => {

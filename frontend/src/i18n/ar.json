@@ -34,8 +34,6 @@
     "theme": "الألوان",
     "light": "فاتحة",
     "dark": "داكنة",
-    "switchToDark": "استخدم الألوان الداكنة",
-    "switchToLight": "استخدم الألوان الفاتحة",
     "contrast": "تباين عالٍ",
     "contrastHint": "ألوان وحدود أوضح",
     "textSize": "حجم النص",
@@ -43,7 +41,10 @@
     "textSize2": "عادي",
     "textSize3": "كبير",
     "textSize4": "كبير جدًا",
-    "textSize5": "الأكبر"
+    "textSize5": "الأكبر",
+    "calm": "هادئة",
+    "calmHint": "ألوان هادئة بلا حركة ومسافة أكبر بين الأسطر",
+    "themeButton": "الألوان: {{theme}}"
   },
   "common": {
     "close": "إغلاق",
@@ -100,7 +101,7 @@
     "phone": "الهاتف",
     "distance": "على بعد {{distance}}",
     "directionsTo": "الاتجاهات إلى {{name}}",
-    "callPlace": "اتصل بـ {{name}}"
+    "callPlace": "اتصال بـ {{name}}"
   },
   "home": {
     "pageTitle": "الرئيسية",

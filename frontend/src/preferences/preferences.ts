@@ -1,12 +1,14 @@
 const LANGUAGES = ["en", "ar"] as const;
-const THEMES = ["light", "dark"] as const;
+export const THEMES = ["light", "dark", "calm"] as const;
 const CONTRASTS = ["normal", "more"] as const;
 export const TEXT_SIZES = ["1", "2", "3", "4", "5"] as const;
 
 export type Language = (typeof LANGUAGES)[number];
 
+export type Theme = (typeof THEMES)[number];
+
 export interface Preferences {
-  theme: (typeof THEMES)[number];
+  theme: Theme;
   contrast: (typeof CONTRASTS)[number];
   textSize: (typeof TEXT_SIZES)[number];
 }

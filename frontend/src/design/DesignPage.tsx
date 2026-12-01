@@ -31,13 +31,14 @@ import { SAMPLE_CITIES, SAMPLE_JOBS, SAMPLE_PLACE, SWATCHES } from "./samples";
 const THEMES = [
   { name: "Light", theme: "light", contrast: "normal" },
   { name: "Dark", theme: "dark", contrast: "normal" },
+  { name: "Calm", theme: "calm", contrast: "normal" },
   { name: "Light, high contrast", theme: "light", contrast: "more" },
   { name: "Dark, high contrast", theme: "dark", contrast: "more" },
 ] as const;
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="grid gap-6 border-t-2 border-border pt-8">
+    <section className="grid gap-6 border-t border-border-subtle more-contrast:border-t-2 pt-8">
       <h2 className="text-title">{title}</h2>
       {children}
     </section>
@@ -74,10 +75,10 @@ function Foundations() {
       <Section title="Identity">
         <div className="flex flex-wrap items-center gap-8">
           <Logo name="AbilityHire" />
-          <LogoMark className="size-20 rounded-slab bg-brand-panel text-on-brand-panel" />
+          <LogoMark className="size-20 rounded-slab bg-logo text-on-logo" />
           <LogoMark className="size-20 text-text" />
         </div>
-        <div className="overflow-hidden rounded-panel bg-brand-panel p-4">
+        <div className="overflow-hidden rounded-panel bg-band p-4">
           <PathScene title="Four people on a path of tactile paving" className="mx-auto w-full max-w-2xl" />
         </div>
       </Section>

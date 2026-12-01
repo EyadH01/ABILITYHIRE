@@ -34,7 +34,7 @@ export function JobCard({ job, isSaved = false, onToggleSaved, actions }: JobCar
   const { t, i18n } = useTranslation();
   const status = JOB_STATUSES[job.status];
   return (
-    <article className="flex h-full flex-col gap-4 rounded-slab border-2 border-border bg-surface-raised p-5">
+    <article className="flex h-full flex-col gap-4 rounded-slab border border-border-subtle more-contrast:border-2 bg-surface-raised p-5">
       <div className="flex items-start justify-between gap-3">
         <h3 className="text-xl">
           <Link to={`/jobs/${job.id}`} className="text-text">

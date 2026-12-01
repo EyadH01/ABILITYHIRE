@@ -50,7 +50,9 @@ export const SAMPLE_CITIES = ["Amman", "Irbid", "Zarqa", "Madaba", "Ma'an", "Jer
 
 export const SWATCHES = [
   { name: "Brand", style: "bg-brand" },
-  { name: "Brand panel", style: "bg-brand-panel" },
+  { name: "Band", style: "bg-band" },
+  { name: "Logo", style: "bg-logo" },
+  { name: "Subtle border", style: "bg-border-subtle" },
   { name: "Guide", style: "bg-guide" },
   { name: "Page", style: "bg-page" },
   { name: "Surface", style: "bg-surface" },

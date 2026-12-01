@@ -19,7 +19,7 @@ export interface Place {
 export function PlaceCard({ place }: { place: Place }) {
   const { t, i18n } = useTranslation();
   return (
-    <article className="flex h-full flex-col gap-3 rounded-slab border-2 border-border bg-surface-raised p-5">
+    <article className="flex h-full flex-col gap-3 rounded-slab border border-border-subtle more-contrast:border-2 bg-surface-raised p-5">
       <div>
         <h3 className="text-xl">
           <bdi>{place.name}</bdi>

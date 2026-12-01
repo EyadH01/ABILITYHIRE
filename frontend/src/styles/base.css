@@ -2,6 +2,8 @@
 @import "@fontsource-variable/readex-pro/wght.css";
 @import "./tokens.css";
 
+@custom-variant more-contrast ([data-contrast="more"] &);
+
 @theme inline {
   --color-*: initial;
   --color-transparent: transparent;
@@ -12,11 +14,16 @@
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
   --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
   --color-on-brand: var(--on-brand);
-  --color-brand-panel: var(--brand-panel);
-  --color-on-brand-panel: var(--on-brand-panel);
+  --color-band: var(--band);
+  --color-on-band: var(--on-band);
+  --color-band-action: var(--band-action);
+  --color-on-band-action: var(--on-band-action);
+  --color-logo: var(--logo);
+  --color-on-logo: var(--on-logo);
   --color-guide: var(--guide);
   --color-on-guide: var(--on-guide);
   --color-link: var(--link);
@@ -40,6 +47,8 @@
   --text-display--line-height: var(--display-leading);
   --text-title: clamp(1.625rem, 1.35rem + 1.2vw, 2.25rem);
   --text-title--line-height: var(--title-leading);
+  --text-lg--line-height: var(--body-leading);
+  --text-xl--line-height: var(--body-leading);
   --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -80,7 +89,7 @@
     color: var(--text);
     font-family: var(--font-sans);
     font-weight: 350;
-    line-height: 1.6;
+    line-height: var(--body-leading);
     overflow-wrap: break-word;
     -webkit-tap-highlight-color: transparent;
   }
@@ -88,19 +97,36 @@
   :lang(en) {
     --display-leading: 1.08;
     --title-leading: 1.2;
+    --body-leading: 1.6;
   }
 
   :lang(ar) {
     --display-leading: 1.35;
     --title-leading: 1.4;
-    line-height: 1.75;
+    --body-leading: 1.75;
+    line-height: var(--body-leading);
   }
 
   h1,
   h2,
   h3 {
+    color: var(--heading);
     font-weight: 650;
     text-wrap: balance;
+  }
+
+  .on-band :is(h1, h2, h3) {
+    color: var(--heading-on-band);
+  }
+
+  [data-theme="calm"]:lang(en),
+  [data-theme="calm"] :lang(en) {
+    --body-leading: 1.8;
+  }
+
+  [data-theme="calm"]:lang(ar),
+  [data-theme="calm"] :lang(ar) {
+    --body-leading: 1.95;
   }
 
   h1:focus {
@@ -130,6 +156,12 @@
   select,
   summary {
     cursor: pointer;
+  }
+
+  [data-theme="calm"] :is(*, ::before, ::after) {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -23,7 +23,7 @@ export function HomePage() {
   usePageTitle(t("home.pageTitle"));
   return (
     <>
-      <section className="overflow-hidden bg-brand-panel text-on-brand-panel">
+      <section className="on-band overflow-hidden bg-band text-on-band">
         <div className="page-width grid items-end gap-6 pt-10 lg:grid-cols-[1fr_1.15fr] lg:pt-12">
           <div className="self-center lg:pb-36">
             <h1 tabIndex={-1} className="text-display">
@@ -31,7 +31,7 @@ export function HomePage() {
             </h1>
             <p className="mt-5 max-w-prose text-lg">{t("home.introduction")}</p>
             <div className="mt-8">
-              <ButtonLink to="/jobs" variant="onPanel">
+              <ButtonLink to="/jobs" variant="onBand">
                 {t("home.findJobs")}
               </ButtonLink>
             </div>
@@ -79,7 +79,7 @@ export function HomePage() {
             {PLACE_FEATURES.map(({ label, icon: Icon }) => (
               <li
                 key={label}
-                className="flex flex-col gap-3 rounded-slab border-2 border-border bg-surface-raised p-4 sm:flex-row sm:items-center"
+                className="flex flex-col gap-3 rounded-slab border border-border-subtle more-contrast:border-2 bg-surface-raised p-4 sm:flex-row sm:items-center"
               >
                 <span
                   aria-hidden

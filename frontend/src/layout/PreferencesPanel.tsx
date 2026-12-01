@@ -3,7 +3,7 @@ import { RadioGroup } from "../components/RadioGroup";
 import { Select } from "../components/Select";
 import { SidePanel } from "../components/SidePanel";
 import { Switch } from "../components/Switch";
-import { TEXT_SIZES } from "../preferences/preferences";
+import { TEXT_SIZES, THEMES } from "../preferences/preferences";
 import { usePreferences } from "../preferences/usePreferences";
 import { LanguageSwitch } from "./LanguageSwitch";
 
@@ -23,12 +23,13 @@ export function PreferencesPanel({ isOpen, onOpenChange }: PreferencesPanelProps
           label={t("preferences.theme")}
           name="theme"
           isRequired
-          options={[
-            { value: "light", label: t("preferences.light") },
-            { value: "dark", label: t("preferences.dark") },
-          ]}
+          options={THEMES.map((value) => ({
+            value,
+            label: t(`preferences.${value}`),
+            hint: value === "calm" ? t("preferences.calmHint") : undefined,
+          }))}
           value={theme}
-          onChange={(value) => setPreference("theme", value === "dark" ? "dark" : "light")}
+          onChange={(value) => setPreference("theme", value)}
         />
         <Switch
           label={t("preferences.contrast")}

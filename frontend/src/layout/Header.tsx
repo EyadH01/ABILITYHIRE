@@ -1,4 +1,4 @@
-import { Accessibility, Bell, Menu, Moon, Sun } from "lucide-react";
+import { Accessibility, Bell, Menu } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, NavLink } from "react-router";
@@ -7,10 +7,10 @@ import { Logo } from "../brand/Logo";
 import { IconButton } from "../components/IconButton";
 import { SidePanel } from "../components/SidePanel";
 import { NAVIGATION } from "../navigation";
-import { usePreferences } from "../preferences/usePreferences";
 import { AccountLinks } from "./AccountLinks";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { PreferencesPanel } from "./PreferencesPanel";
+import { ThemeMenu } from "./ThemeMenu";
 
 const MENU_LINK = "flex min-h-12 items-center rounded-slab px-3 text-text no-underline hover:bg-surface";
 
@@ -40,20 +40,6 @@ function NotificationsLink() {
   );
 }
 
-function ThemeButton() {
-  const { t } = useTranslation();
-  const { theme, setPreference } = usePreferences();
-  const isDark = theme === "dark";
-  const Icon = isDark ? Sun : Moon;
-  return (
-    <IconButton
-      label={t(isDark ? "preferences.switchToLight" : "preferences.switchToDark")}
-      onPress={() => setPreference("theme", isDark ? "light" : "dark")}
-      icon={<Icon aria-hidden className="size-6" />}
-    />
-  );
-}
-
 function MobileMenu() {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
@@ -74,7 +60,7 @@ function MobileMenu() {
           </a>
           <div className="flex items-center gap-2">
             <LanguageSwitch />
-            <ThemeButton />
+            <ThemeMenu />
           </div>
           <AccountLinks />
         </div>
@@ -87,7 +73,7 @@ export function Header() {
   const { t } = useTranslation();
   const [isPreferencesOpen, setIsPreferencesOpen] = useState(false);
   return (
-    <header className="@container/header sticky top-0 z-30 border-b-2 border-border bg-page pt-[env(safe-area-inset-top)]">
+    <header className="@container/header sticky top-0 z-30 border-b border-border-subtle more-contrast:border-b-2 bg-page pt-[env(safe-area-inset-top)]">
       <div className="page-width flex min-h-16 items-center gap-2 lg:gap-4">
         <Link to="/" className="me-auto inline-flex min-h-12 items-center text-text no-underline lg:me-0">
           <Logo name={t("app.name")} />
@@ -109,7 +95,7 @@ export function Header() {
         </nav>
         <div className="hidden items-center lg:flex">
           <LanguageSwitch />
-          <ThemeButton />
+          <ThemeMenu />
         </div>
         <IconButton
           label={t("preferences.open")}

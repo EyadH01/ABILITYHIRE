@@ -30,8 +30,6 @@
     "theme": "Colors",
     "light": "Light",
     "dark": "Dark",
-    "switchToDark": "Switch to dark colors",
-    "switchToLight": "Switch to light colors",
     "contrast": "High contrast",
     "contrastHint": "Stronger colors and borders",
     "textSize": "Text size",
@@ -39,7 +37,10 @@
     "textSize2": "Normal",
     "textSize3": "Large",
     "textSize4": "Very large",
-    "textSize5": "Largest"
+    "textSize5": "Largest",
+    "calm": "Calm",
+    "calmHint": "Quiet colors, no movement, more space between lines",
+    "themeButton": "Colors: {{theme}}"
   },
   "common": {
     "close": "Close",

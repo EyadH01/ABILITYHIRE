@@ -8,7 +8,7 @@ export function BottomTabs() {
   return (
     <nav
       aria-label={t("navigation.main")}
-      className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-border bg-page ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-border-subtle more-contrast:border-t-2 bg-page ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <ul className="grid grid-cols-5">
         {NAVIGATION.map(({ to, label, icon: Icon }) => (

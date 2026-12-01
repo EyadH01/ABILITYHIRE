@@ -13,7 +13,7 @@ export function LogoMark({ className }: { className?: string }) {
 export function Logo({ name }: { name: string }) {
   return (
     <span className="inline-flex items-center gap-1.5">
-      <span className="rounded-slab bg-brand-panel text-on-brand-panel">
+      <span className="rounded-slab bg-logo text-on-logo">
         <LogoMark className="size-10" />
       </span>
       <bdi className="text-xl font-bold @max-[19rem]/header:sr-only">{name}</bdi>

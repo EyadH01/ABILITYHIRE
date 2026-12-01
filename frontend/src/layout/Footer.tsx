@@ -1,14 +1,14 @@
 import { useTranslation } from "react-i18next";
 import { Logo } from "../brand/Logo";
 
-const FOOTER_LINK = "inline-flex min-h-12 min-w-12 items-center justify-center text-on-brand-panel";
+const FOOTER_LINK = "inline-flex min-h-12 min-w-12 items-center justify-center text-on-band";
 
 export function Footer() {
   const { t } = useTranslation();
   return (
     <footer
       aria-label={t("navigation.footer")}
-      className="mt-16 bg-brand-panel pb-[calc(5rem+env(safe-area-inset-bottom))] text-on-brand-panel lg:pb-0"
+      className="mt-16 on-band border-t border-border-subtle more-contrast:border-t-0 bg-band pb-[calc(5rem+env(safe-area-inset-bottom))] text-on-band lg:pb-0"
     >
       <div className="page-width flex flex-wrap items-center justify-between gap-x-10 gap-y-4 py-8">
         <div>

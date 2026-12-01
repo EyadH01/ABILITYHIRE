@@ -26,6 +26,7 @@ The front end needs Node 22. All commands must pass without warnings. `IPHONE_BR
 
 - Read `docs/design-direction.md` first. The style guide is at `/design` in development.
 - Colors only from the tokens in `frontend/src/styles/tokens.css`, sizes only in `rem`, logical properties only. `styleRules.test.ts` and `tokens.test.ts` enforce it.
+- Purple and gold are accents. Large backgrounds stay almost without color. Nothing moves in the calm theme.
 - Every status has a tone, an icon and text.
 - One primary action per screen.
 - Panels use `SidePanel`, questions use `ConfirmDialog`, messages use toasts. Never `alert`, `confirm` or `prompt`.
