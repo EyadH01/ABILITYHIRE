@@ -86,7 +86,7 @@
     "salary": "Salary",
     "city": "City",
     "posted": "Posted",
-    "welcomes": "Welcomes",
+    "welcomes": "Accessibility support for",
     "open": "Open",
     "closed": "Closed",
     "inProgress": "In progress",
@@ -104,26 +104,26 @@
   "home": {
     "pageTitle": "Home",
     "title": "Work that fits the way you work",
-    "introduction": "AbilityHire connects people with disabilities in Jordan with employers who are ready for them.",
+    "introduction": "AbilityHire connects people with disabilities in Jordan with employers who offer the accommodations they need.",
     "findJobs": "Find a job",
     "postJob": "Post a job",
     "pathTitle": "From first visit to first day",
     "step1Title": "Tell us how you work",
     "step1Text": "Create an account and say what you need. You decide what to share.",
     "step2Title": "Find a job that fits",
-    "step2Text": "Search by city, salary and the disabilities an employer is ready to support.",
+    "step2Text": "Search by city, salary and the accommodations an employer offers.",
     "step3Title": "Apply in one step",
     "step3Text": "Send your application. The employer is told right away.",
     "mapTitle": "Know before you go",
     "mapText": "Check places in Amman, Irbid, Zarqa, Madaba, Ma'an and Jerash before you leave home.",
     "openMap": "Open the map",
     "employersTitle": "Hiring?",
-    "employersText": "Say which disabilities your workplace is ready for, and reach people who match.",
+    "employersText": "Say which accommodations your workplace offers, and reach people who match.",
     "sceneAlt": "Four people on a path of tactile paving: one uses a white cane, one uses a wheelchair, one is signing, and one wears a sunflower lanyard for a hidden disability.",
     "ramps": "Ramps",
     "elevators": "Elevators",
     "toilets": "Accessible toilets",
-    "parking": "Disabled parking"
+    "parking": "Accessible parking"
   },
   "placeholder": {
     "title": "This screen is being built",
@@ -165,8 +165,8 @@
     "city": "City",
     "country": "Country",
     "gender": "Gender",
-    "disabilityType": "Type of disability",
-    "document": "Disability document"
+    "disabilityType": "Accessibility needs",
+    "document": "Supporting document"
   },
   "signIn": {
     "title": "Sign in",
