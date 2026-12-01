@@ -2,12 +2,15 @@
 <html lang="ar">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مراكز ذوي الاحتياجات الخاصة في الأردن</title>
   <style>
     body { margin: 0; font-family: sans-serif; background-color: #121212; color: white; }
-    #map { height: 90vh; width: 100%; }
+    #map { height: 80vh; width: 100%; }
     #controls {
       display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       justify-content: space-between;
       align-items: center;
       padding: 10px;
@@ -20,30 +23,81 @@
       border: none;
       border-radius: 5px;
     }
+    select:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid #facc15;
+      outline-offset: 2px;
+    }
+    .lang-btn[aria-pressed="true"] { background-color: #1d4ed8; }
+    #category-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      margin: 0;
+      padding: 8px 10px;
+      border: none;
+      background-color: #1f1f1f;
+    }
+    #category-list label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .category-color { width: 14px; height: 14px; border-radius: 50%; border: 2px solid white; }
+    #map-message, #places-count { min-height: 1.4em; margin: 0; padding: 6px 10px; background-color: #1f1f1f; }
+    #map-attribution { margin: 0; padding: 6px 10px; font-size: 13px; }
+    #map-attribution a { color: #93c5fd; }
+    .place-details { color: #111827; line-height: 1.6; }
   </style>
 </head>
 <body>
   <div id="controls">
     <div>
-      <label for="filter">تصفية حسب نوع الإعاقة:</label>
+      <label for="filter" data-text="filterLabel">تصفية حسب نوع الإعاقة:</label>
       <select id="filter">
-        <option value="all">الكل</option>
-        <option value="حركي">حركية</option>
-        <option value="بصري">بصرية</option>
-        <option value="سمعي">سمعية</option>
-        <option value="معرفي">معرفية</option>
+        <option value="all" data-text="filterAll">الكل</option>
+        <option value="حركي" data-disability="mobility" data-text="filterMobility">حركية</option>
+        <option value="بصري" data-disability="visual" data-text="filterVisual">بصرية</option>
+        <option value="سمعي" data-disability="hearing" data-text="filterHearing">سمعية</option>
+        <option value="معرفي" data-disability="cognitive" data-text="filterCognitive">معرفية</option>
       </select>
     </div>
-    <button onclick="showNearest()">أقرب مركز إليك</button>
+    <div>
+      <label for="city" data-text="cityLabel">المدينة:</label>
+      <select id="city">
+        <option value="" data-text="chooseCity">اختر مدينة</option>
+      </select>
+    </div>
+    <button onclick="showNearest()" data-text="nearestButton">أقرب مركز إليك</button>
+    <div>
+      <button class="lang-btn" data-lang="en" lang="en" onclick="setLanguage('en')">English</button>
+      <button class="lang-btn" data-lang="ar" lang="ar" onclick="setLanguage('ar')">عربي</button>
+    </div>
   </div>
 
-  <div id="map"></div>
+  <fieldset id="category-list">
+    <legend data-text="legend">الأماكن على الخريطة</legend>
+  </fieldset>
+  <p id="map-message" role="status"></p>
+  <p id="places-count" role="status"></p>
+
+  <div id="map" role="region"></div>
+  <p id="map-attribution" dir="ltr">
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+  </p>
+
+  <script src="https://unpkg.com/@googlemaps/markerclusterer@2.5.3/dist/index.min.js"></script>
+  <script src="{{ url_for('static', filename='js/accessible_places_explorer.js') }}"></script>
 
   <script>
     let map, userMarker;
     let userLocation;
     let markers = [];
     let centers = [];
+    let currentLang = new URLSearchParams(window.location.search).get('lang') || localStorage.getItem('abilityHireLang');
+    if (!['en', 'ar'].includes(currentLang)) currentLang = 'ar';
+    const placesExplorer = createPlacesExplorer(() => currentLang);
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('abilityHireLang', lang);
+      placesExplorer.applyLanguage();
+    }
 
     async function fetchCenters() {
       try {
@@ -56,6 +110,7 @@
             lat: loc.latitude,
             lng: loc.longitude,
             types: loc.features,
+            disabilities: loc.disabilities,
             phone: loc.phone_number,
             openingHours: loc.opening_hours,
             address: loc.address
@@ -92,21 +147,26 @@
           });
 
           fetchCenters();
-        });
+        }, fetchCenters);
       } else {
         fetchCenters();
       }
 
       document.getElementById("filter").addEventListener("change", renderCenters);
+      const attribution = document.getElementById("map-attribution");
+      attribution.style.background = "rgba(0, 0, 0, 0.7)";
+      map.controls[google.maps.ControlPosition.BOTTOM_LEFT].push(attribution);
+      placesExplorer.start(map);
     }
 
     function renderCenters() {
       markers.forEach(m => m.setMap(null));
       markers = [];
       const selected = document.getElementById("filter").value;
+      const selectedDisability = document.getElementById("filter").selectedOptions[0].dataset.disability;
 
       centers.forEach(center => {
-        if (selected === "all" || center.types.includes(selected)) {
+        if (selected === "all" || center.types.includes(selected) || center.disabilities.includes(selectedDisability)) {
           const marker = new google.maps.Marker({
             position: { lat: center.lat, lng: center.lng },
             map: map,
@@ -147,7 +207,7 @@
 
     function showNearest() {
       if (!userLocation) {
-        alert("لم يتم تحديد موقعك بعد.");
+        placesExplorer.announce(placesExplorer.text("locationUnknown"));
         return;
       }
       let nearest = null;
@@ -167,7 +227,7 @@
       if (nearest) {
         map.setCenter({ lat: nearest.lat, lng: nearest.lng });
         map.setZoom(14);
-        alert(`أقرب مركز إليك هو: ${nearest.name}`);
+        placesExplorer.announce(`${placesExplorer.text("nearestIs")} ${nearest.name}`);
       }
     }
   </script>
