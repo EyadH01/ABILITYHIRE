@@ -21,6 +21,7 @@ JOB_COLUMNS = (
     "disability_type",
     "job_type",
     "accommodation_tags",
+    "currency",
 )
 SELECT_JOB_COLUMNS = ", ".join(f"j.{column}" for column in JOB_COLUMNS)
 PAGE_SIZE = 12
@@ -42,6 +43,7 @@ def job_from_row(row, saved_ids=frozenset(), applied_ids=frozenset()):
         "description": values["jobdescription"],
         "city": values["City"],
         "salary": float(values["Salary"]),
+        "currency": values["currency"],
         "posted_on": values["PostingDate"].isoformat(),
         "status": values["Status"],
         "disability_type": values["disability_type"],

@@ -7,7 +7,7 @@ function CaneUser() {
   return (
     <g strokeLinecap="round" strokeLinejoin="round" fill="none">
       <path d="M112 250V338" stroke="var(--clothes-terracotta)" strokeWidth="58" />
-      <path d="M98 372 86 440M124 372 144 440" stroke="var(--trousers)" strokeWidth="24" />
+      <path d="M98 372 86 440M124 372 144 440" stroke="var(--trousers-denim)" strokeWidth="24" />
       <path d="M128 262 168 320" stroke="var(--skin-deep)" strokeWidth="20" />
       <path d="M170 318 232 466" stroke="var(--cane-edge)" strokeWidth="11" />
       <path d="M170 318 232 466" stroke="var(--cane)" strokeWidth="6" />
@@ -23,7 +23,7 @@ function WheelchairUser() {
   return (
     <g strokeLinecap="round" strokeLinejoin="round" fill="none">
       <path d="M300 292V352" stroke="var(--clothes-sky)" strokeWidth="56" />
-      <path d="M302 376H362L374 432" stroke="var(--trousers)" strokeWidth="24" />
+      <path d="M302 376H362L374 432" stroke="var(--trousers-cocoa)" strokeWidth="24" />
       <path d="M262 300V374H330" stroke="var(--wheelchair)" strokeWidth="10" />
       <circle cx="296" cy="398" r="46" stroke="var(--wheelchair)" strokeWidth="10" />
       <circle cx="296" cy="398" r="7" fill="var(--wheelchair)" />
@@ -40,7 +40,7 @@ function Signer() {
   return (
     <g strokeLinecap="round" strokeLinejoin="round" fill="none">
       <path d="M470 246V332" stroke="var(--clothes-sage)" strokeWidth="60" />
-      <path d="M458 372V440M484 372V440" stroke="var(--trousers)" strokeWidth="24" />
+      <path d="M458 372V440M484 372V440" stroke="var(--trousers-denim)" strokeWidth="24" />
       <path d="M450 258 422 300 448 270" stroke="var(--skin-light)" strokeWidth="18" />
       <path d="M490 258 528 284 516 230" stroke="var(--skin-light)" strokeWidth="18" />
       <path d="M508 224 500 198M517 220V190M526 224 536 200" stroke="var(--skin-light)" strokeWidth="8" />
@@ -54,12 +54,12 @@ function Signer() {
 function LanyardWearer() {
   return (
     <g strokeLinecap="round" strokeLinejoin="round" fill="none">
-      <path d="M622 252V336" stroke="var(--clothes-mauve)" strokeWidth="58" />
-      <path d="M610 372V440M636 372V440" stroke="var(--trousers)" strokeWidth="24" />
+      <path d="M622 252V336" stroke="var(--clothes-plum)" strokeWidth="58" />
+      <path d="M610 372V440M636 372V440" stroke="var(--trousers-cocoa)" strokeWidth="24" />
       <path d="M600 262 590 336M644 262 658 330" stroke="var(--skin-medium)" strokeWidth="18" />
       <path d="M606 230 622 296 638 230" stroke="var(--lanyard)" strokeWidth="7" />
       <rect x="607" y="294" width="30" height="36" rx="5" fill="var(--cane)" />
-      <circle cx="622" cy="312" r="10" fill="var(--guide)" />
+      <circle cx="622" cy="312" r="10" fill="var(--sunflower)" />
       <circle cx="622" cy="312" r="4" fill="var(--on-guide)" />
       <circle cx="622" cy="184" r="31" fill="var(--skin-medium)" />
       <path d="M596 178c0-40 54-40 54 0" stroke="var(--hair-dark)" strokeWidth="17" />
@@ -70,14 +70,14 @@ function LanyardWearer() {
 export function PathScene({ title, className }: { title: string; className?: string }) {
   return (
     <svg viewBox="0 128 720 410" role="img" aria-label={title} className={`overflow-visible ${className}`}>
-      <g stroke="var(--guide)" strokeWidth="9" strokeLinecap="round">
+      <g stroke="var(--guide)" strokeWidth="6.5" strokeLinecap="round">
         {GUIDE_BARS.map((y) => (
           <path key={y} d={`M-2400 ${y}H386M526 ${y}H3000`} />
         ))}
       </g>
       <g fill="var(--guide)">
         {STOP_DOTS.map(({ cx, cy }) => (
-          <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="7" />
+          <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="5.5" />
         ))}
       </g>
       <CaneUser />

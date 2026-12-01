@@ -18,6 +18,7 @@
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
   --color-on-brand: var(--on-brand);
+  --color-hero: var(--hero);
   --color-band: var(--band);
   --color-on-band: var(--on-band);
   --color-band-action: var(--band-action);
@@ -197,11 +198,11 @@
     inset-inline-start: 0.5rem;
     inline-size: 1.25rem;
     border-radius: 0.25rem;
-    background: repeating-linear-gradient(to right, var(--guide) 0 0.25rem, transparent 0.25rem 0.5rem);
+    background: repeating-linear-gradient(to right, var(--guide) 0 0.1875rem, transparent 0.1875rem 0.5rem);
   }
 
   .guide-strip {
-    background: repeating-linear-gradient(to bottom, var(--guide) 0 0.25rem, transparent 0.25rem 0.5rem);
+    background: repeating-linear-gradient(to bottom, var(--guide) 0 0.1875rem, transparent 0.1875rem 0.5rem);
   }
 
   .slab-dots {

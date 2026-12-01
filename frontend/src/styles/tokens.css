@@ -16,8 +16,8 @@
   --on-brand: #ffffff;
   --logo: #1f6f78;
   --on-logo: #ffffff;
-  --guide: #e8b33a;
-  --on-guide: #3a2b0c;
+  --guide: #cfa552;
+  --on-guide: #33270c;
   --link: #1a636b;
   --focus-inner: #ffffff;
   --focus-outer: #185a62;
@@ -34,14 +34,13 @@
   --neutral-surface: #ececea;
   --hair-dark: #2e2b2b;
   --hair-brown: #7f5f3e;
-  --scarf: #8a6d82;
-  --lanyard: #5c8a5c;
-  --clothes-sky: #a3b1c2;
-  --trousers: #61666a;
+  --scarf: #8e6091;
+  --lanyard: #4c8a58;
+  --clothes-sky: #7f9ac0;
   --cane: #ffffff;
   --cane-edge: #54595c;
-  --cane-tip: #c76675;
-  --wheelchair: #74797d;
+  --cane-tip: #c9604f;
+  --wheelchair: #4f6387;
   --skin-deep: #80573f;
   --skin-medium: #b98760;
   --skin-light: #deb899;
@@ -54,9 +53,13 @@
   --category-shops: #8f7300;
   --category-street: #4a4a4a;
   --on-category: #ffffff;
-  --clothes-terracotta: #b9826d;
-  --clothes-mauve: #a797b2;
-  --clothes-sage: #adb894;
+  --clothes-terracotta: #c47c5e;
+  --clothes-sage: #93aa7c;
+  --hero: #fbfaf7;
+  --clothes-plum: #a782a6;
+  --sunflower: #dcc583;
+  --trousers-denim: #5b7095;
+  --trousers-cocoa: #8c6c57;
 }
 
 [data-theme="dark"] {
@@ -77,8 +80,8 @@
   --on-brand: #0f2629;
   --logo: #2a656d;
   --on-logo: #f2f4f3;
-  --guide: #d3a84f;
-  --on-guide: #2a2110;
+  --guide: #b8954f;
+  --on-guide: #241c0a;
   --link: #8ec9d0;
   --focus-inner: #1c1e20;
   --focus-outer: #9ad1d8;
@@ -95,9 +98,8 @@
   --neutral-surface: #373a3c;
   --hair-dark: #4b4645;
   --hair-brown: #8a6b4b;
-  --trousers: #8f9498;
   --cane-edge: #8b8f92;
-  --wheelchair: #adb1b4;
+  --wheelchair: #8fa0bd;
   --scrim: rgb(8 9 10 / 66%);
   --category-hospitals: #69aee8;
   --category-clinics: #a3ebff;
@@ -107,6 +109,16 @@
   --category-shops: #f2d985;
   --category-street: #a1a1a2;
   --on-category: #1c1e20;
+  --hero: #1c1e20;
+  --clothes-terracotta: #b87860;
+  --clothes-sky: #7f97b8;
+  --clothes-sage: #90a37e;
+  --clothes-plum: #a184a0;
+  --sunflower: #cdb87c;
+  --scarf: #96709a;
+  --lanyard: #5f9a6a;
+  --trousers-denim: #7186a8;
+  --trousers-cocoa: #9c7f6b;
 }
 
 [data-theme="calm"] {
@@ -126,7 +138,7 @@
   --on-brand: #fafaf9;
   --logo: #4f676a;
   --on-logo: #fafaf9;
-  --guide: #cdc3ab;
+  --guide: #c3b799;
   --on-guide: #3a352b;
   --link: #455c5f;
   --focus-inner: #fafaf9;
@@ -144,14 +156,13 @@
   --neutral-surface: #e7e7e6;
   --hair-dark: #5a5858;
   --hair-brown: #7d756b;
-  --scarf: #a59aa2;
-  --lanyard: #8b958b;
-  --clothes-sky: #b5bbc1;
-  --trousers: #848788;
+  --scarf: #a795a8;
+  --lanyard: #8f9c8f;
+  --clothes-sky: #a9b4c2;
   --cane: #fafaf9;
   --cane-edge: #848788;
   --cane-tip: #a9999c;
-  --wheelchair: #848788;
+  --wheelchair: #868d99;
   --skin-deep: #8b786c;
   --skin-medium: #b09d8e;
   --skin-light: #cdbfb3;
@@ -164,9 +175,13 @@
   --category-shops: #4c2e0c;
   --category-street: #585859;
   --on-category: #fafaf9;
-  --clothes-terracotta: #bfaea6;
-  --clothes-mauve: #b3aeb6;
-  --clothes-sage: #b9bdb1;
+  --clothes-terracotta: #c0a697;
+  --clothes-sage: #b2b9a5;
+  --hero: #f6f6f4;
+  --clothes-plum: #b5a9b5;
+  --sunflower: #cfc7b0;
+  --trousers-denim: #8992a0;
+  --trousers-cocoa: #a09286;
 }
 
 [data-contrast="more"] {
@@ -207,7 +222,6 @@
   --scarf: #6b3f61;
   --lanyard: #17661f;
   --clothes-sky: #5f7ea3;
-  --trousers: #303538;
   --cane: #ffffff;
   --cane-edge: #000000;
   --cane-tip: #ff6b7d;
@@ -224,8 +238,12 @@
   --category-street: #45444c;
   --on-category: #ffffff;
   --clothes-terracotta: #a4512f;
-  --clothes-mauve: #7c5f91;
   --clothes-sage: #7c8c4c;
+  --hero: #ffffff;
+  --sunflower: #ffc629;
+  --clothes-plum: #7c5f91;
+  --trousers-denim: #303538;
+  --trousers-cocoa: #303538;
 }
 
 [data-theme="dark"][data-contrast="more"] {
@@ -268,13 +286,15 @@
   --on-category: #000000;
   --on-band: #ffffff;
   --on-band-action: #000000;
-  --trousers: #c8ccce;
   --cane-edge: #ffffff;
   --clothes-terracotta: #d9906f;
-  --clothes-mauve: #bfa4d2;
   --clothes-sky: #a9c6e6;
   --clothes-sage: #c5d39b;
   --hair-dark: #5c5654;
   --scarf: #c79bbd;
   --lanyard: #6fc078;
+  --hero: #000000;
+  --clothes-plum: #bfa4d2;
+  --trousers-denim: #c8ccce;
+  --trousers-cocoa: #c8ccce;
 }

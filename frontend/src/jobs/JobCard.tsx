@@ -5,7 +5,7 @@ import { Link } from "react-router";
 import { IconButton } from "../components/IconButton";
 import { StatusPill } from "../components/StatusPill";
 import type { StatusTone } from "../components/statusTone";
-import { formatDate, formatSalary } from "../i18n/format";
+import { formatDate, formatSalary, languageOf } from "../i18n/format";
 import { AccommodationList } from "./AccommodationList";
 import type { Job } from "./job";
 
@@ -27,9 +27,14 @@ export function JobCard({ job, onToggleSaved, actions }: JobCardProps) {
   return (
     <article className="flex h-full flex-col gap-4 rounded-slab border border-border-subtle bg-surface-raised p-5 more-contrast:border-2">
       <div className="flex items-start justify-between gap-3">
-        <h3 className="text-xl">
-          <Link to={`/jobs/${job.id}`} className="inline-flex min-h-12 items-center">
-            <bdi>{job.title}</bdi>
+        <h3 className="grow text-xl">
+          <Link
+            to={`/jobs/${job.id}`}
+            dir="auto"
+            lang={languageOf(job.title)}
+            className="block min-h-12 content-center text-start"
+          >
+            {job.title}
           </Link>
         </h3>
         {onToggleSaved && (
@@ -49,16 +54,12 @@ export function JobCard({ job, onToggleSaved, actions }: JobCardProps) {
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
         <dt className="text-text-muted">{t("job.salary")}</dt>
         <dd className="font-semibold">
-          <bdi>{formatSalary(job.salary, i18n.language)}</bdi>
+          <bdi>{formatSalary(job.salary, job.currency, i18n.language)}</bdi>
         </dd>
-        <dt className="text-text-muted">{t("job.type")}</dt>
-        <dd>{t(job.job_type ? `jobType.${job.job_type}` : "job.notSpecified")}</dd>
-        {job.disability_type && (
+        {job.job_type && (
           <>
-            <dt className="text-text-muted">{t("job.welcomes")}</dt>
-            <dd>
-              <bdi>{job.disability_type}</bdi>
-            </dd>
+            <dt className="text-text-muted">{t("job.type")}</dt>
+            <dd>{t(`jobType.${job.job_type}`)}</dd>
           </>
         )}
         <dt className="text-text-muted">{t("job.posted")}</dt>
@@ -66,7 +67,11 @@ export function JobCard({ job, onToggleSaved, actions }: JobCardProps) {
           <time dateTime={job.posted_on}>{formatDate(job.posted_on, i18n.language)}</time>
         </dd>
       </dl>
-      {job.accommodations.length > 0 && <AccommodationList accommodations={job.accommodations} />}
+      {job.accommodations.length > 0 ? (
+        <AccommodationList accommodations={job.accommodations} />
+      ) : (
+        <p className="text-text-muted">{t("job.askEmployer")}</p>
+      )}
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
         <span className="flex flex-wrap gap-2">
           <StatusPill tone={status.tone}>{t(status.label)}</StatusPill>

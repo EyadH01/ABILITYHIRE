@@ -19,7 +19,7 @@ export const THEMES = {
   "calm high contrast": { layers: [":root", CALM, HIGH_CONTRAST], minimumContrast: 7 },
 };
 
-export const BACKGROUNDS = ["page", "surface", "surface-raised", "band"];
+export const BACKGROUNDS = ["page", "surface", "surface-raised", "band", "hero"];
 export const MINIMUM_COLOR_DIFFERENCE = 12;
 const MINIMUM_MARKER_CONTRAST = 3;
 const STATUS_TONES = ["success", "info", "warning", "danger", "neutral"];
@@ -42,14 +42,16 @@ const PAIRS = [
   ...STATUS_TONES.map((tone) => ["text", `${tone}-surface`]),
   ["on-brand", "brand"],
   ["on-brand", "brand-hover"],
+  ["text", "hero"],
   ["on-band", "band"],
-  ["band-action", "band"],
+  ["band-action", "hero"],
   ["on-band-action", "band-action"],
   ["on-logo", "logo"],
   ["on-guide", "guide"],
   ["on-danger", "danger"],
   ["focus-outer", "page"],
   ["focus-outer", "surface"],
+  ["focus-outer", "hero"],
   ["focus-outer", "focus-inner"],
 ];
 

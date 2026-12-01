@@ -13,6 +13,7 @@ function job(id: number, changes: Partial<Job> = {}): Job {
     description: "",
     city: "Amman",
     salary: 900,
+    currency: "JOD",
     posted_on: "2026-11-20",
     status: "Open",
     disability_type: "Other",

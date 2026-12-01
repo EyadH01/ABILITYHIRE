@@ -937,7 +937,7 @@ def postjobs():
         # Format date and salary
         for job in jobs:
             job['postingdate'] = job['postingdate'].strftime('%b %d, %Y')
-            job['salary'] = f"{job['salary']:,.0f} USD"
+            job['salary'] = f"{job['salary']:,.0f} JOD"
 
         cursor.close()
         favorite_job_ids = get_favorite_job_ids(session['user_id'], 'publisher')

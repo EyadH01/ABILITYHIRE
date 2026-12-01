@@ -20,6 +20,7 @@ export interface Job {
   description: string;
   city: string;
   salary: number;
+  currency: string;
   posted_on: string;
   status: "Open" | "Closed" | "In Progress";
   disability_type: string | null;

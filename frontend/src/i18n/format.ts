@@ -4,13 +4,15 @@ function locale(language: string) {
   return LOCALES[language] ?? language;
 }
 
-export function formatSalary(amount: number, language: string) {
-  return new Intl.NumberFormat(locale(language), {
-    style: "currency",
-    currency: "USD",
-    currencyDisplay: "name",
-    maximumFractionDigits: 0,
-  }).format(amount);
+const CURRENCY_NAMES: Record<string, Record<string, string>> = { ar: { JOD: "دينار" } };
+
+export function formatSalary(amount: number, currency: string, language: string) {
+  const number = new Intl.NumberFormat(locale(language), { maximumFractionDigits: 2 }).format(amount);
+  return `${number} ${CURRENCY_NAMES[language]?.[currency] ?? currency}`;
+}
+
+export function languageOf(text: string) {
+  return /[\u0600-\u06ff]/.test(text) ? "ar" : "en";
 }
 
 export function formatDate(isoDate: string, language: string) {

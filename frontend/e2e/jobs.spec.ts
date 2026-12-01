@@ -7,6 +7,7 @@ const job = (id: number) => ({
   description: "",
   city: "Amman",
   salary: 900,
+  currency: "JOD",
   posted_on: "2026-11-20",
   status: "Open",
   disability_type: "Hearing impairment",

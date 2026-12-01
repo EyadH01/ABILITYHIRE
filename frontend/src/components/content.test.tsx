@@ -24,6 +24,7 @@ const JOB: Job = {
   title: "Tester",
   city: "Amman",
   salary: 900,
+  currency: "JOD",
   posted_on: "2026-11-20",
   status: "Open",
   disability_type: "Visual impairment",
@@ -91,7 +92,7 @@ describe("JobCard", () => {
   it("links to the job and shows every fact in words", async () => {
     renderWithApp(<JobCard job={JOB} />);
     expect(screen.getByRole("link", { name: "Tester" }).getAttribute("href")).toBe("/jobs/7");
-    for (const text of ["Amman", "900 US dollars", "Visual impairment", "Open", "Remote", "Flexible hours"]) {
+    for (const text of ["Amman", "900 JOD", "Open", "Remote", "Flexible hours"]) {
       expect(screen.getByText(text)).toBeTruthy();
     }
     expect(document.querySelector("time")?.dateTime).toBe("2026-11-20");
@@ -107,15 +108,22 @@ describe("JobCard", () => {
     expect(onToggleSaved).toHaveBeenCalledOnce();
   });
 
-  it("says when an old job has no type and shows applications", () => {
-    renderWithApp(
-      <JobCard
-        job={{ ...JOB, job_type: null, accommodations: [], disability_type: null, has_applied: true }}
-      />,
-    );
-    expect(screen.getByText("Not specified")).toBeTruthy();
+  it.each([
+    ["مطوّر واجهات", "ar"],
+    ["Tester", "en"],
+  ])("marks the language and direction of the title %s", (title, language) => {
+    renderWithApp(<JobCard job={{ ...JOB, title }} />);
+    const link = screen.getByRole("link", { name: title });
+    expect(link.getAttribute("lang")).toBe(language);
+    expect(link.getAttribute("dir")).toBe("auto");
+  });
+
+  it("hides what is not known and never shows an impairment", () => {
+    renderWithApp(<JobCard job={{ ...JOB, job_type: null, accommodations: [], has_applied: true }} />);
+    expect(screen.queryByText("Job type")).toBeNull();
+    expect(screen.getByText("Accessibility details: ask the employer")).toBeTruthy();
     expect(screen.getByText("You applied")).toBeTruthy();
-    expect(screen.queryByText("Accessibility support for")).toBeNull();
+    expect(screen.queryByText(/impairment/)).toBeNull();
   });
 
   it.each([
@@ -278,8 +286,9 @@ describe("small components", () => {
 
 describe("formats", () => {
   it("uses the same digits in both languages", () => {
-    expect(formatSalary(1200, "en")).toBe("1,200 US dollars");
-    expect(formatSalary(1200, "ar")).toContain("1,200");
+    expect(formatSalary(1200, "JOD", "en")).toBe("1,200 JOD");
+    expect(formatSalary(750.5, "JOD", "ar")).toBe("750.5 دينار");
+    expect(formatSalary(10, "EUR", "ar")).toBe("10 EUR");
     expect(formatDate("2026-11-20", "en")).toBe("20 Nov 2026");
     expect(formatDate("2026-11-20", "ar")).toContain("20");
   });

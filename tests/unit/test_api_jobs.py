@@ -56,7 +56,7 @@ def test_a_job_has_every_field(client, add_job):
     sign_in(client)
     job_id = add_job(job_type="remote", accommodation_tags=",flexible_hours,quiet_workspace,")
     assert search(client)["jobs"] == [{
-        "id": job_id, "title": "Tester", "description": "Test websites", "city": "Amman", "salary": 900.0,
+        "id": job_id, "title": "Tester", "description": "Test websites", "city": "Amman", "salary": 900.0, "currency": "JOD",
         "posted_on": "2026-01-01", "status": "Open", "disability_type": "Other", "job_type": "remote",
         "accommodations": ["flexible_hours", "quiet_workspace"], "is_saved": False, "has_applied": False,
     }]

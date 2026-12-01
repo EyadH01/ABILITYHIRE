@@ -1,0 +1,1 @@
+ALTER TABLE job ADD COLUMN currency char(3) NOT NULL DEFAULT 'JOD';

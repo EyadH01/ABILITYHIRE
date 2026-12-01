@@ -86,7 +86,7 @@ export function HomePage() {
   usePageTitle(t("home.pageTitle"));
   return (
     <>
-      <section className="overflow-hidden bg-band text-on-band">
+      <section className="overflow-hidden bg-hero">
         <div className="page-width grid items-end gap-6 pt-10 lg:grid-cols-[1fr_1.15fr] lg:pt-12">
           <div className="self-center lg:pb-36">
             <h1 tabIndex={-1} className="text-display">
@@ -99,7 +99,7 @@ export function HomePage() {
               </ButtonLink>
             </div>
           </div>
-          <PathScene title={t("home.sceneAlt")} className="w-full pb-6" />
+          <PathScene title={t("home.sceneAlt")} className="w-full pb-10" />
         </div>
       </section>
 
@@ -148,7 +148,7 @@ export function HomePage() {
               >
                 <span
                   aria-hidden
-                  className="grid size-12 shrink-0 place-items-center rounded-slab bg-guide text-on-guide"
+                  className="grid size-12 shrink-0 place-items-center rounded-slab bg-surface text-brand"
                 >
                   <Icon className="size-7" />
                 </span>
