@@ -74,6 +74,13 @@ If `python main.py` reports a missing `libmysqlclient`, install `libmariadb-dev`
 mysql -u root -p abilityhire < Database/migrations/001_accessible_locations_sources.sql
 ```
 
+**Demo data:** the database starts without accounts. Add fake accounts (`demo.*@example.com`) and jobs, or remove them again:
+
+```bash
+python scripts/seed_demo_data.py      # prints the password of the new accounts
+python scripts/remove_demo_data.py
+```
+
 **Existing passwords:** passwords are stored as hashes. Accounts created before this change are hashed the next time they log in. To hash all of them now, back up the database and run the script once:
 
 ```bash
