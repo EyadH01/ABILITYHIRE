@@ -105,7 +105,14 @@ test("search, filter, load more, save and go back", async ({ page, isMobile }) =
   if (isMobile) await page.getByRole("button", { name: "Filters", exact: true }).click();
   const fields = isMobile ? page.getByRole("dialog") : page.locator("main");
   await fields.getByRole("combobox", { name: /City/ }).pressSequentially("اربد");
-  await page.getByRole("option", { name: "Irbid", exact: true }).click();
+  await expect
+    .poll(() => page.getByRole("listbox").evaluate((list) => list.parentElement?.style.opacity ?? ""))
+    .not.toBe("0");
+  await expect(page.getByRole("option", { name: "Irbid", exact: true })).toBeInViewport();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(fields.getByRole("combobox", { name: /City/ })).toHaveValue("Irbid");
   await fields.getByRole("checkbox", { name: "Remote", exact: true }).check();
   if (isMobile) await expectAccessible(page);
   await fields.getByRole("button", { name: "Show results" }).click();
