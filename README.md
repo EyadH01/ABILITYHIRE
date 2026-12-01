@@ -21,7 +21,7 @@ Job seekers with disabilities often struggle to find employers that offer the ac
 - Publishers post, edit and delete jobs; seekers search and apply
 - Favorites list and in-app notifications with unread count
 - Accessibility map (Google Maps) backed by an `accessible_locations` API
-- Accessible places layer: restaurants, hotels, shops, clinics and rehabilitation centers with wheelchair-accessible entrances, restrooms, seating or parking (Google Places), plus ramps, elevators, accessible toilets, lowered kerbs and disabled parking (OpenStreetMap)
+- Accessible places layer: restaurants, hotels, shops, clinics and rehabilitation centers with wheelchair-accessible entrances, restrooms, seating or parking (Google Places), plus ramps, elevators, accessible toilets, lowered kerbs and accessible parking (OpenStreetMap)
 - English and Arabic UI with RTL support (Flask-Babel)
 - Per-user settings and a training page for new users
 

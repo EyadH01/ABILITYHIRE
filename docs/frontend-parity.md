@@ -85,7 +85,7 @@ Logged out, two steps.
 - [ ] First name, last name, email, password, repeated password, role (seeker or publisher)
 - [ ] Password: 8 characters or more, upper case, lower case, number, special character
 - [ ] Passwords must match; email must be unused in both tables
-- [ ] Step two: phone, address, city, country, gender; seekers add disability type (visual, hearing, mobility, cognitive, other) and a document (jpg, jpeg, png, pdf), both required
+- [ ] Step two: phone, address, city, country, gender; seekers add their accessibility needs (`disability_type`: visual, hearing, mobility, cognitive, other) and a document (jpg, jpeg, png, pdf), both required
 - [ ] Phone number must be unused in both tables; the message is in English and Arabic and the form stays filled
 - [ ] Step one expires after one hour or 10 rejected attempts
 - [ ] Signed in and sent to the dashboard afterwards
@@ -104,7 +104,7 @@ Signed in.
 - [ ] Greeting with the first name, number of applications
 - [ ] Up to three open jobs in the seeker's city, newest first
 - [ ] Apply, add to and remove from favorites
-- [ ] Applied jobs, newest first: title, city, salary, date, status, disability type
+- [ ] Applied jobs, newest first: title, city, salary, date, status, accessibility needs
 - [ ] Empty messages for both lists
 
 ### Publisher dashboard `/publisherdashboard`
@@ -115,7 +115,7 @@ Publishers.
 
 ### Search jobs `/searchjob`
 Signed in.
-- [ ] Keywords in title or description, city, disability type (35 values), minimum salary; filters in the URL
+- [ ] Keywords in title or description, city, accessibility needs (35 values), minimum salary; filters in the URL
 - [ ] Open jobs only
 - [ ] "Please enter a valid salary number" and the filter is ignored
 - [ ] Apply; "You have already applied to this job"
@@ -126,14 +126,14 @@ Signed in.
 
 ### Post jobs `/postjobs`, edit `/edit_job/<id>`, delete `/delete_job`
 Publishers, own jobs only.
-- [ ] Title, description, city, salary (whole number, 0 to 1,000,000), status (Open, Closed), disability type; all required
+- [ ] Title, description, city, salary (whole number, 0 to 1,000,000), status (Open, Closed), accessibility needs; all required
 - [ ] Posted jobs with edit, delete and favorite
 - [ ] Edit shows the posting date read-only; a salary of 500.00 is shown as 500
 - [ ] "Job not found or you don't have permission" for the jobs of others
 
 ### Favorites `/favorites`
 Signed in, per role.
-- [ ] Newest first; title, city, salary, date, status, disability type; remove; empty message
+- [ ] Newest first; title, city, salary, date, status, accessibility needs; remove; empty message
 
 ### Notifications `/notifications`
 Signed in, by user and role.
@@ -142,7 +142,7 @@ Signed in, by user and role.
 
 ### Profile `/profile`, `/editprofile`, `/publisherprofile`, `/editpublisherprofile`
 - [ ] Seeker: name, email, phone, gender, city, document, completion percentage; edit all of them
-- [ ] Publisher: name, email, phone, address, city, country, gender, disability type; completion percentage
+- [ ] Publisher: name, email, phone, address, city, country, gender, accessibility needs; completion percentage
 - [ ] Requirements list
 
 ### Settings `/setting`

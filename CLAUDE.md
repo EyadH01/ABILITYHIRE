@@ -34,6 +34,7 @@ The front end needs Node 22. All commands must pass without warnings. `IPHONE_BR
 
 ## Language
 
+- Follow [docs/inclusive-language.md](docs/inclusive-language.md) in every text, in both languages. `test_inclusive_language.py` enforces it.
 - Every text is in `frontend/src/i18n/en.json` and `ar.json`. Never use one key for two meanings.
 - Arabic needs all six plural forms.
 - Wrap names, numbers and Latin text in `<bdi>`.
