@@ -102,6 +102,8 @@ To run it every Sunday at 03:00, add this line with `crontab -e` (change the pat
 0 3 * * 0 cd /path/to/ABILITYHIRE && .venv/bin/python scripts/sync_accessible_places.py >> sync_accessible_places.log 2>&1
 ```
 
+**Password reset codes:** codes are sent by email (`GMAIL_USERNAME`, `GMAIL_PASSWORD`). SMS sending is not set up: people who enter a phone number are asked to use their email address. With `FLASK_DEBUG=1` the server log says `SMS sending is not set up`. Codes are never written to the log.
+
 **Production:** `gunicorn wsgi:app` (see `Procfile`).
 
 **Unit tests:**

@@ -16,7 +16,7 @@ NEW_PASSWORD = "N3w!Password"
 def sent_codes(monkeypatch):
     codes = []
     monkeypatch.setattr(auth, "send_otp_email", lambda address, code: codes.append(code))
-    monkeypatch.setattr(auth, "send_otp_sms", lambda number, code: codes.append(code))
+    monkeypatch.setattr(auth, "send_otp_sms", lambda number, code: codes.append(code) or True)
     return codes
 
 

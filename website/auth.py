@@ -1,5 +1,6 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash, session
+from flask import Blueprint, current_app, render_template, request, redirect, url_for, flash, session
 from . import mysql
+import logging
 import re
 import secrets
 from datetime import datetime, timedelta
@@ -20,12 +21,18 @@ from .pending_accounts import (
 from MySQLdb import IntegrityError
 
 auth = Blueprint('auth', __name__)
+logger = logging.getLogger(__name__)
 
 DUPLICATE_ENTRY_ERROR_CODE = 1062
 EMAIL_ALREADY_REGISTERED = 'Email already exists. Please use a different email or login.'
 PHONE_NUMBER_ALREADY_REGISTERED = (
     'This phone number is already registered. Please use a different number or login. '
     'رقم الهاتف هذا مسجل بالفعل. يرجى استخدام رقم آخر أو تسجيل الدخول.'
+)
+
+SMS_NOT_AVAILABLE = (
+    'We cannot send codes by SMS. Please use your email address. '
+    'لا يمكننا إرسال الرموز برسالة نصية. يرجى استخدام بريدك الإلكتروني.'
 )
 
 
@@ -103,8 +110,14 @@ def forgot_password():
         # Send OTP via email (and optionally SMS)
         if is_email:
             send_otp_email(identifier, otp)
-        else:
-            send_otp_sms(identifier, otp)  # Optional: implement or stub
+        elif not send_otp_sms(identifier, otp):
+            session.pop('password_reset_token', None)
+            cursor = mysql.connection.cursor()
+            delete_pending_password_resets(cursor, identifier)
+            mysql.connection.commit()
+            cursor.close()
+            flash(SMS_NOT_AVAILABLE, 'danger')
+            return redirect(url_for('auth.forgot_password'))
 
         flash('OTP sent to your email or phone. Please verify.', 'info')
         return redirect(url_for('auth.verify_otp'))
@@ -226,10 +239,10 @@ def send_otp_email(to_email, otp):
     except Exception as e:
         print(f"Failed to send email: {str(e)}")
 
-# Stub for sending OTP SMS via Twilio (optional)
 def send_otp_sms(phone_number, otp):
-    # Implement Twilio SMS sending here or leave as stub
-    print(f"Sending OTP {otp} to phone number {phone_number} (SMS sending not implemented)")
+    if current_app.debug:
+        logger.warning('SMS sending is not set up')
+    return False
 
 @auth.route('/login', methods=['GET', 'POST'])
 def login():
