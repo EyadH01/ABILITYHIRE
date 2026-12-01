@@ -5,8 +5,7 @@ const PATHS = ["/", "/jobs", "/jobs/123", "/map?city=Irbid", "/assistant", "/acc
 const MINIMUM_TARGET = 48;
 
 async function open(page: Page, path: string, settings: Record<string, string> = {}) {
-  await page.route("**/api/auth/me", (route) => route.fulfill({ json: { user: null } }));
-  await page.route("**/api/auth/refresh", (route) => route.fulfill({ status: 401, json: {} }));
+  await page.route("**/api/auth/me", (route) => route.fulfill({ json: { user: null, can_restore: false } }));
   await page.addInitScript((values) => {
     for (const [key, value] of Object.entries(values)) localStorage.setItem(key, value);
   }, settings);

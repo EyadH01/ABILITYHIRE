@@ -131,4 +131,5 @@ def logout():
 @api_auth.route("/me")
 def me():
     user = current_user()
-    return jsonify({"user": find_account(mysql.connection, user["id"], user["role"]) if user else None})
+    account = find_account(mysql.connection, user["id"], user["role"]) if user else None
+    return jsonify({"user": account, "can_restore": REFRESH_COOKIE in request.cookies})

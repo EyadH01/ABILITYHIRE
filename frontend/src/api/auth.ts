@@ -19,15 +19,20 @@ interface SessionResponse extends TokenPair {
   user: CurrentUser;
 }
 
-async function readCurrentUser() {
-  const { user } = await request<{ user: CurrentUser | null }>("/api/auth/me");
-  return user;
+interface CurrentSession {
+  user: CurrentUser | null;
+  can_restore: boolean;
+}
+
+function readCurrentSession() {
+  return request<CurrentSession>("/api/auth/me");
 }
 
 export async function getCurrentUser() {
-  const user = await readCurrentUser();
-  if (user || !(await restoreSession())) return user;
-  return readCurrentUser();
+  const { user, can_restore: hasRefreshCookie } = await readCurrentSession();
+  const canRestore = hasRefreshCookie || (await storedRefreshToken()) !== null;
+  if (user || !canRestore || !(await restoreSession())) return user;
+  return (await readCurrentSession()).user;
 }
 
 export async function logIn(email: string, password: string) {

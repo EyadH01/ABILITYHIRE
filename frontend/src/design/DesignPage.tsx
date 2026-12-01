@@ -77,7 +77,7 @@ function Foundations() {
           <LogoMark className="size-20 rounded-slab bg-brand-panel text-on-brand-panel" />
           <LogoMark className="size-20 text-text" />
         </div>
-        <div className="rounded-panel bg-brand-panel p-4">
+        <div className="overflow-hidden rounded-panel bg-brand-panel p-4">
           <PathScene title="Four people on a path of tactile paving" className="mx-auto w-full max-w-2xl" />
         </div>
       </Section>

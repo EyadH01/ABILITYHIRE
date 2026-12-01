@@ -137,20 +137,37 @@ describe("native app", () => {
 
 describe("getCurrentUser", () => {
   it("returns the signed-in user", async () => {
-    reply(200, { user: USER });
+    reply(200, { user: USER, can_restore: true });
     await expect(getCurrentUser()).resolves.toEqual(USER);
+    expect(fetchMock).toHaveBeenCalledOnce();
   });
 
-  it("restores the session with the refresh token", async () => {
-    reply(200, { user: null });
+  it("restores the session when the browser has a refresh cookie", async () => {
+    reply(200, { user: null, can_restore: true });
     reply(200, {});
-    reply(200, { user: USER });
+    reply(200, { user: USER, can_restore: true });
     await expect(getCurrentUser()).resolves.toEqual(USER);
   });
 
-  it("returns null when signed out", async () => {
-    reply(200, { user: null });
+  it("restores the session with the token of the native app", async () => {
+    platform.isNative = true;
+    await platform.secureStorage.set("refreshToken", "stored");
+    reply(200, { user: null, can_restore: false });
+    reply(200, { access_token: "new", refresh_token: "next" });
+    reply(200, { user: USER, can_restore: false });
+    await expect(getCurrentUser()).resolves.toEqual(USER);
+    expect(sent(1).body).toEqual({ refresh_token: "stored" });
+  });
+
+  it("returns null when the session cannot be restored", async () => {
+    reply(200, { user: null, can_restore: true });
     reply(401);
     await expect(getCurrentUser()).resolves.toBeNull();
+  });
+
+  it("sends nothing more for visitors who never signed in", async () => {
+    reply(200, { user: null, can_restore: false });
+    await expect(getCurrentUser()).resolves.toBeNull();
+    expect(fetchMock).toHaveBeenCalledOnce();
   });
 });

@@ -36,7 +36,7 @@ async function openPage(path: string, language: "en" | "ar" = "en") {
 beforeEach(() => {
   vi.stubGlobal("fetch", fetchMock);
   vi.stubGlobal("scrollTo", () => undefined);
-  answer({ "/api/auth/me": { user: null } });
+  answer({ "/api/auth/me": { user: null, can_restore: false } });
   document.documentElement.removeAttribute("data-theme");
   document.documentElement.removeAttribute("data-contrast");
   document.documentElement.removeAttribute("data-text-size");
@@ -136,7 +136,7 @@ describe("account", () => {
     });
     await openPage("/");
     const signOut = await screen.findByRole("button", { name: "Sign out" });
-    answer({ "/api/auth/me": { user: null }, "/api/auth/logout": {} });
+    answer({ "/api/auth/me": { user: null, can_restore: false }, "/api/auth/logout": {} });
     await userEvent.click(signOut);
     expect(await screen.findByRole("link", { name: "Sign in" })).toBeTruthy();
   });

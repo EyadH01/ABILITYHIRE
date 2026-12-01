@@ -123,7 +123,7 @@ def test_me_is_empty_after_the_account_is_deleted(client, api_database, account)
 @pytest.mark.parametrize("token", ["", "x", "a.b.c"])
 def test_invalid_access_tokens_are_ignored(client, account, token):
     log_in(client)
-    assert client.get("/api/auth/me", headers={"Authorization": f"Bearer {token}"}).get_json() == {"user": None}
+    assert client.get("/api/auth/me", headers={"Authorization": f"Bearer {token}"}).get_json()["user"] is None
 
 
 def test_access_tokens_expire(client, account, monkeypatch):
@@ -290,3 +290,11 @@ def test_extra_origins_come_from_the_settings(monkeypatch, api_database):
     monkeypatch.setenv("CORS_ORIGINS", "https://app.example.com, https://other.example.com")
     response = create_app().test_client().get("/api/auth/me", headers={"Origin": "https://other.example.com"})
     assert response.headers["Access-Control-Allow-Origin"] == "https://other.example.com"
+
+
+def test_me_tells_the_web_whether_a_session_can_be_restored(client, account):
+    assert client.get("/api/auth/me").get_json()["can_restore"] is False
+    log_in(client)
+    client.delete_cookie("session")
+    client.delete_cookie("access_token")
+    assert client.get("/api/auth/me").get_json() == {"user": None, "can_restore": True}
