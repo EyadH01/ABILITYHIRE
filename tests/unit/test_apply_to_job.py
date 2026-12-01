@@ -73,10 +73,31 @@ def test_a_failed_notification_does_not_leave_half_an_application(client, databa
     assert database.rows("SELECT * FROM applyto") == []
 
 
-def test_a_publisher_session_never_creates_a_notification(client, database, job):
-    sign_in(client, "publisher")
-    client.post("/apply_job", data={"job_id": job})
+@pytest.mark.parametrize(("role", "page"), [
+    ("publisher", "/publisherdashboard"), (None, "/seekerdashboard"), ("admin", "/seekerdashboard")])
+def test_only_seekers_can_apply(client, database, job, role, page):
+    sign_in(client, role)
+    assert client.post("/apply_job", data={"job_id": job}).headers["Location"] == page
+    [(category, message)] = flashed(client)
+    assert category == "warning"
+    assert "Only job seekers can apply to jobs" in message
+    assert "التقديم على الوظائف متاح للباحثين عن عمل فقط" in message
+    assert database.rows("SELECT * FROM applyto") == []
     assert notifications(database) == []
+
+
+def test_a_publisher_returns_to_the_page_they_came_from(client, database, job):
+    sign_in(client, "publisher")
+    response = client.post("/apply_job", data={"job_id": job}, headers={"Referer": "/searchjob"})
+    assert response.headers["Location"] == "/searchjob"
+
+
+def test_a_publisher_sees_the_message_on_the_search_page(client, database, job):
+    sign_in(client, "publisher")
+    response = client.post(
+        "/apply_job", data={"job_id": job}, headers={"Referer": "/searchjob"}, follow_redirects=True)
+    assert response.request.path == "/searchjob"
+    assert "Only job seekers can apply to jobs" in response.get_data(as_text=True)
 
 
 def test_applying_needs_sign_in(client, database, job):

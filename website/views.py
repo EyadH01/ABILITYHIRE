@@ -8,6 +8,11 @@ from flask import jsonify
 
 views = Blueprint('views', __name__)
 
+ONLY_SEEKERS_CAN_APPLY = (
+    'Only job seekers can apply to jobs. Sign in with a job seeker account to apply. '
+    'التقديم على الوظائف متاح للباحثين عن عمل فقط. سجّل الدخول بحساب باحث عن عمل للتقديم.'
+)
+
 @views.route('/accessibility_map')
 def accessibility_map():
     return render_template('accessibility_map.html')
@@ -1008,6 +1013,11 @@ def apply_job():
         logger.debug("User not logged in, redirecting to login")
         return redirect(url_for('auth.login'))
 
+    if session.get('role') != 'seeker':
+        flash(ONLY_SEEKERS_CAN_APPLY, 'warning')
+        dashboard = 'views.publisher_dashboard' if session.get('role') == 'publisher' else 'views.seekerdashboard'
+        return redirect(request.referrer or url_for(dashboard))
+
     try:
         job_id = request.form.get('job_id')
         seeker_id = session['user_id']
@@ -1029,8 +1039,7 @@ def apply_job():
             VALUES (%s, %s, CURDATE())
         """, (seeker_id, job_id))
 
-        if session.get('role') == 'seeker':
-            notify_publisher_of_application(cur, seeker_id, job_id)
+        notify_publisher_of_application(cur, seeker_id, job_id)
 
         mysql.connection.commit()
         cur.close()
