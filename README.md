@@ -74,6 +74,13 @@ If `python main.py` reports a missing `libmysqlclient`, install `libmariadb-dev`
 mysql -u root -p abilityhire < Database/migrations/001_accessible_locations_sources.sql
 ```
 
+**Existing passwords:** passwords are stored as hashes. Accounts created before this change are hashed the next time they log in. To hash all of them now, back up the database and run the script once:
+
+```bash
+python scripts/hash_existing_passwords.py --dry-run   # only counts them
+python scripts/hash_existing_passwords.py
+```
+
 **Accessible places:** load them from OpenStreetMap for Amman, Irbid, Zarqa, Madaba, Ma'an and Jerash. Each run adds new places and updates changed ones. It never deletes places or changes hand-added rows.
 
 ```bash
