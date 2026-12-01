@@ -61,7 +61,7 @@ High contrast is a separate switch. With the calm theme it gives the light high-
 
 ### Why the first palette was replaced
 
-The first version had a full-width deep purple hero and footer with bright yellow on top. Large saturated areas and harsh color pairs tire the eyes and can trigger discomfort for people with migraine, light sensitivity, autism, dyslexia or Irlen syndrome. Contrast belongs to text and controls, not to whole backgrounds. So purple became an accent, yellow became a softer gold, fills and illustrations lost about a fifth of their strength, and the calm theme was added. The high-contrast themes kept their colors, because their users choose them for their strength.
+The first version had a full-width deep purple hero and footer with bright yellow on top. Large saturated areas and harsh color pairs tire the eyes and can trigger discomfort for people with migraine, light sensitivity, autism, dyslexia or Irlen syndrome. Contrast belongs to text and controls, not to whole backgrounds. So purple became an accent, yellow became a softer gold, fills and illustrations lost about a fifth of their color strength on average (measured as chroma in the light theme), and the calm theme was added. The high-contrast themes kept their colors, because their users choose them for their strength.
 
 Screenshots of the home page and the style guide in every theme, at 1440 and 360 px, are kept outside the repository in `tmp/screenshots/palette-before/` and `tmp/screenshots/palette-after/`.
 
