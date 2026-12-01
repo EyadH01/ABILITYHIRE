@@ -4,10 +4,10 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { IconButton } from "../components/IconButton";
 import { StatusPill } from "../components/StatusPill";
-import type { StatusTone } from "../components/statusTone";
 import { formatDate, formatSalary, languageOf } from "../i18n/format";
 import { AccommodationList } from "./AccommodationList";
 import type { Job } from "./job";
+import { JobStatusPill } from "./JobStatusPill";
 
 interface JobCardProps {
   job: Job;
@@ -15,15 +15,8 @@ interface JobCardProps {
   actions?: ReactNode;
 }
 
-const JOB_STATUSES = {
-  Open: { tone: "success", label: "job.open" },
-  Closed: { tone: "neutral", label: "job.closed" },
-  "In Progress": { tone: "info", label: "job.inProgress" },
-} as const satisfies Record<Job["status"], { tone: StatusTone; label: string }>;
-
 export function JobCard({ job, onToggleSaved, actions }: JobCardProps) {
   const { t, i18n } = useTranslation();
-  const status = JOB_STATUSES[job.status];
   return (
     <article className="flex h-full flex-col gap-4 rounded-slab border border-border-subtle bg-surface-raised p-5 more-contrast:border-2">
       <div className="flex items-start justify-between gap-3">
@@ -74,7 +67,7 @@ export function JobCard({ job, onToggleSaved, actions }: JobCardProps) {
       )}
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
         <span className="flex flex-wrap gap-2">
-          <StatusPill tone={status.tone}>{t(status.label)}</StatusPill>
+          <JobStatusPill status={job.status} />
           {job.has_applied && <StatusPill tone="info">{t("job.applied")}</StatusPill>}
         </span>
         {actions}

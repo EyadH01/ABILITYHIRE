@@ -39,6 +39,17 @@ def find_location(locations, name):
     return matches[0] if matches else None
 
 
+def cities_in_the_same_place(locations, wanted, cities):
+    location = find_location(locations, wanted)
+
+    def is_same(city):
+        if location is not None:
+            return find_location(locations, city) is location
+        return simplified(city) == simplified(wanted)
+
+    return [city for city in cities if city and is_same(city)]
+
+
 def names_to_search(locations, city, governorate):
     if governorate:
         chosen = [location for location in locations if governorate in (location["governorate_en"], location["governorate_ar"])]

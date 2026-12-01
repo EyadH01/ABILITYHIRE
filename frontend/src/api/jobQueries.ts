@@ -46,6 +46,7 @@ export function useToggleFavorite() {
             })),
           },
       );
+      void queryClient.invalidateQueries({ queryKey: ["seeker"] });
     },
   });
 }
