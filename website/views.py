@@ -540,6 +540,33 @@ def about():
     return render_template('about.html')
 
 
+def save_user_settings(conn, role, user_id, form):
+    cursor = conn.cursor()
+    font_size = form.get('fontSize', '16px')
+    notifications = 1 if form.get('notifications') == 'on' else 0
+
+    # Determine which column to use based on role
+    if role == 'seeker':
+        cursor.execute("""
+            INSERT INTO user_settings (seeker_id, font_size, notifications)
+            VALUES (%s, %s, %s)
+            ON DUPLICATE KEY UPDATE
+            font_size = VALUES(font_size),
+            notifications = VALUES(notifications)
+        """, (user_id, font_size, notifications))
+    elif role == 'publisher':
+        cursor.execute("""
+            INSERT INTO user_settings (publisher_id, font_size, notifications)
+            VALUES (%s, %s, %s)
+            ON DUPLICATE KEY UPDATE
+            font_size = VALUES(font_size),
+            notifications = VALUES(notifications)
+        """, (user_id, font_size, notifications))
+
+    conn.commit()
+    cursor.close()
+
+
 @views.route('/setting', methods=['GET', 'POST'])
 def setting():
     if 'user_id' not in session or 'role' not in session:
@@ -552,29 +579,7 @@ def setting():
 
     try:
         if request.method == 'POST':
-            cursor = conn.cursor()
-            font_size = request.form.get('fontSize', '16px')
-            notifications = 1 if request.form.get('notifications') == 'on' else 0
-
-            # Determine which column to use based on role
-            if role == 'seeker':
-                cursor.execute("""
-                    INSERT INTO user_settings (seeker_id, font_size, notifications)
-                    VALUES (%s, %s, %s)
-                    ON DUPLICATE KEY UPDATE
-                    font_size = VALUES(font_size),
-                    notifications = VALUES(notifications)
-                """, (user_id, font_size, notifications))
-            elif role == 'publisher':
-                cursor.execute("""
-                    INSERT INTO user_settings (publisher_id, font_size, notifications)
-                    VALUES (%s, %s, %s)
-                    ON DUPLICATE KEY UPDATE
-                    font_size = VALUES(font_size),
-                    notifications = VALUES(notifications)
-                """, (user_id, font_size, notifications))
-            
-            conn.commit()
+            save_user_settings(conn, role, user_id, request.form)
             flash('Settings saved successfully!', 'success')
 
         # GET Request Handling
@@ -839,8 +844,17 @@ def inject_settings():
 
 @views.route('/update_settings', methods=['POST'])
 def update_settings():
-    # TODO: Implement settings update logic
-    pass
+    if 'user_id' not in session or 'role' not in session:
+        return redirect(url_for('auth.login'))
+
+    conn = mysql.connection
+    try:
+        save_user_settings(conn, session['role'], session['user_id'], request.form)
+        flash('Settings saved successfully!', 'success')
+    except Exception as e:
+        conn.rollback()
+        flash(f'Error processing settings: {str(e)}', 'danger')
+    return redirect(url_for('views.setting'))
 
 
 @views.route('/postjobs', methods=['GET', 'POST'])
