@@ -30,6 +30,11 @@ TABLES = """
         setting_id integer PRIMARY KEY AUTOINCREMENT, seeker_id integer UNIQUE, publisher_id integer UNIQUE,
         font_size text DEFAULT '16px', notifications integer DEFAULT 1, dark_theme integer DEFAULT 0
     );
+    CREATE TABLE accessible_locations (
+        id integer PRIMARY KEY AUTOINCREMENT, name text, type text, features text, address text, latitude real,
+        longitude real, phone_number text, opening_hours text, category text, city text, source text,
+        source_place_id text, wheelchair_access text, last_synced_at text
+    );
     CREATE TABLE password_resets (
         id integer PRIMARY KEY AUTOINCREMENT, email text, token text, expires_at datetime
     );
@@ -94,7 +99,7 @@ class AccountDatabase:
         self.sqlite.executescript(TABLES)
         for migration in sorted(MIGRATIONS.glob("*.sql")):
             statements = migration.read_text(encoding="utf-8")
-            if "accessible_locations" not in statements and "AUTO_INCREMENT" not in statements:
+            if "ALTER TABLE accessible_locations" not in statements and "AUTO_INCREMENT" not in statements:
                 self.sqlite.executescript(statements)
 
     def cursor(self, cursor_class=None):

@@ -2,6 +2,7 @@ from flask import Blueprint, current_app, render_template, redirect, url_for, se
 import MySQLdb
 from . import mysql  
 from .api_auth import current_user
+from .api_jobs import DISABILITY_TYPES
 from .accessible_locations_filters import disabilities_served, location_conditions, parse_location_filters
 import base64
 
@@ -638,18 +639,7 @@ def searchjob():
         min_salary = request.args.get('minSalary', '')
         disability_type = request.args.get('disabilityType', '')
 
-        # Static list of 35 disability types
-        disability_types = [
-            "Visual impairment", "Hearing impairment", "Mobility impairment", "Cognitive disability",
-            "Speech disability", "Learning disability", "Mental health condition", "Chronic illness",
-            "Autism spectrum disorder", "Down syndrome", "Epilepsy", "Multiple sclerosis",
-            "Cerebral palsy", "Muscular dystrophy", "Spinal cord injury", "Amputation",
-            "Deafblindness", "Blindness", "Deafness", "Intellectual disability",
-            "Attention deficit hyperactivity disorder", "Post-traumatic stress disorder", "Bipolar disorder",
-            "Schizophrenia", "Alzheimer's disease", "Parkinson's disease", "Stroke",
-            "Diabetes-related disability", "Arthritis", "Chronic fatigue syndrome", "Fibromyalgia",
-            "Respiratory disability", "Heart disease", "Cancer-related disability", "Other"
-        ]
+        disability_types = DISABILITY_TYPES
 
         # Get distinct cities from jobseeker table
         cursor.execute("SELECT DISTINCT city FROM jobseeker WHERE city IS NOT NULL AND city != ''")
