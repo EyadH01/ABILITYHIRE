@@ -85,7 +85,11 @@ def api_accessible_locations():
         except Exception as e:
             logger.error(f"Error fetching accessible locations: {str(e)}")
             return jsonify({'error': str(e)}), 500
-    elif request.method == 'POST':
+    if 'user_id' not in session:
+        return jsonify({'error': 'Please sign in to add, edit or delete places'}), 401
+    if session.get('role') not in ('seeker', 'publisher'):
+        return jsonify({'error': 'Only job seekers and publishers can add, edit or delete places'}), 403
+    if request.method == 'POST':
         try:
             data = request.get_json()
             name = data.get('name')

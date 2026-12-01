@@ -122,7 +122,7 @@ python -m pytest tests/unit
 | `/apply_job` | POST | Apply to a job |
 | `/add_favorite`, `/remove_favorite`, `/favorites` | POST, GET | Favorites |
 | `/notifications`, `/notifications/count` | GET | Notifications |
-| `/api/accessible_locations` | GET, POST, PUT, DELETE | Accessibility map data. Without filters GET returns the hand-added centers. Filters: `city`, `category`, `disability` (`mobility`, `visual`, `hearing`, `cognitive`), and `north`, `south`, `east`, `west` together |
+| `/api/accessible_locations` | GET, POST, PUT, DELETE | Accessibility map data. Reading is public; changes need sign-in (401, or 403 without a seeker or publisher role). Without filters GET returns the hand-added centers. Filters: `city`, `category`, `disability` (`mobility`, `visual`, `hearing`, `cognitive`), and `north`, `south`, `east`, `west` together |
 | `/api/accessible_places?category=&lat=&lng=&radius=&lang=` | GET | Accessible places near a point. `category`: `restaurants`, `hotels`, `shops`, `clinics`, `rehabilitation_centers`, `street_features`. `radius` up to 5000 m |
 | `/api/cities` | GET | City list |
 | `/health` | GET | Health check |
