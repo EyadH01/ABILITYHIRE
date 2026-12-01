@@ -68,7 +68,7 @@ def test_formal_pages_use_the_legal_term_once():
 
 def test_scan_covers_both_languages_and_the_old_pages():
     names = {path.name for path in SCANNED}
-    assert {"en.json", "ar.json", "about.html", "accessibility_map_v2.html", "accessible_places_explorer.js"} <= names
+    assert {"common.json", "map.json", "about.html", "accessibility_map_v2.html", "accessible_places_explorer.js"} <= names
 
 
 @pytest.mark.parametrize("text", [

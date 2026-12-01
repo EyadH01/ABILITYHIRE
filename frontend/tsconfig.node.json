@@ -8,7 +8,7 @@
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "tsBuildInfoFile": "./node_modules/.tmp/node.tsbuildinfo"
+    "tsBuildInfoFile": "./node.tsbuildinfo"
   },
   "include": ["vite.config.ts", "playwright.config.ts", "capacitor.config.ts", "e2e"]
 }

@@ -16,7 +16,7 @@
     "skipLibCheck": true,
     "allowJs": true,
     "noEmit": true,
-    "tsBuildInfoFile": "./node_modules/.tmp/app.tsbuildinfo"
+    "tsBuildInfoFile": "./app.tsbuildinfo"
   },
   "include": ["src"]
 }

@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 4173;
+const PORT = Number(process.env.E2E_PORT ?? 4173);
 const IPHONE_BROWSER = process.env.IPHONE_BROWSER === "chromium" ? "chromium" : "webkit";
 
 export default defineConfig({
