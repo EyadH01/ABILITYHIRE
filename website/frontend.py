@@ -1,3 +1,4 @@
+from mimetypes import guess_type
 from pathlib import Path
 
 from flask import Blueprint, abort, current_app, get_flashed_messages, jsonify, request, send_from_directory
@@ -19,6 +20,8 @@ MIGRATED_PAGES = [
 ]
 ROOT_FILES = ["favicon.svg", "manifest.webmanifest", "sw.js", "registerSW.js"]
 FILES_THAT_MUST_STAY_FRESH = {"index.html", "sw.js", "registerSW.js", "manifest.webmanifest"}
+ENCODING_SUFFIXES = {"br": ".br", "gzip": ".gz"}
+COMPRESSED_TYPES = (".js", ".css", ".html", ".svg", ".webmanifest")
 DEFAULT_DIRECTORY = Path(__file__).parents[1] / "frontend" / "dist"
 
 
@@ -26,11 +29,23 @@ def frontend_directory():
     return Path(current_app.config.get("FRONTEND_DIRECTORY", DEFAULT_DIRECTORY))
 
 
+def accepted_encoding(directory, name):
+    for encoding, suffix in ENCODING_SUFFIXES.items():
+        if request.accept_encodings[encoding] and (directory / f"{name}{suffix}").is_file():
+            return encoding
+    return None
+
+
 def send_built_file(name):
     directory = frontend_directory()
     if ".." in Path(name).parts or not (directory / name).is_file():
         abort(404)
-    response = send_from_directory(directory, name)
+    encoding = accepted_encoding(directory, name)
+    response = send_from_directory(directory, name + ENCODING_SUFFIXES.get(encoding, ""), mimetype=guess_type(name)[0])
+    if encoding:
+        response.headers["Content-Encoding"] = encoding
+    if name.endswith(COMPRESSED_TYPES):
+        response.vary.add("Accept-Encoding")
     if name in FILES_THAT_MUST_STAY_FRESH:
         response.headers["Cache-Control"] = "no-cache"
     elif name.startswith("assets/"):

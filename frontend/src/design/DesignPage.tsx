@@ -11,7 +11,6 @@ import { ConfirmDialog } from "../components/ConfirmDialog";
 import { DataTable } from "../components/DataTable";
 import { EmptyState } from "../components/EmptyState";
 import { ErrorSummary } from "../components/ErrorSummary";
-import { JobCard } from "../components/JobCard";
 import { Pagination } from "../components/Pagination";
 import { PlaceCard } from "../components/PlaceCard";
 import { RadioGroup } from "../components/RadioGroup";
@@ -27,6 +26,7 @@ import { TextField } from "../components/TextField";
 import { STATUS_TONES } from "../components/statusTone";
 import { useToasts } from "../components/useToasts";
 import { usePageTitle } from "../layout/usePageTitle";
+import { JobCard } from "../jobs/JobCard";
 import { PLACE_CATEGORY_IDS } from "../places/placeCategories";
 import { PlaceLegend } from "../places/PlaceLegend";
 import { PlaceMarker } from "../places/PlaceMarker";
@@ -282,8 +282,7 @@ function ContentComponents() {
             {SAMPLE_JOBS.map((job) => (
               <JobCard
                 key={job.id}
-                job={job}
-                isSaved={savedIds.includes(job.id)}
+                job={{ ...job, is_saved: savedIds.includes(job.id) }}
                 onToggleSaved={() => toggleSaved(job.id)}
               />
             ))}

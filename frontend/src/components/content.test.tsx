@@ -2,6 +2,8 @@ import { fireEvent, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { formatDate, formatDistance, formatSalary } from "../i18n/format";
+import type { Job } from "../jobs/job";
+import { JobCard } from "../jobs/JobCard";
 import { platform } from "../platform";
 import { accessibilityProblems, renderWithApp } from "../test/renderWithApp";
 import { Breadcrumbs } from "./Breadcrumbs";
@@ -10,7 +12,6 @@ import { ButtonLink } from "./ButtonLink";
 import { DataTable } from "./DataTable";
 import { EmptyState } from "./EmptyState";
 import { IconButton } from "./IconButton";
-import { JobCard, type Job } from "./JobCard";
 import { Pagination } from "./Pagination";
 import { PlaceCard, type Place } from "./PlaceCard";
 import { RefreshableList } from "./RefreshableList";
@@ -23,9 +24,14 @@ const JOB: Job = {
   title: "Tester",
   city: "Amman",
   salary: 900,
-  postedOn: "2026-11-20",
+  posted_on: "2026-11-20",
   status: "Open",
-  disabilityType: "Visual impairment",
+  disability_type: "Visual impairment",
+  description: "",
+  job_type: "remote",
+  accommodations: ["flexible_hours"],
+  is_saved: false,
+  has_applied: false,
 };
 const PLACE: Place = {
   id: 1,
@@ -85,7 +91,7 @@ describe("JobCard", () => {
   it("links to the job and shows every fact in words", async () => {
     renderWithApp(<JobCard job={JOB} />);
     expect(screen.getByRole("link", { name: "Tester" }).getAttribute("href")).toBe("/jobs/7");
-    for (const text of ["Amman", "900 US dollars", "Visual impairment", "Open"]) {
+    for (const text of ["Amman", "900 US dollars", "Visual impairment", "Open", "Remote", "Flexible hours"]) {
       expect(screen.getByText(text)).toBeTruthy();
     }
     expect(document.querySelector("time")?.dateTime).toBe("2026-11-20");
@@ -96,9 +102,20 @@ describe("JobCard", () => {
     [true, "Remove Tester from saved jobs"],
   ])("names the save button by its state (saved: %s)", async (isSaved, name) => {
     const onToggleSaved = vi.fn();
-    renderWithApp(<JobCard job={JOB} isSaved={isSaved} onToggleSaved={onToggleSaved} />);
+    renderWithApp(<JobCard job={{ ...JOB, is_saved: isSaved }} onToggleSaved={onToggleSaved} />);
     await userEvent.click(screen.getByRole("button", { name }));
     expect(onToggleSaved).toHaveBeenCalledOnce();
+  });
+
+  it("says when an old job has no type and shows applications", () => {
+    renderWithApp(
+      <JobCard
+        job={{ ...JOB, job_type: null, accommodations: [], disability_type: null, has_applied: true }}
+      />,
+    );
+    expect(screen.getByText("Not specified")).toBeTruthy();
+    expect(screen.getByText("You applied")).toBeTruthy();
+    expect(screen.queryByText("Accessibility support for")).toBeNull();
   });
 
   it.each([

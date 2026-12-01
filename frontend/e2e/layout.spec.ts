@@ -86,7 +86,7 @@ test("the page can be used with the keyboard only", async ({ page, isMobile }) =
   await expect(page.locator("main")).toBeFocused();
   await page.getByRole("link", { name: "Jobs", exact: true }).focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("heading", { level: 1, name: "Jobs" })).toBeFocused();
+  await expect(page.getByRole("heading", { level: 1, name: "Find a job" })).toBeFocused();
   await expect(page).toHaveTitle("Jobs - AbilityHire");
 });
 
@@ -170,6 +170,6 @@ test("the app shell opens offline", async ({ page, context, browserName }) => {
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   await context.setOffline(true);
   await page.goto("/jobs");
-  await expect(page.getByRole("heading", { level: 1, name: "Jobs" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Find a job" })).toBeVisible();
   await expect(page.getByText("You are offline.")).toBeVisible();
 });

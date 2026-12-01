@@ -1,8 +1,12 @@
 import { Accessibility, ArrowUpDown, CircleParking, Toilet } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
+import { useFeaturedJobs, useMapCities } from "../api/jobQueries";
 import { PathScene } from "../brand/PathScene";
 import { ButtonLink } from "../components/ButtonLink";
 import { buttonStyles } from "../components/buttonStyles";
+import { Skeleton } from "../components/Skeleton";
+import { JobCard } from "../jobs/JobCard";
 import { usePageTitle } from "../layout/usePageTitle";
 
 const STEPS = [
@@ -17,6 +21,65 @@ const PLACE_FEATURES = [
   { label: "home.toilets", icon: Toilet },
   { label: "home.parking", icon: CircleParking },
 ] as const;
+
+function FeaturedJobs() {
+  const { t } = useTranslation();
+  const { data: jobs, isPending } = useFeaturedJobs();
+  if (!isPending && !jobs?.length) return null;
+  return (
+    <section aria-labelledby="featured-title" className="page-width pt-16">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h2 id="featured-title" className="text-title">
+          {t("home.featuredTitle")}
+        </h2>
+        <Link to="/jobs" className="inline-flex min-h-12 items-center">
+          {t("home.allJobs")}
+        </Link>
+      </div>
+      {isPending ? (
+        <Skeleton lines={4} />
+      ) : (
+        <ul className="mt-6 grid gap-4 lg:grid-cols-3">
+          {jobs?.map((job) => (
+            <li key={job.id}>
+              <JobCard job={job} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+function CityLinks() {
+  const { t, i18n } = useTranslation();
+  const { data: cities } = useMapCities();
+  if (!cities?.length) return null;
+  return (
+    <section aria-labelledby="cities-title" className="bg-surface pb-14">
+      <div className="page-width">
+        <h2 id="cities-title" className="text-xl">
+          {t("home.citiesTitle")}
+        </h2>
+        <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+          {cities.map(({ name, places }) => (
+            <li key={name}>
+              <Link
+                to={`/map?city=${encodeURIComponent(name)}`}
+                className="grid h-full min-h-20 content-center rounded-slab border border-border-subtle bg-surface-raised p-3 more-contrast:border-2"
+              >
+                <span className="font-semibold">
+                  {i18n.exists(`city.${name}`) ? t(`city.${name}` as "city.Amman") : name}
+                </span>{" "}
+                <span className="text-text-muted">{t("home.cityPlaces", { count: places })}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
 
 export function HomePage() {
   const { t } = useTranslation();
@@ -39,6 +102,8 @@ export function HomePage() {
           <PathScene title={t("home.sceneAlt")} className="w-full pb-6" />
         </div>
       </section>
+
+      <FeaturedJobs />
 
       <section aria-labelledby="path-title" className="page-width pt-16">
         <h2 id="path-title" className="text-title">
@@ -93,6 +158,8 @@ export function HomePage() {
           </ul>
         </div>
       </section>
+
+      <CityLinks />
 
       <section aria-labelledby="employers-title" className="page-width pt-14">
         <div className="flex flex-wrap items-center justify-between gap-6">

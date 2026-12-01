@@ -1,17 +1,33 @@
 import { lazy } from "react";
 import type { RouteObject } from "react-router";
 import { Layout } from "./layout/Layout";
-import { ContactDetailsPage } from "./pages/account/ContactDetailsPage";
-import { ForgotPasswordPage } from "./pages/account/ForgotPasswordPage";
-import { NewPasswordAfterCodePage, NewPasswordFromLinkPage } from "./pages/account/NewPasswordPage";
-import { SignInPage } from "./pages/account/SignInPage";
-import { SignUpPage } from "./pages/account/SignUpPage";
-import { VerifyCodePage } from "./pages/account/VerifyCodePage";
 import { CrashPage } from "./pages/CrashPage";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { PlaceholderPage } from "./pages/PlaceholderPage";
 
+const ContactDetailsPage = lazy(() =>
+  import("./pages/account/ContactDetailsPage").then((module) => ({ default: module.ContactDetailsPage })),
+);
+const ForgotPasswordPage = lazy(() =>
+  import("./pages/account/ForgotPasswordPage").then((module) => ({ default: module.ForgotPasswordPage })),
+);
+const SignInPage = lazy(() =>
+  import("./pages/account/SignInPage").then((module) => ({ default: module.SignInPage })),
+);
+const SignUpPage = lazy(() =>
+  import("./pages/account/SignUpPage").then((module) => ({ default: module.SignUpPage })),
+);
+const VerifyCodePage = lazy(() =>
+  import("./pages/account/VerifyCodePage").then((module) => ({ default: module.VerifyCodePage })),
+);
+const JobsPage = lazy(() => import("./pages/jobs/JobsPage").then((module) => ({ default: module.JobsPage })));
+const NewPasswordAfterCodePage = lazy(() =>
+  import("./pages/account/NewPasswordPage").then((module) => ({ default: module.NewPasswordAfterCodePage })),
+);
+const NewPasswordFromLinkPage = lazy(() =>
+  import("./pages/account/NewPasswordPage").then((module) => ({ default: module.NewPasswordFromLinkPage })),
+);
 const DesignPage = import.meta.env.DEV ? lazy(() => import("./design/DesignPage")) : null;
 
 const designRoutes: RouteObject[] = DesignPage ? [{ path: "design", element: <DesignPage /> }] : [];
@@ -22,7 +38,7 @@ export const routes: RouteObject[] = [
     errorElement: <CrashPage />,
     children: [
       { index: true, element: <HomePage /> },
-      { path: "jobs", element: <PlaceholderPage name="navigation.jobs" currentPage="/searchjob" /> },
+      { path: "jobs", element: <JobsPage /> },
       { path: "jobs/:jobId", element: <PlaceholderPage name="navigation.jobs" currentPage="/searchjob" /> },
       { path: "map", element: <PlaceholderPage name="navigation.map" currentPage="/accessibility_map_v2" /> },
       { path: "assistant", element: <PlaceholderPage name="navigation.assistant" /> },

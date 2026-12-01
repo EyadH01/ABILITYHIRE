@@ -1,5 +1,5 @@
 import { Accessibility, Bell, Menu } from "lucide-react";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, NavLink } from "react-router";
 import { useCurrentUser, useUnreadCount } from "../api/queries";
@@ -9,8 +9,11 @@ import { SidePanel } from "../components/SidePanel";
 import { NAVIGATION } from "../navigation";
 import { AccountLinks } from "./AccountLinks";
 import { LanguageSwitch } from "./LanguageSwitch";
-import { PreferencesPanel } from "./PreferencesPanel";
 import { ThemeMenu } from "./ThemeMenu";
+
+const PreferencesPanel = lazy(() =>
+  import("./PreferencesPanel").then((module) => ({ default: module.PreferencesPanel })),
+);
 
 const MENU_LINK = "flex min-h-12 items-center rounded-slab px-3 text-text no-underline hover:bg-surface";
 
@@ -108,7 +111,9 @@ export function Header() {
         </div>
         <MobileMenu />
       </div>
-      <PreferencesPanel isOpen={isPreferencesOpen} onOpenChange={setIsPreferencesOpen} />
+      <Suspense fallback={null}>
+        {isPreferencesOpen && <PreferencesPanel isOpen onOpenChange={setIsPreferencesOpen} />}
+      </Suspense>
     </header>
   );
 }

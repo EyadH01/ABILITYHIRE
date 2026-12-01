@@ -96,7 +96,7 @@ describe("navigation", () => {
     const [jobs] = screen.getAllByRole("link", { name: "Jobs" });
     if (jobs) await userEvent.click(jobs);
     await waitFor(() =>
-      expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1, name: "Jobs" })),
+      expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1, name: "Find a job" })),
     );
     expect(screen.getByText("Jobs - AbilityHire")).toBeTruthy();
     expect(screen.getAllByRole("link", { name: "Jobs", current: "page" })).toHaveLength(2);
@@ -187,7 +187,7 @@ describe("preferences", () => {
   it("offers the calm colors in the panel, in Arabic too", async () => {
     await openPage("/", "ar");
     await userEvent.click(screen.getByRole("button", { name: "إعدادات سهولة الاستخدام" }));
-    await userEvent.click(screen.getByRole("radio", { name: /هادئة/ }));
+    await userEvent.click(await screen.findByRole("radio", { name: /هادئة/ }));
     expect(document.documentElement.dataset.theme).toBe("calm");
     expect(await accessibilityProblems()).toEqual([]);
   });
@@ -195,7 +195,7 @@ describe("preferences", () => {
   it("changes contrast and text size from the panel", async () => {
     await openPage("/");
     await userEvent.click(screen.getByRole("button", { name: "Accessibility settings" }));
-    const panel = screen.getByRole("dialog", { name: "Accessibility settings" });
+    const panel = await screen.findByRole("dialog", { name: "Accessibility settings" });
     await userEvent.click(within(panel).getByRole("switch", { name: "High contrast" }));
     await userEvent.selectOptions(within(panel).getByRole("combobox", { name: /Text size/ }), "Largest");
     await userEvent.click(within(panel).getByRole("radio", { name: "Dark" }));

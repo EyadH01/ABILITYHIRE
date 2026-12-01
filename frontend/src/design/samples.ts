@@ -1,4 +1,4 @@
-import type { Job } from "../components/JobCard";
+import type { Job } from "../jobs/job";
 import type { Place } from "../components/PlaceCard";
 
 export const SAMPLE_JOBS: Job[] = [
@@ -7,27 +7,42 @@ export const SAMPLE_JOBS: Job[] = [
     title: "Accessibility tester",
     city: "Amman",
     salary: 900,
-    postedOn: "2026-11-20",
+    posted_on: "2026-11-20",
     status: "Open",
-    disabilityType: "Visual impairment",
+    disability_type: "Visual impairment",
+    description: "",
+    job_type: "remote",
+    accommodations: ["screen_reader_friendly_tools", "flexible_hours"],
+    is_saved: false,
+    has_applied: false,
   },
   {
     id: 103,
     title: "مطوّر واجهات",
     city: "إربد",
     salary: 1200,
-    postedOn: "2026-11-10",
+    posted_on: "2026-11-10",
     status: "Closed",
-    disabilityType: "Hearing impairment",
+    disability_type: "Hearing impairment",
+    description: "",
+    job_type: "full_time",
+    accommodations: ["sign_language_support"],
+    is_saved: false,
+    has_applied: false,
   },
   {
     id: 104,
     title: "Customer support agent",
     city: "Zarqa",
     salary: 650,
-    postedOn: "2026-11-05",
+    posted_on: "2026-11-05",
     status: "In Progress",
-    disabilityType: "Other",
+    disability_type: "Other",
+    description: "",
+    job_type: null,
+    accommodations: [],
+    is_saved: false,
+    has_applied: false,
   },
 ];
 

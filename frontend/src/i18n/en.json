@@ -67,7 +67,8 @@
     "chooseFile": "Choose a file",
     "changeFile": "Choose another file",
     "takePhoto": "Take a photo",
-    "chosenFile": "Chosen file:"
+    "chosenFile": "Chosen file:",
+    "loadFailed": "This could not be loaded. Check your connection and try again."
   },
   "status": {
     "success": "Done",
@@ -91,7 +92,12 @@
     "closed": "Closed",
     "inProgress": "In progress",
     "save": "Save {{title}}",
-    "unsave": "Remove {{title}} from saved jobs"
+    "unsave": "Remove {{title}} from saved jobs",
+    "type": "Job type",
+    "notSpecified": "Not specified",
+    "applied": "You applied",
+    "saved": "Saved {{title}}",
+    "removed": "Removed {{title}} from saved jobs"
   },
   "place": {
     "features": "Accessibility",
@@ -123,7 +129,13 @@
     "ramps": "Ramps",
     "elevators": "Elevators",
     "toilets": "Accessible toilets",
-    "parking": "Accessible parking"
+    "parking": "Accessible parking",
+    "featuredTitle": "New jobs",
+    "allJobs": "See all jobs",
+    "citiesTitle": "Accessible places by city",
+    "cityPlaces_zero": "No places recorded yet",
+    "cityPlaces_one": "{{count}} place",
+    "cityPlaces_other": "{{count}} places"
   },
   "placeholder": {
     "title": "This screen is being built",
@@ -244,5 +256,58 @@
     "too_many_attempts": "Too many incorrect codes. Ask for a new one.",
     "too_many_requests": "Too many requests. Try again in one hour.",
     "unexpected": "Something went wrong. Check your connection and try again."
+  },
+  "jobType": {
+    "full_time": "Full-time",
+    "part_time": "Part-time",
+    "remote": "Remote",
+    "hybrid": "Hybrid",
+    "internship": "Internship",
+    "contract": "Contract"
+  },
+  "accommodation": {
+    "wheelchair_access": "Wheelchair access",
+    "screen_reader_friendly_tools": "Screen-reader friendly tools",
+    "sign_language_support": "Sign language support",
+    "flexible_hours": "Flexible hours",
+    "remote_option": "Remote option",
+    "accessible_transport": "Accessible transport",
+    "quiet_workspace": "Quiet workspace",
+    "assistive_technology_provided": "Assistive technology provided",
+    "accessible_restroom": "Accessible restroom"
+  },
+  "signInNeeded": {
+    "title": "Sign in to continue"
+  },
+  "jobs": {
+    "title": "Find a job",
+    "keywords": "Job title or words in the description",
+    "search": "Search",
+    "filterTitle": "Filters",
+    "filters_zero": "Filters",
+    "filters_one": "Filters, {{count}} chosen",
+    "filters_other": "Filters, {{count}} chosen",
+    "any": "Any",
+    "minSalary": "Lowest salary in US dollars",
+    "salaryError": "Write the salary as a whole number, for example 500",
+    "accommodations": "Workplace accommodations",
+    "showResults": "Show results",
+    "clearFilters": "Clear filters",
+    "results": "Results",
+    "found_zero": "No jobs found",
+    "found_one": "{{count}} job found",
+    "found_other": "{{count}} jobs found",
+    "loadMore": "Load more jobs",
+    "emptyTitle": "No jobs match your search",
+    "emptyText": "Try fewer filters or other words.",
+    "signInText": "Sign in or create an account to search and save jobs."
+  },
+  "city": {
+    "Amman": "Amman",
+    "Irbid": "Irbid",
+    "Zarqa": "Zarqa",
+    "Madaba": "Madaba",
+    "Ma'an": "Ma'an",
+    "Jerash": "Jerash"
   }
 }

@@ -75,7 +75,8 @@
     "chooseFile": "اختر ملفًا",
     "changeFile": "اختر ملفًا آخر",
     "takePhoto": "التقط صورة",
-    "chosenFile": "الملف المختار:"
+    "chosenFile": "الملف المختار:",
+    "loadFailed": "تعذر التحميل. تحقق من الاتصال وحاول مرة أخرى."
   },
   "status": {
     "success": "تم",
@@ -99,7 +100,12 @@
     "closed": "مغلقة",
     "inProgress": "قيد التنفيذ",
     "save": "احفظ {{title}}",
-    "unsave": "أزل {{title}} من الوظائف المحفوظة"
+    "unsave": "أزل {{title}} من الوظائف المحفوظة",
+    "type": "نوع الوظيفة",
+    "notSpecified": "غير محدد",
+    "applied": "قدّمت طلبًا",
+    "saved": "تم حفظ {{title}}",
+    "removed": "أزلنا {{title}} من الوظائف المحفوظة"
   },
   "place": {
     "features": "التسهيلات",
@@ -131,7 +137,16 @@
     "ramps": "منحدرات",
     "elevators": "مصاعد",
     "toilets": "دورات مياه مهيأة",
-    "parking": "مواقف مخصصة لذوي الهمم"
+    "parking": "مواقف مخصصة لذوي الهمم",
+    "featuredTitle": "وظائف جديدة",
+    "allJobs": "اعرض كل الوظائف",
+    "citiesTitle": "الأماكن سهلة الوصول حسب المدينة",
+    "cityPlaces_zero": "لا أماكن مسجلة بعد",
+    "cityPlaces_one": "مكان واحد",
+    "cityPlaces_two": "مكانان",
+    "cityPlaces_few": "{{count}} أماكن",
+    "cityPlaces_many": "{{count}} مكانًا",
+    "cityPlaces_other": "{{count}} مكان"
   },
   "placeholder": {
     "title": "هذه الشاشة قيد الإنشاء",
@@ -252,5 +267,64 @@
     "too_many_attempts": "محاولات خاطئة كثيرة. اطلب رمزًا جديدًا.",
     "too_many_requests": "طلبات كثيرة. حاول بعد ساعة.",
     "unexpected": "حدثت مشكلة. تحقق من الاتصال وحاول مرة أخرى."
+  },
+  "jobType": {
+    "full_time": "دوام كامل",
+    "part_time": "دوام جزئي",
+    "remote": "عن بُعد",
+    "hybrid": "هجين",
+    "internship": "تدريب",
+    "contract": "عقد"
+  },
+  "accommodation": {
+    "wheelchair_access": "مهيأ للكراسي المتحركة",
+    "screen_reader_friendly_tools": "أدوات متوافقة مع قارئ الشاشة",
+    "sign_language_support": "دعم لغة الإشارة",
+    "flexible_hours": "ساعات عمل مرنة",
+    "remote_option": "إمكانية العمل عن بُعد",
+    "accessible_transport": "مواصلات سهلة الوصول",
+    "quiet_workspace": "مكان عمل هادئ",
+    "assistive_technology_provided": "توفير تقنيات مساعدة",
+    "accessible_restroom": "دورة مياه سهلة الوصول"
+  },
+  "signInNeeded": {
+    "title": "سجّل الدخول للمتابعة"
+  },
+  "jobs": {
+    "title": "ابحث عن وظيفة",
+    "keywords": "المسمى الوظيفي أو كلمات من الوصف",
+    "search": "بحث",
+    "filterTitle": "عوامل التصفية",
+    "filters_zero": "التصفية",
+    "filters_one": "التصفية، عامل واحد",
+    "filters_two": "التصفية، عاملان",
+    "filters_few": "التصفية، {{count}} عوامل",
+    "filters_many": "التصفية، {{count}} عاملًا",
+    "filters_other": "التصفية، {{count}} عامل",
+    "any": "الكل",
+    "minSalary": "أقل راتب بالدولار الأمريكي",
+    "salaryError": "اكتب الراتب رقمًا صحيحًا، مثل 500",
+    "accommodations": "تسهيلات مكان العمل",
+    "showResults": "اعرض النتائج",
+    "clearFilters": "امسح عوامل التصفية",
+    "results": "النتائج",
+    "found_zero": "لا توجد وظائف",
+    "found_one": "وجدنا وظيفة واحدة",
+    "found_two": "وجدنا وظيفتين",
+    "found_few": "وجدنا {{count}} وظائف",
+    "found_many": "وجدنا {{count}} وظيفة",
+    "found_other": "وجدنا {{count}} وظيفة",
+    "loadMore": "اعرض وظائف أكثر",
+    "emptyTitle": "لا توجد وظائف تطابق بحثك",
+    "emptyText": "جرّب عوامل تصفية أقل أو كلمات أخرى.",
+    "signInText": "سجّل الدخول أو أنشئ حسابًا للبحث عن الوظائف وحفظها."
+  },
+  "city": {
+    "Amman": "عمّان",
+    "Irbid": "إربد",
+    "Zarqa": "الزرقاء",
+    "Madaba": "مادبا",
+    "Ma'an": "معان",
+    "Jerash": "جرش"
   }
 }

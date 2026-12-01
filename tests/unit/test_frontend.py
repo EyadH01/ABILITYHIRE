@@ -102,3 +102,19 @@ def test_messages_are_handed_to_the_app_once(built_client):
     expected = {"messages": [{"tone": "warning", "text": "Please login as publisher first"}]}
     assert built_client.get("/api/messages").get_json() == expected
     assert built_client.get("/api/messages").get_json() == {"messages": []}
+
+
+@pytest.mark.parametrize(("accepted", "encoding", "content"), [
+    ("gzip, br", "br", "TEST_br"), ("gzip", "gzip", "TEST_gzip"), ("", None, "TEST_assets/app.js"),
+    ("identity", None, "TEST_assets/app.js"), ("br;q=0", None, "TEST_assets/app.js"),
+])
+def test_compressed_files_are_served_when_accepted(built_client, accepted, encoding, content):
+    assets = built_client.application.config["FRONTEND_DIRECTORY"] / "assets"
+    (assets / "app.js.br").write_text("TEST_br")
+    (assets / "app.js.gz").write_text("TEST_gzip")
+    response = built_client.get("/assets/app.js", headers={"Accept-Encoding": accepted})
+    assert response.headers.get("Content-Encoding") == encoding
+    assert response.get_data(as_text=True) == content
+    assert response.mimetype in ("text/javascript", "application/javascript")
+    assert "Accept-Encoding" in response.headers["Vary"]
+    assert "immutable" in response.headers["Cache-Control"]

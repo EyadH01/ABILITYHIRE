@@ -2,24 +2,15 @@ import { Bookmark, MapPin } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { IconButton } from "../components/IconButton";
+import { StatusPill } from "../components/StatusPill";
+import type { StatusTone } from "../components/statusTone";
 import { formatDate, formatSalary } from "../i18n/format";
-import { IconButton } from "./IconButton";
-import { StatusPill } from "./StatusPill";
-import type { StatusTone } from "./statusTone";
-
-export interface Job {
-  id: number;
-  title: string;
-  city: string;
-  salary: number;
-  postedOn: string;
-  status: "Open" | "Closed" | "In Progress";
-  disabilityType: string;
-}
+import { AccommodationList } from "./AccommodationList";
+import type { Job } from "./job";
 
 interface JobCardProps {
   job: Job;
-  isSaved?: boolean;
   onToggleSaved?: () => void;
   actions?: ReactNode;
 }
@@ -30,23 +21,23 @@ const JOB_STATUSES = {
   "In Progress": { tone: "info", label: "job.inProgress" },
 } as const satisfies Record<Job["status"], { tone: StatusTone; label: string }>;
 
-export function JobCard({ job, isSaved = false, onToggleSaved, actions }: JobCardProps) {
+export function JobCard({ job, onToggleSaved, actions }: JobCardProps) {
   const { t, i18n } = useTranslation();
   const status = JOB_STATUSES[job.status];
   return (
-    <article className="flex h-full flex-col gap-4 rounded-slab border border-border-subtle more-contrast:border-2 bg-surface-raised p-5">
+    <article className="flex h-full flex-col gap-4 rounded-slab border border-border-subtle bg-surface-raised p-5 more-contrast:border-2">
       <div className="flex items-start justify-between gap-3">
         <h3 className="text-xl">
-          <Link to={`/jobs/${job.id}`} className="text-text">
+          <Link to={`/jobs/${job.id}`} className="inline-flex min-h-12 items-center">
             <bdi>{job.title}</bdi>
           </Link>
         </h3>
         {onToggleSaved && (
           <IconButton
-            label={t(isSaved ? "job.unsave" : "job.save", { title: job.title })}
+            label={t(job.is_saved ? "job.unsave" : "job.save", { title: job.title })}
             onPress={onToggleSaved}
-            icon={<Bookmark aria-hidden className={isSaved ? "size-6 fill-current" : "size-6"} />}
-            className="-me-2 -mt-2"
+            icon={<Bookmark aria-hidden className={job.is_saved ? "size-6 fill-current" : "size-6"} />}
+            className="-me-2"
           />
         )}
       </div>
@@ -60,17 +51,27 @@ export function JobCard({ job, isSaved = false, onToggleSaved, actions }: JobCar
         <dd className="font-semibold">
           <bdi>{formatSalary(job.salary, i18n.language)}</bdi>
         </dd>
-        <dt className="text-text-muted">{t("job.welcomes")}</dt>
-        <dd>
-          <bdi>{job.disabilityType}</bdi>
-        </dd>
+        <dt className="text-text-muted">{t("job.type")}</dt>
+        <dd>{t(job.job_type ? `jobType.${job.job_type}` : "job.notSpecified")}</dd>
+        {job.disability_type && (
+          <>
+            <dt className="text-text-muted">{t("job.welcomes")}</dt>
+            <dd>
+              <bdi>{job.disability_type}</bdi>
+            </dd>
+          </>
+        )}
         <dt className="text-text-muted">{t("job.posted")}</dt>
         <dd>
-          <time dateTime={job.postedOn}>{formatDate(job.postedOn, i18n.language)}</time>
+          <time dateTime={job.posted_on}>{formatDate(job.posted_on, i18n.language)}</time>
         </dd>
       </dl>
+      {job.accommodations.length > 0 && <AccommodationList accommodations={job.accommodations} />}
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
-        <StatusPill tone={status.tone}>{t(status.label)}</StatusPill>
+        <span className="flex flex-wrap gap-2">
+          <StatusPill tone={status.tone}>{t(status.label)}</StatusPill>
+          {job.has_applied && <StatusPill tone="info">{t("job.applied")}</StatusPill>}
+        </span>
         {actions}
       </div>
     </article>
