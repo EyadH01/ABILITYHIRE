@@ -35,7 +35,7 @@
         {% endwith %}
         <form method="POST" action="{{ url_for('auth.verify_otp') }}">
             <label for="otp">Enter OTP</label>
-            <input type="text" id="otp" name="otp" required placeholder="Enter the 6-digit OTP" pattern="\\d{6}" title="6-digit OTP" />
+            <input type="text" id="otp" name="otp" required placeholder="Enter the 6-digit OTP" pattern="[0-9]{6}" title="6-digit OTP" />
             <button type="submit">Verify</button>
         </form>
     </div>
