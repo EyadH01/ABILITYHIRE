@@ -26,6 +26,10 @@ def test_forget_password():
 def test_accessibility_map():
     return render_template('accessibility_map.html')
 
+@views.route('/api/get_user_role')
+def get_user_role():
+    return jsonify({'role': session.get('role')})
+
 @views.route('/api/cities')
 def api_cities():
     try:

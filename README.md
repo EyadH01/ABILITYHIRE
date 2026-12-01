@@ -125,6 +125,9 @@ python -m pytest tests/unit
 | `/notifications`, `/notifications/count` | GET | Notifications |
 | `/api/accessible_locations` | GET, POST, PUT, DELETE | Accessibility map data. Reading is public; changes need sign-in (401, or 403 without a seeker or publisher role). Without filters GET returns the hand-added centers. Filters: `city`, `category`, `disability` (`mobility`, `visual`, `hearing`, `cognitive`), and `north`, `south`, `east`, `west` together |
 | `/api/accessible_places?category=&lat=&lng=&radius=&lang=` | GET | Accessible places near a point. `category`: `restaurants`, `hotels`, `shops`, `clinics`, `rehabilitation_centers`, `street_features`. `radius` up to 5000 m |
+| `/api/get_user_role` | GET | Role of the signed-in user, or `null` |
+| `/help` | GET | Help page |
+| `/update_settings` | POST | Save font size and notification settings |
 | `/api/cities` | GET | City list |
 | `/health` | GET | Health check |
 
