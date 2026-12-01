@@ -29,8 +29,10 @@ async function openList(language: "en" | "ar" = "en") {
 const optionNames = () => screen.getAllByRole("option").map((option) => option.textContent);
 
 describe("LocationCombobox", () => {
-  it("groups cities by governorate", async () => {
+  it("groups cities by governorate and opens from its button", async () => {
     await openList();
+    expect(screen.queryByRole("listbox")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: /Show options/ }));
     expect(screen.getAllByRole("group").length).toBe(2);
     expect(optionNames()).toEqual([
       "All of Irbid governorate",

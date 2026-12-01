@@ -52,7 +52,7 @@ export function LocationCombobox({ label, value, hasGovernorates = false, onChan
   return (
     <ComboBox
       key={language}
-      menuTrigger="focus"
+      menuTrigger="input"
       allowsEmptyCollection
       defaultSelectedKey={keyOf(value)}
       defaultFilter={(text, input) => (searchTexts.get(text) ?? "").includes(simplifyName(input))}

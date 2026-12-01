@@ -30,7 +30,7 @@ export function Combobox({ label, hint, error, isRequired, name, options, value,
       isRequired={isRequired}
       isInvalid={Boolean(error)}
       validationBehavior="aria"
-      menuTrigger="focus"
+      menuTrigger="input"
       allowsEmptyCollection
       defaultItems={options}
       selectedKey={value}

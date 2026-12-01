@@ -104,9 +104,9 @@ test("search, filter, load more, save and go back", async ({ page, isMobile }) =
   await expect(page.getByText("Saved Accessibility tester 1")).toBeVisible();
   if (isMobile) await page.getByRole("button", { name: "Filters", exact: true }).click();
   const fields = isMobile ? page.getByRole("dialog") : page.locator("main");
-  await fields.getByRole("checkbox", { name: "Remote", exact: true }).check();
-  await fields.getByRole("combobox", { name: /City/ }).fill("اربد");
+  await fields.getByRole("combobox", { name: /City/ }).pressSequentially("اربد");
   await page.getByRole("option", { name: "Irbid", exact: true }).click();
+  await fields.getByRole("checkbox", { name: "Remote", exact: true }).check();
   if (isMobile) await expectAccessible(page);
   await fields.getByRole("button", { name: "Show results" }).click();
   await expect(page).toHaveURL(/\/jobs\?city=Irbid&job_type=remote$/);
