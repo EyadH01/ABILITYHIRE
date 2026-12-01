@@ -50,9 +50,9 @@ def parse_bounds(args):
     return bounds
 
 
-def parse_location_filters(args):
+def parse_location_filters(args, cities=CITIES):
     return {
-        "city": parse_choice(args, "city", CITIES),
+        "city": parse_choice(args, "city", cities),
         "category": parse_choice(args, "category", CATEGORY_QUERIES),
         "disability": parse_choice(args, "disability", DISABILITY_TERMS),
         "bounds": parse_bounds(args),

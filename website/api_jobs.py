@@ -36,7 +36,6 @@ def sign_in_required(view):
 
 
 @api_jobs.route("/jobs")
-@sign_in_required
 def list_jobs():
     cursor = mysql.connection.cursor()
     result = search_jobs(cursor, request.args, current_user())
@@ -53,7 +52,6 @@ def list_featured_jobs():
 
 
 @api_jobs.route("/jobs/filters")
-@sign_in_required
 def list_filters():
     return jsonify({"disability_types": DISABILITY_TYPES})
 

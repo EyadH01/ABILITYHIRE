@@ -61,6 +61,7 @@ def test_osm_way_uses_center_coordinates():
 
 def test_nearby_search_sends_types_and_field_mask(monkeypatch):
     monkeypatch.setenv("GOOGLE_PLACES_API_KEY", "test-key")
+    monkeypatch.setenv("GOOGLE_PLACES_ENABLED", "1")
     calls = []
 
     def fake_post(url, json, headers, timeout):
@@ -78,6 +79,7 @@ def test_nearby_search_sends_types_and_field_mask(monkeypatch):
 
 def test_rehabilitation_centers_use_text_search(monkeypatch):
     monkeypatch.setenv("GOOGLE_PLACES_API_KEY", "test-key")
+    monkeypatch.setenv("GOOGLE_PLACES_ENABLED", "1")
     calls = []
     monkeypatch.setattr(
         service.requests, "post", lambda url, json, headers, timeout: calls.append(url) or FakeResponse({})
@@ -88,6 +90,7 @@ def test_rehabilitation_centers_use_text_search(monkeypatch):
 
 def test_results_are_cached(monkeypatch):
     monkeypatch.setenv("GOOGLE_PLACES_API_KEY", "test-key")
+    monkeypatch.setenv("GOOGLE_PLACES_ENABLED", "1")
     calls = []
     monkeypatch.setattr(
         service.requests, "post", lambda url, json, headers, timeout: calls.append(url) or FakeResponse({})
@@ -99,6 +102,7 @@ def test_results_are_cached(monkeypatch):
 
 def test_radius_is_capped(monkeypatch):
     monkeypatch.setenv("GOOGLE_PLACES_API_KEY", "test-key")
+    monkeypatch.setenv("GOOGLE_PLACES_ENABLED", "1")
     bodies = []
     monkeypatch.setattr(
         service.requests, "post", lambda url, json, headers, timeout: bodies.append(json) or FakeResponse({})
@@ -209,3 +213,14 @@ def test_endpoint_hides_provider_errors(client, monkeypatch):
     response = client.get("/api/accessible_places?category=hotels&lat=31.9&lng=35.9")
     assert response.status_code == 502
     assert "down" not in response.get_data(as_text=True)
+
+
+@pytest.mark.parametrize(("key", "enabled"), [("test-key", ""), ("test-key", "0"), ("", "1"), ("", "")])
+def test_google_is_never_called_unless_it_is_enabled(monkeypatch, key, enabled):
+    monkeypatch.setenv("GOOGLE_PLACES_API_KEY", key)
+    monkeypatch.setenv("GOOGLE_PLACES_ENABLED", enabled)
+    called = []
+    monkeypatch.setattr(service, "search_google_places", lambda *args: called.append("google"))
+    monkeypatch.setattr(service, "search_osm_places", lambda *args: called.append("osm") or [])
+    service.find_accessible_places("restaurants", 31.9, 35.9, 500)
+    assert called == ["osm"]

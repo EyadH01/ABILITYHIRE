@@ -13,22 +13,16 @@ export function useMapCities() {
   return useQuery({ queryKey: ["mapCities"], queryFn: getMapCities, staleTime: FIVE_MINUTES });
 }
 
-export function useFilterOptions(isSignedIn: boolean) {
-  return useQuery({
-    queryKey: ["jobs", "filters"],
-    queryFn: getFilterOptions,
-    staleTime: FIVE_MINUTES,
-    enabled: isSignedIn,
-  });
+export function useFilterOptions() {
+  return useQuery({ queryKey: ["jobs", "filters"], queryFn: getFilterOptions, staleTime: FIVE_MINUTES });
 }
 
-export function useJobSearch(filters: JobFilters, isSignedIn: boolean) {
+export function useJobSearch(filters: JobFilters) {
   return useInfiniteQuery({
     queryKey: ["jobs", "search", writeFilters(filters).toString()],
     queryFn: ({ pageParam, signal }) => searchJobs(filters, pageParam, signal),
     initialPageParam: 1,
     getNextPageParam: (last) => (last.has_more ? last.page + 1 : undefined),
-    enabled: isSignedIn,
   });
 }
 

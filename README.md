@@ -68,6 +68,8 @@ If `python main.py` reports a missing `libmysqlclient`, install `libmariadb-dev`
 | `DATABASE_URL` | Optional. Overrides the MySQL settings in production |
 | `GOOGLE_MAPS_BROWSER_KEY` | Browser key for the Maps JavaScript API, restricted to your website addresses. Without it, the map pages show a message instead of the map |
 | `CORS_ORIGINS` | Optional. Extra origins that may call the API, separated by commas. The native app origins are always allowed |
+| `SITE_OWNER_EMAIL` | Email of the account that may read contact messages |
+| `GOOGLE_PLACES_ENABLED` | Optional. `1` allows paid Google Places requests. Off by default |
 | `GOOGLE_PLACES_API_KEY` | Optional. Server key for Places API (New). Without it, all categories come from OpenStreetMap |
 
 **Existing database:** apply new files in `Database/migrations/` in order, once each, before starting the new version:
@@ -94,7 +96,10 @@ python scripts/hash_existing_passwords.py
 
 ```bash
 python scripts/sync_accessible_places.py                                   # all cities and categories
-python scripts/sync_accessible_places.py --cities Irbid --categories hotels --dry-run
+python scripts/sync_accessible_places.py --cities Irbid Ramtha --categories hotels --dry-run
+python scripts/sync_accessible_places.py --cities capitals                 # the 12 governorate capitals
+python scripts/sync_accessible_places.py --governorates all                # whole governorates, slow
+python scripts/report_job_cities.py                                        # job cities that are not in jordan_locations
 ```
 
 To run it every Sunday at 03:00, add this line with `crontab -e` (change the path):

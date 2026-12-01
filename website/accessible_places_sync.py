@@ -32,6 +32,18 @@ CITIES = {
     "Jerash": {"names": {"Jerash", "Jarash", "جرش", "محافظة جرش"}, "center": (32.2747, 35.8961), "radius": 8_000},
 }
 
+CAPITAL_RADIUS = 10_000
+CITY_RADIUS = 5_000
+GOVERNORATE_BOUNDARY_NAMES = {
+    "Amman": {"Amman", "عمان", "العاصمة", "محافظة العاصمة"},
+    "Balqa": {"Balqa", "Al-Balqa", "Al Balqa", "البلقاء", "محافظة البلقاء"},
+    "Mafraq": {"Mafraq", "Al-Mafraq", "Al Mafraq", "المفرق", "محافظة المفرق"},
+    "Ajloun": {"Ajloun", "Ajlun", "عجلون", "محافظة عجلون"},
+    "Karak": {"Karak", "Al-Karak", "Al Karak", "الكرك", "محافظة الكرك"},
+    "Tafilah": {"Tafilah", "Tafila", "At Tafilah", "At-Tafilah", "الطفيلة", "محافظة الطفيلة"},
+    "Aqaba": {"Aqaba", "Al Aqabah", "العقبة", "محافظة العقبة"},
+}
+
 WHEELCHAIR_ACCESSIBLE = '["wheelchair"~"^(yes|limited)$"]'
 CATEGORY_QUERIES = {
     "rehabilitation_centers": [
@@ -164,12 +176,12 @@ def request_overpass(query, sleep=time.sleep):
         sleep(delay)
 
 
-def find_city_areas(elements):
+def find_city_areas(elements, cities=CITIES):
     areas = {}
     for element in elements:
         tags = element.get("tags", {})
         names = {tags.get("name"), tags.get("name:en"), tags.get("name:ar")}
-        for city, details in CITIES.items():
+        for city, details in cities.items():
             if names & details["names"]:
                 areas[city] = OVERPASS_RELATION_AREA_OFFSET + element["id"]
     return areas
@@ -183,16 +195,42 @@ def governorates_query():
     )
 
 
-def city_query(city, categories, area):
+def city_query(city, categories, area, cities=CITIES):
     if area:
         location = f"(area:{area})"
     else:
-        latitude, longitude = CITIES[city]["center"]
-        location = f"(around:{CITIES[city]['radius']},{latitude},{longitude})"
+        latitude, longitude = cities[city]["center"]
+        location = f"(around:{cities[city]['radius']},{latitude},{longitude})"
     statements = "".join(
         f"{query}{location};" for category in categories for query in CATEGORY_QUERIES[category]
     )
     return f"[out:json][timeout:{OVERPASS_QUERY_SECONDS}];({statements});out center;"
+
+
+def city_areas(locations):
+    areas = {}
+    for location in locations:
+        is_capital = location["is_governorate_capital"]
+        areas[location["city_en"]] = CITIES.get(location["city_en"]) or {
+            "names": set(),
+            "center": (location["latitude"], location["longitude"]),
+            "radius": CAPITAL_RADIUS if is_capital else CITY_RADIUS,
+        }
+    return areas
+
+
+def governorate_areas(locations):
+    return {
+        location["city_en"]: {
+            "names": GOVERNORATE_BOUNDARY_NAMES.get(location["governorate_en"])
+            or {location["governorate_en"], location["governorate_ar"], f"محافظة {location['governorate_ar']}"},
+            "center": (location["latitude"], location["longitude"]),
+            "radius": CITIES.get(location["city_en"], {}).get("radius", CAPITAL_RADIUS),
+            "governorate": location["governorate_en"],
+        }
+        for location in locations
+        if location["is_governorate_capital"]
+    }
 
 
 def same_value(stored, current):

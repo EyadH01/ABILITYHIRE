@@ -3,6 +3,7 @@ import MySQLdb
 from . import mysql  
 from .api_auth import current_user
 from .api_jobs import DISABILITY_TYPES
+from .jordan_locations import load_locations
 from .accessible_locations_filters import disabilities_served, location_conditions, parse_location_filters
 import base64
 
@@ -45,6 +46,12 @@ def api_cities():
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
+def known_cities():
+    cursor = mysql.connection.cursor()
+    cities = [location['city_en'] for location in load_locations(cursor)]
+    cursor.close()
+    return cities
+
 @views.route('/api/accessible_locations', methods=['GET', 'POST', 'PUT', 'DELETE'])
 def api_accessible_locations():
     import logging
@@ -52,7 +59,7 @@ def api_accessible_locations():
     logger = logging.getLogger(__name__)
     if request.method == 'GET':
         try:
-            filters = parse_location_filters(request.args)
+            filters = parse_location_filters(request.args, known_cities())
         except ValueError as error:
             return jsonify({'error': str(error)}), 400
         try:

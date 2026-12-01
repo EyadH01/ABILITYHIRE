@@ -1,8 +1,8 @@
 import { Search, SlidersHorizontal } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
-import { useJobSearch, useToggleFavorite } from "../../api/jobQueries";
+import { useJobSearch } from "../../api/jobQueries";
 import { useCurrentUser } from "../../api/queries";
 import { Button } from "../../components/Button";
 import { EmptyState } from "../../components/EmptyState";
@@ -11,29 +11,25 @@ import { RefreshableList } from "../../components/RefreshableList";
 import { SidePanel } from "../../components/SidePanel";
 import { Skeleton } from "../../components/Skeleton";
 import { TextField } from "../../components/TextField";
-import { useToasts } from "../../components/useToasts";
-import { JobCard } from "../../jobs/JobCard";
 import type { Job } from "../../jobs/job";
+import { JobCard } from "../../jobs/JobCard";
 import { JobFilterFields } from "../../jobs/JobFilterFields";
 import { countFilters, readFilters, writeFilters, type JobFilters } from "../../jobs/jobFilters";
 import { usePageTitle } from "../../layout/usePageTitle";
+import { SAVE_PARAMETER, useSaveJob } from "../../jobs/useSaveJob";
 import { keyOf } from "../../locations/locationChoice";
-import { SignInNeeded } from "../SignInNeeded";
 
 const NO_FILTERS = readFilters(new URLSearchParams());
 
 export function JobsPage() {
   const { t } = useTranslation();
   usePageTitle(t("navigation.jobs"));
-  const { data: user, isPending } = useCurrentUser();
   return (
     <div className="page-width grid gap-6 py-8">
       <h1 tabIndex={-1} className="text-title">
         {t("jobs.title")}
       </h1>
-      {isPending && <Skeleton lines={5} />}
-      {!isPending && !user && <SignInNeeded text={t("jobs.signInText")} />}
-      {user && <JobSearch />}
+      <JobSearch />
     </div>
   );
 }
@@ -50,7 +46,7 @@ function JobSearch() {
     setDraft(filters);
   }
   const [isPanelOpen, setIsPanelOpen] = useState(false);
-  const search = useJobSearch(filters, true);
+  const search = useJobSearch(filters);
   const isSalaryIgnored = search.data?.pages[0]?.ignored.includes("min_salary");
   const filterCount = countFilters(filters);
 
@@ -124,28 +120,41 @@ function JobSearch() {
   );
 }
 
+function useSaveAfterSignIn(jobs: Job[]) {
+  const [parameters, setParameters] = useSearchParams();
+  const { data: user } = useCurrentUser();
+  const { change } = useSaveJob();
+  const handledId = useRef<string | null>(null);
+  const jobId = parameters.get(SAVE_PARAMETER);
+  const job = jobs.find(({ id }) => String(id) === jobId);
+
+  useEffect(() => {
+    if (!user || !job || handledId.current === jobId) return;
+    handledId.current = jobId;
+    if (!job.is_saved) change(job, true);
+    setParameters(
+      (current) => {
+        current.delete(SAVE_PARAMETER);
+        return current;
+      },
+      { replace: true },
+    );
+  }, [user, job, jobId, change, setParameters]);
+}
+
 function JobResults({ search, onClear }: { search: ReturnType<typeof useJobSearch>; onClear: () => void }) {
   const { t } = useTranslation();
-  const { showToast } = useToasts();
-  const toggleFavorite = useToggleFavorite();
+  const { toggle } = useSaveJob();
   const jobs = search.data?.pages.flatMap((page) => page.jobs) ?? [];
   const total = search.data?.pages[0]?.total ?? 0;
 
-  const toggle = (job: Job) =>
-    toggleFavorite.mutate(
-      { job, isSaved: !job.is_saved },
-      {
-        onSuccess: () =>
-          showToast("success", t(job.is_saved ? "job.removed" : "job.saved", { title: job.title })),
-        onError: () => showToast("danger", t("formError.unexpected")),
-      },
-    );
+  useSaveAfterSignIn(jobs);
 
   return (
     <section aria-labelledby="results-title" className="grid gap-4">
       <h2 id="results-title" className="text-xl">
         <span role="status">{search.isSuccess && t("jobs.found", { count: total })}</span>
-        {search.isPending && <span className="sr-only">{t("jobs.results")}</span>}
+        {!search.isSuccess && <span className="sr-only">{t("jobs.results")}</span>}
       </h2>
       {search.isPending && <Skeleton lines={6} />}
       {search.isError && <LoadFailed onRetry={() => void search.refetch()} />}

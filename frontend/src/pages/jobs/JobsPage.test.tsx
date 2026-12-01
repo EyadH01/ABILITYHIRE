@@ -39,13 +39,33 @@ const SIGNED_IN = {
 };
 
 describe("jobs page", () => {
-  it("asks visitors to sign in and brings them back", async () => {
-    const server = mockServer({});
-    await openApp("/jobs?city=Irbid");
-    const link = await screen.findAllByRole("link", { name: "Sign in" });
-    expect(link.map((item) => item.getAttribute("href"))).toContain("/login?next=%2Fjobs%3Fcity%3DIrbid");
-    expect(server.sentPaths().some((path) => path.includes("/api/jobs"))).toBe(false);
-    expect(await accessibilityProblems()).toEqual([]);
+  it("is open to visitors and sends them to sign in to save", async () => {
+    mockServer({ "/api/jobs": [200, page([job(1)])] });
+    const router = await openApp("/jobs?city=Irbid");
+    await userEvent.click(await screen.findByRole("button", { name: "Save Job 1" }));
+    await waitFor(() => expect(router.state.location.pathname).toBe("/login"));
+    expect(new URLSearchParams(router.state.location.search).get("next")).toBe("/jobs?city=Irbid&save=1");
+  });
+
+  it("finishes saving after signing in, once", async () => {
+    const server = mockServer({
+      ...SIGNED_IN,
+      "/api/jobs": [200, page([job(1)])],
+      "/api/favorites/1": [200, {}],
+    });
+    const router = await openApp("/jobs?city=Irbid&save=1");
+    expect(await screen.findByText("Saved Job 1")).toBeTruthy();
+    expect(router.state.location.search).toBe("?city=Irbid");
+    expect(server.sentPaths().filter((path) => path.includes("/api/favorites"))).toEqual([
+      "PUT /api/favorites/1",
+    ]);
+  });
+
+  it("does not save again what is already saved", async () => {
+    const server = mockServer({ ...SIGNED_IN, "/api/jobs": [200, page([job(1, { is_saved: true })])] });
+    const router = await openApp("/jobs?save=1");
+    await waitFor(() => expect(router.state.location.search).toBe(""));
+    expect(server.sentPaths().some((path) => path.includes("/api/favorites"))).toBe(false);
   });
 
   it("shows results, says how many and is accessible", async () => {

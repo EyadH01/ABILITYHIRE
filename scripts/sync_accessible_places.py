@@ -11,43 +11,68 @@ from website.accessible_places_sync import (
     CATEGORY_QUERIES,
     CITIES,
     PAUSE_BETWEEN_REQUESTS,
+    city_areas,
     city_query,
     find_city_areas,
+    governorate_areas,
     governorates_query,
     parse_stored_places,
     request_overpass,
     save_places,
 )
+from website.jordan_locations import load_locations
 
 
 def parse_arguments(arguments=None):
     parser = argparse.ArgumentParser(description="Add accessible places from OpenStreetMap to the database")
-    parser.add_argument("--cities", nargs="+", choices=CITIES, default=list(CITIES))
+    places = parser.add_mutually_exclusive_group()
+    places.add_argument("--cities", nargs="+", metavar="CITY", default=list(CITIES),
+                        help="cities of jordan_locations, or 'capitals' for every governorate capital")
+    places.add_argument("--governorates", nargs="+", metavar="GOVERNORATE",
+                        help="whole governorates of jordan_locations, or 'all'")
     parser.add_argument("--categories", nargs="+", choices=CATEGORY_QUERIES, default=list(CATEGORY_QUERIES))
     parser.add_argument("--dry-run", action="store_true", help="show what would change without saving")
     return parser.parse_args(arguments)
 
 
+def choose_areas(locations, cities, governorates):
+    if governorates:
+        areas = governorate_areas(locations)
+        if governorates == ["all"]:
+            return areas
+        chosen = {city: area for city, area in areas.items() if area["governorate"] in governorates}
+        unknown = set(governorates) - {area["governorate"] for area in chosen.values()}
+    else:
+        areas = city_areas(locations)
+        if cities == ["capitals"]:
+            return {city: areas[city] for city in governorate_areas(locations)}
+        chosen = {city: areas[city] for city in cities if city in areas}
+        unknown = set(cities) - set(chosen)
+    if unknown:
+        raise SystemExit(f"Unknown place: {', '.join(sorted(unknown))}")
+    return chosen
+
+
 def print_summary(counts, cities, categories):
-    print(f"{'City':<10}{'Category':<26}{'New':>8}{'Updated':>10}{'Unchanged':>12}")
+    print(f"{'City':<26}{'Category':<26}{'New':>8}{'Updated':>10}{'Unchanged':>12}")
     for city in cities:
         for category in categories:
             new, updated, unchanged = (counts[city, category, outcome] for outcome in ("new", "updated", "unchanged"))
-            print(f"{city:<10}{category:<26}{new:>8}{updated:>10}{unchanged:>12}")
+            print(f"{city:<26}{category:<26}{new:>8}{updated:>10}{unchanged:>12}")
 
 
 def sync(cities, categories, dry_run):
-    areas = find_city_areas(request_overpass(governorates_query()))
+    areas = find_city_areas(request_overpass(governorates_query()), cities)
     connection = mysql.connection
     cursor = connection.cursor()
     failed_cities = []
     total_counts = None
     for city in cities:
         if city not in areas:
-            print(f"{city}: boundary not found, using a radius of {CITIES[city]['radius']} m around the centre")
+            print(f"{city}: boundary not found, using a radius of {cities[city]['radius']} m around the centre")
         time.sleep(PAUSE_BETWEEN_REQUESTS)
         try:
-            elements = request_overpass(city_query(city, categories, areas.get(city)))
+            elements = request_overpass(city_query(city, categories, areas.get(city), cities))
         except RuntimeError as error:
             print(f"{city}: skipped. {error}")
             failed_cities.append(city)
@@ -67,7 +92,9 @@ def main():
     app = create_app()
     app.config["MYSQL_CHARSET"] = "utf8mb4"
     with app.app_context():
-        failed_cities = sync(arguments.cities, arguments.categories, arguments.dry_run)
+        locations = load_locations(mysql.connection.cursor())
+        areas = choose_areas(locations, arguments.cities, arguments.governorates)
+        failed_cities = sync(areas, arguments.categories, arguments.dry_run)
     sys.exit(1 if failed_cities else 0)
 
 

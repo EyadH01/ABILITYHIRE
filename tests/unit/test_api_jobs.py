@@ -38,11 +38,12 @@ def titles(result):
     return [job["title"] for job in result["jobs"]]
 
 
-@pytest.mark.parametrize("path", ["/api/jobs", "/api/jobs/filters"])
-def test_search_needs_sign_in(client, path):
-    response = client.get(path)
-    assert response.status_code == 401
-    assert response.get_json()["error"]["code"] == "signed_out"
+def test_everyone_can_search(client, database, add_job):
+    job_id = add_job()
+    database.add("favorites", user_id=1, job_id=job_id, role="seeker")
+    [job] = search(client)["jobs"]
+    assert (job["is_saved"], job["has_applied"]) == (False, False)
+    assert client.get("/api/jobs/filters").status_code == 200
 
 
 @pytest.mark.parametrize("role", ["seeker", "publisher"])

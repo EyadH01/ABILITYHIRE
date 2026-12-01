@@ -174,11 +174,15 @@ def search_street_features(latitude, longitude, radius):
     return places
 
 
+def is_google_enabled():
+    return os.environ.get("GOOGLE_PLACES_ENABLED") == "1" and bool(os.environ.get("GOOGLE_PLACES_API_KEY"))
+
+
 def find_accessible_places(category, latitude, longitude, radius, language="en"):
     radius = min(radius, MAX_RADIUS_METERS)
     key = (category, round(latitude, 3), round(longitude, 3), radius, language)
     if category == "street_features":
         return _cached(key, lambda: search_street_features(latitude, longitude, radius))
-    if not os.environ.get("GOOGLE_PLACES_API_KEY"):
+    if not is_google_enabled():
         return _cached(key, lambda: search_osm_places(category, latitude, longitude, radius))
     return _cached(key, lambda: search_google_places(category, latitude, longitude, radius, language))

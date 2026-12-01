@@ -1,7 +1,9 @@
 import pytest
 
 from scripts.report_job_cities import job_cities
+from scripts.sync_accessible_places import choose_areas
 from website import api_auth, api_jobs
+from website.accessible_places_sync import city_query, find_city_areas, governorate_areas
 from website.jordan_locations import find_location, load_locations, name_variants, unmatched_cities
 
 GOVERNORATES = {"Amman": 7, "Irbid": 8, "Zarqa": 5, "Balqa": 6, "Madaba": 2, "Mafraq": 4, "Jerash": 2, "Ajloun": 3,
@@ -99,3 +101,43 @@ def test_locations_are_public_and_translated(client, language, governorate, city
 def test_unmatched_job_cities_are_reported(database, locations, search):
     cities = job_cities(database.cursor())
     assert unmatched_cities(locations, cities) == ["Dubai", "Irbid, downtown"]
+
+
+def test_whole_governorates_can_be_synced(locations):
+    everything = choose_areas(locations, ["Amman"], ["all"])
+    assert [area["governorate"] for area in everything.values()] == list(GOVERNORATES)
+    assert list(choose_areas(locations, [], ["Irbid", "Aqaba"])) == ["Irbid", "Aqaba"]
+
+
+def test_any_city_can_be_synced(locations):
+    areas = choose_areas(locations, ["Ramtha", "Amman", "Al-Salt"], None)
+    assert areas["Ramtha"] == {"names": set(), "center": (32.5592, 36.0069), "radius": 5000}
+    assert areas["Al-Salt"]["radius"] == 10000
+    assert areas["Amman"]["radius"] == 20000
+
+
+def test_capitals_are_one_city_for_each_governorate(locations):
+    assert len(choose_areas(locations, ["capitals"], None)) == 12
+
+
+@pytest.mark.parametrize(("cities", "governorates"), [(["Paris"], None), ([], ["Paris", "Irbid"])])
+def test_unknown_places_stop_the_sync(locations, cities, governorates):
+    with pytest.raises(SystemExit, match="Unknown place: Paris"):
+        choose_areas(locations, cities, governorates)
+
+
+def test_boundaries_are_matched_for_every_governorate(locations):
+    areas = governorate_areas(locations)
+    elements = [{"id": number, "tags": {"name": f"محافظة {location['governorate_ar']}"}}
+                for number, location in enumerate(locations) if location["is_governorate_capital"]]
+    assert set(find_city_areas(elements, areas)) == set(areas)
+
+
+def test_a_city_without_a_boundary_is_searched_around_its_centre(locations):
+    areas = choose_areas(locations, ["Ramtha"], None)
+    assert "(around:5000,32.5592,36.0069)" in city_query("Ramtha", ["shops"], None, areas)
+
+
+@pytest.mark.parametrize(("city", "status"), [("Ramtha", 200), ("Aqaba", 200), ("Paris", 400)])
+def test_the_map_accepts_every_city_of_the_table(client, database, city, status):
+    assert client.get("/api/accessible_locations", query_string={"city": city}).status_code == status

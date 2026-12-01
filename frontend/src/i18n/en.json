@@ -276,9 +276,6 @@
     "assistive_technology_provided": "Assistive technology provided",
     "accessible_restroom": "Accessible restroom"
   },
-  "signInNeeded": {
-    "title": "Sign in to continue"
-  },
   "jobs": {
     "title": "Find a job",
     "keywords": "Job title or words in the description",
@@ -299,8 +296,7 @@
     "found_other": "{{count}} jobs found",
     "loadMore": "Load more jobs",
     "emptyTitle": "No jobs match your search",
-    "emptyText": "Try fewer filters or other words.",
-    "signInText": "Sign in or create an account to search and save jobs."
+    "emptyText": "Try fewer filters or other words."
   },
   "city": {
     "Amman": "Amman",

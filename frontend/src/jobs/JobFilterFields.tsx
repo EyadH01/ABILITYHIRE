@@ -20,7 +20,7 @@ function withSelected(options: string[], selected: string) {
 
 export function JobFilterFields({ filters, appliedLocation, salaryError, onChange }: JobFilterFieldsProps) {
   const { t } = useTranslation();
-  const { data: options } = useFilterOptions(true);
+  const { data: options } = useFilterOptions();
   const choices = (values: string[], selected: string) => [
     { value: "", label: t("jobs.any") },
     ...withSelected(values, selected).map((value) => ({ value, label: value })),

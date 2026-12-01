@@ -4,6 +4,7 @@ from pathlib import Path
 
 DATABASE_DIRECTORY = Path(__file__).parents[2] / "Database"
 MIGRATION = DATABASE_DIRECTORY / "migrations" / "001_accessible_locations_sources.sql"
+LOCATIONS_MIGRATION = DATABASE_DIRECTORY / "migrations" / "008_jordan_locations.sql"
 ORIGINAL_TABLE = """
     CREATE TABLE accessible_locations (
         id integer PRIMARY KEY AUTOINCREMENT,
@@ -45,6 +46,7 @@ class SqliteDatabase:
         self.sqlite = sqlite3.connect(":memory:")
         self.connection = self
         self.sqlite.execute(ORIGINAL_TABLE)
+        self.sqlite.executescript(LOCATIONS_MIGRATION.read_text(encoding="utf-8"))
         self.sqlite.executemany(
             "INSERT INTO accessible_locations"
             " (name, type, features, address, latitude, longitude, phone_number, opening_hours)"

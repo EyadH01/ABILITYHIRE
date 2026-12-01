@@ -57,12 +57,14 @@ def job_from_row(row, saved_ids=frozenset(), applied_ids=frozenset()):
 
 
 def saved_job_ids(cursor, user):
+    if user is None:
+        return set()
     cursor.execute("SELECT job_id FROM favorites WHERE user_id = %s AND role = %s", (user["id"], user["role"]))
     return {row[0] for row in cursor.fetchall()}
 
 
 def applied_job_ids(cursor, user):
-    if user["role"] != "seeker":
+    if user is None or user["role"] != "seeker":
         return set()
     cursor.execute("SELECT jobid FROM applyto WHERE seekerid = %s", (user["id"],))
     return {row[0] for row in cursor.fetchall()}
