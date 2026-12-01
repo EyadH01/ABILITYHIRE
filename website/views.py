@@ -279,6 +279,10 @@ def user_training():
         return redirect(url_for('auth.login'))
     return render_template('user_training.html')
 
+@views.route('/help')
+def help_page():
+    return render_template('help.html')
+
 @views.route('/')
 def home():
     return render_template("base.html")
