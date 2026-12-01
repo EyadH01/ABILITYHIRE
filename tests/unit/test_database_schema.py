@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 DATABASE_DIRECTORY = Path(__file__).parents[2] / "Database"
 JOBSEEKER_COLUMNS = {
     "seekerID",
@@ -26,8 +28,11 @@ def test_jobseeker_schema_has_every_column_the_application_uses():
     assert all(f"`{column}`" in schema for column in JOBSEEKER_COLUMNS)
 
 
-def test_jobseeker_schema_contains_no_rows():
-    assert "INSERT INTO" not in read_dump(DATABASE_DIRECTORY / "abilityhire_jobseeker.sql")
+@pytest.mark.parametrize("table", ["jobseeker", "jobpublisher"])
+def test_account_schema_contains_no_rows(table):
+    schema = read_dump(DATABASE_DIRECTORY / f"abilityhire_{table}.sql")
+    assert f"CREATE TABLE `{table}`" in schema
+    assert "INSERT INTO" not in schema
 
 
 def test_dumps_use_a_collation_supported_by_mariadb_and_mysql():
