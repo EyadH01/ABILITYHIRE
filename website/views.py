@@ -976,6 +976,24 @@ def delete_job():
 
 
 
+def notify_publisher_of_application(cursor, seeker_id, job_id):
+    cursor.execute("""
+        SELECT p.PublisherID, j.jobtitle
+        FROM job j
+        JOIN jobpublisher p ON j.PublisherID = p.PublisherID
+        LEFT JOIN user_settings s ON s.publisher_id = p.PublisherID
+        WHERE j.JobID = %s AND COALESCE(s.notifications, 1) = 1
+    """, (job_id,))
+    recipient = cursor.fetchone()
+    if not recipient:
+        return
+    publisher_id, job_title = recipient
+    cursor.execute("""
+        INSERT INTO notifications (sender_id, receiver_id, receiver_role, job_id, message, status, type)
+        VALUES (%s, %s, 'publisher', %s, %s, 'unread', 'apply')
+    """, (seeker_id, publisher_id, job_id, f'New application received for your job: {job_title}'))
+
+
 @views.route('/apply_job', methods=['POST'])
 def apply_job():
     import logging
@@ -1006,7 +1024,10 @@ def apply_job():
             INSERT INTO applyto (seekerID, jobID, applytodate) 
             VALUES (%s, %s, CURDATE())
         """, (seeker_id, job_id))
-        
+
+        if session.get('role') == 'seeker':
+            notify_publisher_of_application(cur, seeker_id, job_id)
+
         mysql.connection.commit()
         cur.close()
         flash('Application submitted successfully!', 'success')
