@@ -36,7 +36,7 @@ async function openPage(path: string, language: "en" | "ar" = "en") {
 beforeEach(() => {
   vi.stubGlobal("fetch", fetchMock);
   vi.stubGlobal("scrollTo", () => undefined);
-  answer({ "/api/auth/me": { user: null, can_restore: false } });
+  answer({ "/api/messages": { messages: [] }, "/api/auth/me": { user: null, can_restore: false } });
   document.documentElement.removeAttribute("data-theme");
   document.documentElement.removeAttribute("data-contrast");
   document.documentElement.removeAttribute("data-text-size");
@@ -121,6 +121,7 @@ describe("account", () => {
     [12, "Notifications, 12 unread notifications"],
   ])("says how many of %i notifications are unread", async (unread_count, name) => {
     answer({
+      "/api/messages": { messages: [] },
       "/api/auth/me": { user: { id: 1, role: "seeker", first_name: "Sara" } },
       "/notifications/count": { unread_count },
     });
@@ -130,13 +131,18 @@ describe("account", () => {
 
   it("signs out", async () => {
     answer({
+      "/api/messages": { messages: [] },
       "/api/auth/me": { user: { id: 1, role: "seeker", first_name: "Sara" } },
       "/notifications/count": { unread_count: 0 },
       "/api/auth/logout": {},
     });
     await openPage("/");
     const signOut = await screen.findByRole("button", { name: "Sign out" });
-    answer({ "/api/auth/me": { user: null, can_restore: false }, "/api/auth/logout": {} });
+    answer({
+      "/api/messages": { messages: [] },
+      "/api/auth/me": { user: null, can_restore: false },
+      "/api/auth/logout": {},
+    });
     await userEvent.click(signOut);
     expect(await screen.findByRole("link", { name: "Sign in" })).toBeTruthy();
   });

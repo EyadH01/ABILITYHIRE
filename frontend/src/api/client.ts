@@ -20,6 +20,7 @@ export class ApiError extends Error {
     readonly status: number,
     readonly code: string,
     message: string,
+    readonly fields?: Record<string, string>,
   ) {
     super(message);
     this.name = "ApiError";
@@ -47,7 +48,12 @@ async function toError(response: Response) {
   const payload = await response.json().catch(() => null);
   const error = payload?.error;
   if (typeof error === "string") return new ApiError(response.status, "error", error);
-  return new ApiError(response.status, error?.code ?? "error", error?.message ?? response.statusText);
+  return new ApiError(
+    response.status,
+    error?.code ?? "error",
+    error?.message ?? response.statusText,
+    error?.fields,
+  );
 }
 
 export async function storeTokens(tokens: TokenPair) {

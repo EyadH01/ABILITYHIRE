@@ -7,6 +7,24 @@ interface NavigationItem {
   icon: LucideIcon;
 }
 
+export const APP_PATHS = [
+  "/",
+  "/jobs",
+  "/jobs/:jobId",
+  "/map",
+  "/assistant",
+  "/account",
+  "/login",
+  "/signup",
+  "/seekerinfo",
+  "/publisherinfo",
+  "/forgot-password",
+  "/forget_password",
+  "/verify",
+  "/reset-password-otp",
+  "/reset_password/:token",
+];
+
 export const NAVIGATION: NavigationItem[] = [
   { to: "/", label: "navigation.home", icon: House },
   { to: "/jobs", label: "navigation.jobs", icon: BriefcaseBusiness },

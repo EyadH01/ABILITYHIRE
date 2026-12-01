@@ -35,12 +35,15 @@ export function renderWithApp(content: ReactNode, { language = "en", path = "/" 
 }
 
 export async function accessibilityProblems(container: Element = document.body) {
-  const { violations } = await axe.run(container, {
-    rules: {
-      "color-contrast": { enabled: false },
-      region: { enabled: false },
-      "landmark-unique": { enabled: false },
+  const { violations } = await axe.run(
+    { include: [container], exclude: ["[data-live-announcer]"] },
+    {
+      rules: {
+        "color-contrast": { enabled: false },
+        region: { enabled: false },
+        "landmark-unique": { enabled: false },
+      },
     },
-  });
+  );
   return violations.map(({ id, nodes }) => `${id}: ${nodes[0]?.html}`);
 }

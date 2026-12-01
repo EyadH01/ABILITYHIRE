@@ -4,7 +4,33 @@ import { defineConfig } from "vitest/config";
 import { VitePWA } from "vite-plugin-pwa";
 
 const FLASK_URL = process.env.FLASK_URL ?? "http://127.0.0.1:5000";
-const FLASK_PATHS = ["/api", "/static", "/notifications/count", "/health"];
+const FLASK_PATHS = [
+  "/api",
+  "/static",
+  "/legacy",
+  "/notifications",
+  "/health",
+  "/about",
+  "/help",
+  "/user_training",
+  "/seekerdashboard",
+  "/publisherdashboard",
+  "/searchjob",
+  "/postjobs",
+  "/edit_job",
+  "/delete_job",
+  "/apply_job",
+  "/add_favorite",
+  "/remove_favorite",
+  "/favorites",
+  "/profile",
+  "/editprofile",
+  "/publisherprofile",
+  "/editpublisherprofile",
+  "/setting",
+  "/logout",
+  "/accessibility_map",
+];
 
 export default defineConfig({
   plugins: [
@@ -33,7 +59,11 @@ export default defineConfig({
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,woff2}"],
         navigateFallback: "/index.html",
-        navigateFallbackAllowlist: [/^\/$/, /^\/(jobs|map|assistant|account)(\/|$)/],
+        navigateFallbackAllowlist: [
+          /^\/$/,
+          /^\/(jobs|map|assistant|account)(\/|$)/,
+          /^\/(login|signup|forgot-password)$/,
+        ],
         cleanupOutdatedCaches: true,
       },
     }),

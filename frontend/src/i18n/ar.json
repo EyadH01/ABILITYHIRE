@@ -69,7 +69,13 @@
     "noOptions": "لا توجد خيارات مطابقة",
     "directions": "الاتجاهات",
     "call": "اتصال",
-    "sortedBy": "مرتب حسب {{column}}"
+    "sortedBy": "مرتب حسب {{column}}",
+    "showPassword": "إظهار {{field}}",
+    "hidePassword": "إخفاء {{field}}",
+    "chooseFile": "اختر ملفًا",
+    "changeFile": "اختر ملفًا آخر",
+    "takePhoto": "التقط صورة",
+    "chosenFile": "الملف المختار:"
   },
   "status": {
     "success": "تم",
@@ -154,5 +160,97 @@
     "hotels": "فنادق",
     "shops": "محلات",
     "street_features": "منحدرات ومصاعد ودورات مياه ومواقف"
+  },
+  "accountForm": {
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "repeatPassword": "أعد كتابة كلمة المرور",
+    "passwordHint": "8 أحرف على الأقل، فيها حرف إنجليزي كبير وحرف صغير ورقم ورمز مثل ! أو @",
+    "firstName": "الاسم الأول",
+    "lastName": "اسم العائلة",
+    "phone": "رقم الهاتف",
+    "address": "العنوان",
+    "city": "المدينة",
+    "country": "البلد",
+    "gender": "الجنس",
+    "disabilityType": "نوع الإعاقة",
+    "document": "وثيقة الإعاقة"
+  },
+  "signIn": {
+    "title": "تسجيل الدخول",
+    "submit": "تسجيل الدخول",
+    "forgot": "نسيت كلمة المرور؟"
+  },
+  "signUp": {
+    "title": "إنشاء حساب",
+    "introduction": "خطوتان قصيرتان. يمكنك تعديل بياناتك لاحقًا.",
+    "role": "أريد أن",
+    "seeker": "أبحث عن وظيفة",
+    "publisher": "أنشر وظائف",
+    "continue": "متابعة",
+    "haveAccount": "لديك حساب؟"
+  },
+  "contactDetails": {
+    "title": "بياناتك",
+    "introduction": "الخطوة 2 من 2",
+    "submit": "إنشاء حساب",
+    "chooseDisability": "اختر",
+    "documentHint": "ملف PDF أو JPG أو PNG بحجم لا يزيد على 10 ميغابايت"
+  },
+  "gender": {
+    "male": "ذكر",
+    "female": "أنثى"
+  },
+  "disabilityType": {
+    "visual": "بصرية",
+    "hearing": "سمعية",
+    "mobility": "حركية",
+    "cognitive": "معرفية",
+    "other": "أخرى"
+  },
+  "forgotPassword": {
+    "title": "إعادة تعيين كلمة المرور",
+    "introduction": "اكتب بريدك الإلكتروني لنرسل إليك رمزًا من 6 أرقام.",
+    "submit": "أرسل الرمز",
+    "back": "العودة إلى تسجيل الدخول"
+  },
+  "verifyCode": {
+    "title": "اكتب الرمز",
+    "introduction": "أرسلنا رمزًا إلى {{identifier}}. يعمل لمدة 5 دقائق، ويمكنك طلب رمز جديد.",
+    "code": "الرمز المكوّن من 6 أرقام",
+    "hint": "يمكنك لصقه",
+    "submit": "تحقق من الرمز",
+    "sendAgain": "أرسل رمزًا جديدًا",
+    "sentAgain": "أرسلنا رمزًا جديدًا."
+  },
+  "newPassword": {
+    "title": "اختر كلمة مرور جديدة",
+    "introduction": "سيتم تسجيل خروجك من أجهزتك الأخرى.",
+    "password": "كلمة المرور الجديدة",
+    "submit": "احفظ كلمة المرور",
+    "changed": "تم حفظ كلمة المرور. سجّل الدخول بها.",
+    "startAgain": "اطلب رمزًا جديدًا"
+  },
+  "problem": {
+    "required": "{{field}}: هذا الحقل مطلوب",
+    "too_long": "{{field}}: النص أطول من اللازم",
+    "invalid": "{{field}}: تحقق من الصيغة، مثل name@example.com",
+    "weak": "{{field}}: استخدم 8 أحرف على الأقل، فيها حرف كبير وحرف صغير ورقم ورمز",
+    "mismatch": "{{field}}: كلمتا المرور غير متطابقتين",
+    "taken": "{{field}}: مسجل من قبل. استخدم غيره أو سجّل الدخول",
+    "not_found": "{{field}}: لم نجد حسابًا مرتبطًا به",
+    "sms_not_available": "لا يمكننا إرسال الرموز برسالة نصية. استخدم بريدك الإلكتروني.",
+    "wrong_type": "{{field}}: اختر ملف PDF أو JPG أو PNG",
+    "too_large": "{{field}}: اختر ملفًا لا يزيد على 10 ميغابايت"
+  },
+  "formError": {
+    "invalid_credentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+    "signup_expired": "مرّ وقت طويل فلم نتمكن من المتابعة. أنشئ الحساب من جديد.",
+    "reset_expired": "انتهت صلاحية هذا الطلب. اطلب رمزًا جديدًا.",
+    "code_expired": "انتهت صلاحية الرمز. اطلب رمزًا جديدًا.",
+    "code_incorrect": "الرمز غير صحيح. تحقق منه وحاول مرة أخرى.",
+    "too_many_attempts": "محاولات خاطئة كثيرة. اطلب رمزًا جديدًا.",
+    "too_many_requests": "طلبات كثيرة. حاول بعد ساعة.",
+    "unexpected": "حدثت مشكلة. تحقق من الاتصال وحاول مرة أخرى."
   }
 }

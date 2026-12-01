@@ -7,9 +7,9 @@ import {
   type TokenPair,
 } from "./client";
 
-type Role = "seeker" | "publisher";
+export type Role = "seeker" | "publisher";
 
-interface CurrentUser {
+export interface CurrentUser {
   id: number;
   role: Role;
   first_name: string;

@@ -7,6 +7,7 @@ import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { OfflineNotice } from "./OfflineNotice";
 import { RouteAnnouncer } from "./RouteAnnouncer";
+import { ServerMessages } from "./ServerMessages";
 
 export function Layout() {
   const { t } = useTranslation();
@@ -34,6 +35,7 @@ export function Layout() {
       <Footer />
       <BottomTabs />
       <RouteAnnouncer />
+      <ServerMessages />
     </div>
   );
 }

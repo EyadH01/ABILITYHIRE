@@ -61,7 +61,13 @@
     "noOptions": "No matching options",
     "directions": "Directions",
     "call": "Call",
-    "sortedBy": "Sorted by {{column}}"
+    "sortedBy": "Sorted by {{column}}",
+    "showPassword": "Show {{field}}",
+    "hidePassword": "Hide {{field}}",
+    "chooseFile": "Choose a file",
+    "changeFile": "Choose another file",
+    "takePhoto": "Take a photo",
+    "chosenFile": "Chosen file:"
   },
   "status": {
     "success": "Done",
@@ -146,5 +152,97 @@
     "hotels": "Hotels",
     "shops": "Shops",
     "street_features": "Ramps, elevators, toilets, parking"
+  },
+  "accountForm": {
+    "email": "Email",
+    "password": "Password",
+    "repeatPassword": "Repeat the password",
+    "passwordHint": "At least 8 characters, with an upper case letter, a lower case letter, a number and a symbol such as ! or @",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "phone": "Phone number",
+    "address": "Address",
+    "city": "City",
+    "country": "Country",
+    "gender": "Gender",
+    "disabilityType": "Type of disability",
+    "document": "Disability document"
+  },
+  "signIn": {
+    "title": "Sign in",
+    "submit": "Sign in",
+    "forgot": "Forgot your password?"
+  },
+  "signUp": {
+    "title": "Create account",
+    "introduction": "Two short steps. You can change your details later.",
+    "role": "I want to",
+    "seeker": "Find a job",
+    "publisher": "Post jobs",
+    "continue": "Continue",
+    "haveAccount": "Already have an account?"
+  },
+  "contactDetails": {
+    "title": "Your details",
+    "introduction": "Step 2 of 2",
+    "submit": "Create account",
+    "chooseDisability": "Choose one",
+    "documentHint": "A PDF, JPG or PNG file, up to 10 MB"
+  },
+  "gender": {
+    "male": "Male",
+    "female": "Female"
+  },
+  "disabilityType": {
+    "visual": "Visual",
+    "hearing": "Hearing",
+    "mobility": "Mobility",
+    "cognitive": "Cognitive",
+    "other": "Other"
+  },
+  "forgotPassword": {
+    "title": "Reset your password",
+    "introduction": "Enter your email address and we will send you a 6 digit code.",
+    "submit": "Send code",
+    "back": "Back to sign in"
+  },
+  "verifyCode": {
+    "title": "Enter the code",
+    "introduction": "We sent a code to {{identifier}}. It works for 5 minutes, and you can ask for a new one.",
+    "code": "6 digit code",
+    "hint": "You can paste it",
+    "submit": "Check code",
+    "sendAgain": "Send a new code",
+    "sentAgain": "We sent a new code."
+  },
+  "newPassword": {
+    "title": "Choose a new password",
+    "introduction": "You will be signed out on your other devices.",
+    "password": "New password",
+    "submit": "Save password",
+    "changed": "Password saved. Sign in with the new password.",
+    "startAgain": "Ask for a new code"
+  },
+  "problem": {
+    "required": "{{field}}: fill this in",
+    "too_long": "{{field}}: this is too long",
+    "invalid": "{{field}}: check the format, for example name@example.com",
+    "weak": "{{field}}: use at least 8 characters, with an upper case letter, a lower case letter, a number and a symbol",
+    "mismatch": "{{field}}: the two passwords are not the same",
+    "taken": "{{field}}: already registered. Use another one or sign in",
+    "not_found": "{{field}}: we found no account with it",
+    "sms_not_available": "We cannot send codes by SMS. Use your email address.",
+    "wrong_type": "{{field}}: choose a PDF, JPG or PNG file",
+    "too_large": "{{field}}: choose a file up to 10 MB"
+  },
+  "formError": {
+    "invalid_credentials": "The email or password is not correct.",
+    "signup_expired": "This took too long, so we could not continue. Create the account again.",
+    "reset_expired": "This request has expired. Ask for a new code.",
+    "code_expired": "The code has expired. Ask for a new one.",
+    "code_incorrect": "The code is not correct. Check it and try again.",
+    "too_many_attempts": "Too many incorrect codes. Ask for a new one.",
+    "too_many_requests": "Too many requests. Try again in one hour.",
+    "unexpected": "Something went wrong. Check your connection and try again."
   }
 }
