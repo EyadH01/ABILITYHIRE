@@ -74,8 +74,8 @@ def test_registered_phone_number_returns_the_filled_form(client, database, role,
     response = submit_contact_details(client, role)
     assert_form_shows_phone_is_taken(response)
     assert registered_accounts(database) == [registered_table]
+    assert database.rows("SELECT email FROM pending_signups") == [(EMAIL,)]
     with client.session_transaction() as session:
-        assert session["basic_info"]["email"] == EMAIL
         assert "user_id" not in session
 
 
