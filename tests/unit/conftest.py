@@ -38,4 +38,7 @@ def database(monkeypatch):
     account_database = AccountDatabase()
     monkeypatch.setattr(auth, "mysql", account_database)
     monkeypatch.setattr(views, "mysql", account_database)
+    for name, module in list(sys.modules.items()):
+        if name.startswith("website.api_") and hasattr(module, "mysql"):
+            monkeypatch.setattr(module, "mysql", account_database)
     return account_database

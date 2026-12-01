@@ -70,6 +70,12 @@ def create_app():
     from .views import views
     from .accessible_places import accessible_places
     from .api_auth import api_auth
+    from .api_publisher import api_publisher
+    from .api_seeker import api_seeker
+    from .api_job_details import api_job_details
+    from .api_notifications import api_notifications
+    from .api_settings import api_settings
+    from .api_map import api_map
     from .api_jobs import api_jobs
     from .api_password_reset import api_password_reset
     from .api_signup import api_signup
@@ -80,6 +86,12 @@ def create_app():
     app.register_blueprint(accessible_places)
     app.register_blueprint(api_auth)
     app.register_blueprint(api_jobs)
+    app.register_blueprint(api_publisher)
+    app.register_blueprint(api_seeker)
+    app.register_blueprint(api_job_details)
+    app.register_blueprint(api_notifications)
+    app.register_blueprint(api_settings)
+    app.register_blueprint(api_map)
     app.register_blueprint(api_signup)
     app.register_blueprint(api_password_reset)
     app.register_blueprint(frontend)

@@ -37,7 +37,7 @@ NEVER_USE = {
 }
 SCANNED = [
     path
-    for pattern in ("website/templates/*.html", "website/static/js/*.js", "frontend/src/i18n/*.json", "frontend/index.html",
+    for pattern in ("website/templates/*.html", "website/static/js/*.js", "frontend/src/i18n/**/*.json", "frontend/src/content/**/*.md", "frontend/index.html",
                     "README.md", "CLAUDE.md", "docs/*.md", "website/assistant/**/*.md")
     for path in sorted(REPOSITORY.glob(pattern))
     if path != GLOSSARY
