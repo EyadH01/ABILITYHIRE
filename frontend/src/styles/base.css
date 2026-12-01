@@ -1,0 +1,211 @@
+@import "tailwindcss";
+@import "@fontsource-variable/readex-pro/wght.css";
+@import "./tokens.css";
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-on-brand: var(--on-brand);
+  --color-brand-panel: var(--brand-panel);
+  --color-on-brand-panel: var(--on-brand-panel);
+  --color-guide: var(--guide);
+  --color-on-guide: var(--on-guide);
+  --color-link: var(--link);
+  --color-success: var(--success);
+  --color-success-surface: var(--success-surface);
+  --color-info: var(--info);
+  --color-info-surface: var(--info-surface);
+  --color-warning: var(--warning);
+  --color-warning-surface: var(--warning-surface);
+  --color-danger: var(--danger);
+  --color-danger-surface: var(--danger-surface);
+  --color-on-danger: var(--on-danger);
+  --color-neutral: var(--neutral);
+  --color-neutral-surface: var(--neutral-surface);
+  --color-scrim: var(--scrim);
+  --font-sans: "Readex Pro Variable", "Noto Sans Arabic", system-ui, sans-serif;
+  --radius-slab: 0.5rem;
+  --radius-panel: 1.25rem;
+  --radius-bar: 62.5rem;
+  --text-display: clamp(2.25rem, 1.5rem + 3.4vw, 4rem);
+  --text-display--line-height: var(--display-leading);
+  --text-title: clamp(1.625rem, 1.35rem + 1.2vw, 2.25rem);
+  --text-title--line-height: var(--title-leading);
+  --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html {
+    font-size: 100%;
+    scroll-padding-block: 6rem;
+    background: var(--page);
+  }
+
+  @supports (font: -apple-system-body) {
+    @media (hover: none) and (pointer: coarse) {
+      html {
+        font: -apple-system-body;
+      }
+    }
+  }
+
+  html[data-text-size="1"] {
+    font-size: 87.5%;
+  }
+  html[data-text-size="2"] {
+    font-size: 100%;
+  }
+  html[data-text-size="3"] {
+    font-size: 115%;
+  }
+  html[data-text-size="4"] {
+    font-size: 135%;
+  }
+  html[data-text-size="5"] {
+    font-size: 160%;
+  }
+
+  body {
+    min-block-size: 100dvh;
+    background: var(--page);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-weight: 350;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :lang(en) {
+    --display-leading: 1.08;
+    --title-leading: 1.2;
+  }
+
+  :lang(ar) {
+    --display-leading: 1.35;
+    --title-leading: 1.4;
+    line-height: 1.75;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 650;
+    text-wrap: balance;
+  }
+
+  h1:focus {
+    outline: none;
+  }
+
+  a {
+    color: var(--link);
+    text-decoration-line: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 0.08em;
+  }
+
+  a:hover {
+    text-decoration-thickness: 0.16em;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex], [data-focus-visible]):focus-visible,
+  .focus-ring:has(:focus-visible) {
+    outline: 0.1875rem solid var(--focus-outer);
+    outline-offset: 0.1875rem;
+    box-shadow: 0 0 0 0.1875rem var(--focus-inner);
+  }
+
+  button,
+  [role="button"],
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .page-width {
+    inline-size: min(100% - 2rem, 72rem);
+    margin-inline: auto;
+  }
+
+  .guide-path {
+    position: relative;
+    padding-inline-start: 3rem;
+  }
+
+  .guide-path::before {
+    content: "";
+    position: absolute;
+    inset-block: 0.25rem;
+    inset-inline-start: 0.5rem;
+    inline-size: 1.25rem;
+    border-radius: 0.25rem;
+    background: repeating-linear-gradient(to right, var(--guide) 0 0.25rem, transparent 0.25rem 0.5rem);
+  }
+
+  .guide-strip {
+    background: repeating-linear-gradient(to bottom, var(--guide) 0 0.25rem, transparent 0.25rem 0.5rem);
+  }
+
+  .slab-dots {
+    background-image: radial-gradient(circle, currentColor 0.1875rem, transparent 0.2rem);
+    background-size: 0.875rem 0.875rem;
+    background-position: center;
+  }
+
+  .icon-directional:dir(rtl) {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    transform: translateX(var(--panel-offset));
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
