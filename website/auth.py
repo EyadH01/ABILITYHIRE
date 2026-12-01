@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 import smtplib
-from werkzeug.security import generate_password_hash, check_password_hash
+from .passwords import hash_password, hash_stored_password, is_password_hash, password_matches
 import random
 import time
 from MySQLdb import IntegrityError
@@ -163,14 +163,15 @@ def reset_password_otp():
             flash('Session expired. Please start over.', 'danger')
             return redirect(url_for('auth.forgot_password'))
 
+        password_hash = hash_password(password)
         cursor = mysql.connection.cursor()
         is_email = re.match(r"[^@]+@[^@]+\.[^@]+", identifier)
         if is_email:
-            cursor.execute("UPDATE jobseeker SET password = %s WHERE email = %s", (password, identifier))
-            cursor.execute("UPDATE jobpublisher SET password = %s WHERE email = %s", (password, identifier))
+            cursor.execute("UPDATE jobseeker SET password = %s WHERE email = %s", (password_hash, identifier))
+            cursor.execute("UPDATE jobpublisher SET password = %s WHERE email = %s", (password_hash, identifier))
         else:
-            cursor.execute("UPDATE jobseeker SET password = %s WHERE phoneNumber = %s", (password, identifier))
-            cursor.execute("UPDATE jobpublisher SET password = %s WHERE phoneNumber = %s", (password, identifier))
+            cursor.execute("UPDATE jobseeker SET password = %s WHERE phoneNumber = %s", (password_hash, identifier))
+            cursor.execute("UPDATE jobpublisher SET password = %s WHERE phoneNumber = %s", (password_hash, identifier))
         mysql.connection.commit()
         cursor.close()
 
@@ -237,7 +238,10 @@ def login():
 
         if seeker:
             seeker_id, seeker_fname, seeker_password = seeker
-            if seeker_password == password:
+            if password_matches(seeker_password, password):
+                if not is_password_hash(seeker_password):
+                    hash_stored_password(cur, 'jobseeker', seeker_id, seeker_password)
+                    mysql.connection.commit()
                 session['user_id'] = seeker_id
                 session['role'] = 'seeker'
                 session['basic_info'] = {'first_name': seeker_fname} 
@@ -248,17 +252,21 @@ def login():
         # Try login as Publisher
         cur.execute("SELECT publisherID, fname, password FROM jobpublisher WHERE email = %s", (email,))
         publisher = cur.fetchone()
-        cur.close()
 
         if publisher:
             publisher_id, publisher_fname, publisher_password = publisher
-            if publisher_password == password:
+            if password_matches(publisher_password, password):
+                if not is_password_hash(publisher_password):
+                    hash_stored_password(cur, 'jobpublisher', publisher_id, publisher_password)
+                    mysql.connection.commit()
+                cur.close()
                 session['user_id'] = publisher_id
                 session['role'] = 'publisher'
                 session['basic_info'] = {'first_name': publisher_fname}
                 flash("Login successful as Publisher!", "success")
                 return redirect(url_for('views.publisher_dashboard'))
 
+        cur.close()
         flash("Invalid email or password.", "danger")
         return redirect(url_for('auth.login'))
     
@@ -310,7 +318,7 @@ def signup():
             'first_name': request.form.get('firstName'),
             'last_name': request.form.get('lastName'),
             'email': request.form.get('email'),
-            'password': password,
+            'password': hash_password(password),
             'role': request.form.get('role')
         }
 
@@ -370,7 +378,7 @@ def seeker_info():
                 basic_info['first_name'],
                 basic_info['last_name'],
                 basic_info['email'],
-                basic_info['password'],  # Hashed password
+                basic_info['password'],
                 phone,
                 address,
                 city,
@@ -536,10 +544,11 @@ def reset_password_token(token):
             return redirect(url_for('auth.reset_password_token', token=token))
 
         # Update password in jobseeker or jobpublisher
+        password_hash = hash_password(password)
         if is_seeker_email(email):
-            cursor.execute("UPDATE jobseeker SET password = %s WHERE email = %s", (password, email))
+            cursor.execute("UPDATE jobseeker SET password = %s WHERE email = %s", (password_hash, email))
         else:
-            cursor.execute("UPDATE jobpublisher SET password = %s WHERE email = %s", (password, email))
+            cursor.execute("UPDATE jobpublisher SET password = %s WHERE email = %s", (password_hash, email))
 
         cursor.execute("DELETE FROM password_resets WHERE token = %s", (token,))
         mysql.connection.commit()
