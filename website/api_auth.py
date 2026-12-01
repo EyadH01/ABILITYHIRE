@@ -4,6 +4,7 @@ from flask import Blueprint, current_app, g, jsonify, request, session
 
 from . import mysql
 from .accounts import find_account, find_account_by_password
+from .api_errors import api_error
 from .api_tokens import (
     ACCESS_TOKEN_SECONDS,
     REFRESH_TOKEN_LIFETIME,
@@ -20,10 +21,6 @@ CLIENT_HEADER = "X-AbilityHire-Client"
 ACCESS_COOKIE = "access_token"
 REFRESH_COOKIE = "refresh_token"
 INVALID_CREDENTIALS = "Invalid email or password."
-
-
-def api_error(status, code, message):
-    return jsonify({"error": {"code": code, "message": message}}), status
 
 
 def json_object():

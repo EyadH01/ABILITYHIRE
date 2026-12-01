@@ -94,7 +94,7 @@ class AccountDatabase:
         self.sqlite.executescript(TABLES)
         for migration in sorted(MIGRATIONS.glob("*.sql")):
             statements = migration.read_text(encoding="utf-8")
-            if "accessible_locations" not in statements:
+            if "accessible_locations" not in statements and "AUTO_INCREMENT" not in statements:
                 self.sqlite.executescript(statements)
 
     def cursor(self, cursor_class=None):

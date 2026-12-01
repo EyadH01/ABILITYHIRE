@@ -6,6 +6,7 @@ from datetime import datetime, timedelta
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 import smtplib
+from .account_rules import is_strong_password
 from .accounts import find_account_by_password, sign_out_everywhere
 from .passwords import hash_password
 from .pending_accounts import (
@@ -49,20 +50,6 @@ def already_registered_message(phone_number):
         return PHONE_NUMBER_ALREADY_REGISTERED
     return EMAIL_ALREADY_REGISTERED
 
-
-def is_strong_password(password):
-    # Password must be at least 8 characters, include uppercase, lowercase, number, and special character
-    if len(password) < 8:
-        return False
-    if not re.search(r'[A-Z]', password):
-        return False
-    if not re.search(r'[a-z]', password):
-        return False
-    if not re.search(r'[0-9]', password):
-        return False
-    if not re.search(r'[!@#$%^&*(),.?":{}|<>]', password):
-        return False
-    return True
 
 # New route: forgot-password
 @auth.route('/forgot-password', methods=['GET', 'POST'])

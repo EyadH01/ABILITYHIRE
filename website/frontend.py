@@ -1,17 +1,33 @@
 from pathlib import Path
 
-from flask import Blueprint, abort, current_app, send_from_directory
+from flask import Blueprint, abort, current_app, get_flashed_messages, jsonify, request, send_from_directory
+from werkzeug.exceptions import HTTPException
 
 frontend = Blueprint("frontend", __name__)
 
 FRONTEND_PATHS = ["/jobs", "/jobs/<int:job_id>", "/map", "/assistant", "/account"]
+MIGRATED_PAGES = [
+    "/login",
+    "/signup",
+    "/seekerinfo",
+    "/publisherinfo",
+    "/forgot-password",
+    "/forget_password",
+    "/verify",
+    "/reset-password-otp",
+    "/reset_password/<token>",
+]
 ROOT_FILES = ["favicon.svg", "manifest.webmanifest", "sw.js", "registerSW.js"]
 FILES_THAT_MUST_STAY_FRESH = {"index.html", "sw.js", "registerSW.js", "manifest.webmanifest"}
 DEFAULT_DIRECTORY = Path(__file__).parents[1] / "frontend" / "dist"
 
 
+def frontend_directory():
+    return Path(current_app.config.get("FRONTEND_DIRECTORY", DEFAULT_DIRECTORY))
+
+
 def send_built_file(name):
-    directory = Path(current_app.config.get("FRONTEND_DIRECTORY", DEFAULT_DIRECTORY))
+    directory = frontend_directory()
     if ".." in Path(name).parts or not (directory / name).is_file():
         abort(404)
     response = send_from_directory(directory, name)
@@ -24,6 +40,33 @@ def send_built_file(name):
 
 def serve_app(**_):
     return send_built_file("index.html")
+
+
+@frontend.before_app_request
+def serve_migrated_page():
+    is_page_request = request.method in ("GET", "HEAD") and request.url_rule is not None
+    if is_page_request and request.url_rule.rule in MIGRATED_PAGES and (frontend_directory() / "index.html").is_file():
+        return serve_app()
+    return None
+
+
+@frontend.route("/legacy/", defaults={"path": ""}, methods=["GET", "POST"])
+@frontend.route("/legacy/<path:path>", methods=["GET", "POST"])
+def legacy_page(path):
+    adapter = current_app.url_map.bind_to_environ(request.environ)
+    try:
+        endpoint, arguments = adapter.match(f"/{path}", method=request.method)
+    except HTTPException:
+        abort(404)
+    if endpoint.split(".")[0] not in ("auth", "views"):
+        abort(404)
+    return current_app.ensure_sync(current_app.view_functions[endpoint])(**arguments)
+
+
+@frontend.route("/api/messages")
+def flashed_messages():
+    messages = get_flashed_messages(with_categories=True)
+    return jsonify({"messages": [{"tone": tone, "text": text} for tone, text in messages]})
 
 
 for path in FRONTEND_PATHS:

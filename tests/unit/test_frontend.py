@@ -2,7 +2,9 @@ import pytest
 
 from website import create_app
 
-OLD_PAGES = ["/", "/login", "/signup", "/about", "/help", "/accessibility_map_v2", "/forgot-password"]
+OLD_PAGES = ["/", "/about", "/help", "/accessibility_map_v2"]
+MIGRATED_PAGES = ["/login", "/signup", "/seekerinfo", "/publisherinfo", "/forgot-password", "/forget_password", "/verify",
+                  "/reset-password-otp", "/reset_password/token"]
 APP_PAGES = ["/jobs", "/jobs/123", "/map", "/map?city=Irbid", "/assistant", "/account"]
 
 
@@ -54,3 +56,49 @@ def test_old_pages_still_work(built_client, path):
     response = built_client.get(path)
     assert response.status_code == 200
     assert "TEST_index.html" not in response.get_data(as_text=True)
+
+
+@pytest.mark.parametrize("path", MIGRATED_PAGES)
+def test_migrated_pages_serve_the_built_app(built_client, path):
+    assert built_client.get(path).get_data(as_text=True) == "TEST_index.html"
+
+
+@pytest.mark.parametrize("path", ["/login", "/signup", "/forgot-password", "/verify"])
+def test_the_old_page_stays_until_the_app_is_built(client, path):
+    response = client.get(path)
+    assert response.status_code == 200
+    assert "<form" in response.get_data(as_text=True)
+
+
+@pytest.mark.parametrize("path", ["", "login", "signup", "forgot-password", "verify", "about", "help"])
+def test_old_pages_stay_under_legacy(built_client, path):
+    response = built_client.get(f"/legacy/{path}")
+    assert response.status_code == 200
+    assert "TEST_index.html" not in response.get_data(as_text=True)
+
+
+def test_legacy_pages_keep_their_permissions(built_client):
+    assert built_client.get("/legacy/publisherdashboard").status_code == 302
+
+
+def test_legacy_passes_route_arguments(built_client):
+    with built_client.session_transaction() as session:
+        session.update(user_id=1, role="seeker")
+    assert built_client.get("/legacy/edit_job/5").headers["Location"] == "/login"
+
+
+@pytest.mark.parametrize("path", ["missing", "api/auth/me", "assets/app.js", "legacy/login", "health/x"])
+def test_legacy_serves_only_old_pages(built_client, path):
+    assert built_client.get(f"/legacy/{path}").status_code == 404
+
+
+def test_old_forms_still_post_to_migrated_pages(built_client, database):
+    response = built_client.post("/login", data={"email": "nobody@example.com", "password": "x"})
+    assert response.headers["Location"] == "/login"
+
+
+def test_messages_are_handed_to_the_app_once(built_client):
+    built_client.get("/legacy/publisherdashboard")
+    expected = {"messages": [{"tone": "warning", "text": "Please login as publisher first"}]}
+    assert built_client.get("/api/messages").get_json() == expected
+    assert built_client.get("/api/messages").get_json() == {"messages": []}

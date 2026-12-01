@@ -15,12 +15,17 @@ except ImportError:
     sys.modules.setdefault("MySQLdb", mysql_driver)
 
 from account_database import AccountDatabase
-from website import accessible_places_service, auth, create_app, views
+from website import accessible_places_service, auth, create_app, frontend, views
 
 
 @pytest.fixture(autouse=True)
 def empty_cache():
     accessible_places_service._cache.clear()
+
+
+@pytest.fixture(autouse=True)
+def without_a_built_frontend(monkeypatch, tmp_path):
+    monkeypatch.setattr(frontend, "DEFAULT_DIRECTORY", tmp_path / "missing")
 
 
 @pytest.fixture
