@@ -3,3 +3,9 @@ __pycache__/
 .env
 .venv/
 tmp/
+node_modules/
+frontend/dist/
+frontend/dev-dist/
+frontend/playwright-report/
+frontend/test-results/
+*.tsbuildinfo
