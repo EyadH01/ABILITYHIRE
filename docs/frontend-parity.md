@@ -176,3 +176,49 @@ Everyone.
 - [ ] Only uses the JSON API
 - [ ] Opens from its own URL
 - [ ] Touch targets of 48 × 48 px on mobile
+
+## Accessible places near each job (new)
+
+Back end
+- [ ] Migration: nullable `workplace_address`, `workplace_latitude`, `workplace_longitude`, `workplace_location_source` (`pin`, `address`, `city_centre`) on `job`; existing rows are not changed
+- [ ] Address search with Nominatim: one request per second, clear User-Agent, cached results
+- [ ] `GET /api/jobs/<id>/nearby_accessibility`: `radius` (2000 by default, 5000 at most), `categories`; 400, 404, same visibility as the job
+- [ ] Stored places first, live service for missing categories; bounding box in SQL, Haversine distance, sorted by distance
+- [ ] Cached per job and refreshed when the location changes
+- [ ] Hospitals and clinics can be told apart (they share one stored category today)
+- [ ] A place without confirmed wheelchair access says so
+- [ ] Tests: distance, sorting, city-centre fallback, empty categories, radius limits, cache refresh
+
+Post and edit job
+- [ ] Location from an address, a point on a map, or "use my current location", all usable with keyboard and screen reader
+- [ ] City centre when nothing is given, marked as approximate
+- [ ] Confirmation shows the accessibility summary and a hint to add details
+
+Job details, search, dashboards
+- [ ] Section `#accessibility`: summary, nearest place per category, show more, list first, optional lazy map, approximate note, link to the map with the same filters
+- [ ] Search filter: near a rehabilitation center or hospital within X km
+- [ ] Summary chip on job cards, seeker dashboard and saved jobs
+- [ ] Offline from the last loaded data; English and Arabic; 360 px; 48 px targets
+
+## Color-blind safety (new)
+
+- [ ] Categorical palette based on Okabe-Ito in every theme, documented with its values
+- [ ] Every category has an icon, a shape and a label in markers, legends and lists
+- [ ] Markers have an outline that works on light and dark tiles; selection changes size and outline
+- [ ] Charts and progress have patterns or direct labels
+- [ ] Links in text are underlined; focus and errors use shape and text
+- [ ] Test: protanopia, deuteranopia and tritanopia on every pair, with a documented threshold
+- [ ] Test: every legend and marker has an icon, a shape and a label
+- [ ] Categories stay distinct with each color filter of the accessibility panel
+
+## Connections (new)
+
+- [ ] One navigation config for header, tab bar and footer
+- [ ] Job to nearby places to map; map place to jobs near it
+- [ ] Home to featured jobs, cities, map, help
+- [ ] Dashboards to applications, saved jobs, posted jobs, applicants, notifications, settings
+- [ ] Notification to its job or application
+- [ ] Help guide to its screen, and screen to its guide
+- [ ] Breadcrumbs on deep pages; back button works; sign-in returns to the page people came from
+- [ ] Every empty, error and 404 state offers a next step
+- [ ] Link check as seeker and publisher: every route and internal link, no 4xx, 5xx or console errors
