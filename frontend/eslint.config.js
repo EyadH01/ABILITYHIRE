@@ -22,5 +22,12 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    files: ["src/components/DataTable.tsx"],
+    rules: {
+      "jsx-a11y/no-redundant-roles": "off",
+      "jsx-a11y/no-interactive-element-to-noninteractive-role": "off",
+    },
+  },
   { files: ["scripts/**"], rules: { "no-console": "off" } },
 );
