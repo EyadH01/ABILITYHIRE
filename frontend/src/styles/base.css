@@ -118,13 +118,8 @@
   h1,
   h2,
   h3 {
-    color: var(--heading);
     font-weight: 650;
     text-wrap: balance;
-  }
-
-  .on-band :is(h1, h2, h3) {
-    color: var(--heading-on-band);
   }
 
   [data-theme="calm"]:lang(en),

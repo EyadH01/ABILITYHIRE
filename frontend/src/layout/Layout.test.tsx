@@ -53,7 +53,7 @@ describe("every page", () => {
     ["/nowhere", "Page not found - AbilityHire"],
   ])("%s has its title, one h1, landmarks and no problems", async (path, title) => {
     await openPage(path);
-    expect(document.title).toBe(title);
+    await waitFor(() => expect(document.title).toBe(title));
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("banner")).toBeTruthy();
     expect(screen.getByRole("main")).toBeTruthy();

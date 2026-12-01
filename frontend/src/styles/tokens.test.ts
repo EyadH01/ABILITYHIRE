@@ -37,7 +37,7 @@ describe("calm backgrounds", () => {
   );
 
   it("would reject the purple background used before", () => {
-    expect(chroma(REJECTED_HERO_BACKGROUND)).toBeGreaterThan(0.02 * 4);
+    expect(chroma(REJECTED_HERO_BACKGROUND)).toBeGreaterThan(0.008 * 10);
   });
 
   it("measures grey as colorless and pure blue as the most colorful", () => {

@@ -86,7 +86,7 @@ export function HomePage() {
   usePageTitle(t("home.pageTitle"));
   return (
     <>
-      <section className="on-band overflow-hidden bg-band text-on-band">
+      <section className="overflow-hidden bg-band text-on-band">
         <div className="page-width grid items-end gap-6 pt-10 lg:grid-cols-[1fr_1.15fr] lg:pt-12">
           <div className="self-center lg:pb-36">
             <h1 tabIndex={-1} className="text-display">

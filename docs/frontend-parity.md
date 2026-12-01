@@ -222,3 +222,32 @@ Job details, search, dashboards
 - [ ] Breadcrumbs on deep pages; back button works; sign-in returns to the page people came from
 - [ ] Every empty, error and 404 state offers a next step
 - [ ] Link check as seeker and publisher: every route and internal link, no 4xx, 5xx or console errors
+
+## Signed-in shell (new)
+
+- [ ] One header, sidebar on desktop and bottom tabs on phones for both roles, from one navigation config
+- [ ] Seeker: dashboard, find jobs, my applications, saved jobs, map, assistant, notifications, profile and settings
+- [ ] Publisher: dashboard, post a job, my jobs, applicants, map, assistant, notifications, profile and settings
+- [ ] Old URLs lead to the new pages; old pages stay under `/legacy`
+- [ ] Test: no link in either navigation shows the old layout
+
+## Voice navigation (new, before Phase 4)
+
+- [ ] One button on every page and Alt+V; stays on until stopped, 60 seconds of silence stop it
+- [ ] Listening state, caption, short reply; captions instead of speech for screen readers
+- [ ] Command registry from the navigation config, page commands, common commands, "what can I say?"
+- [ ] Guided form filling, spoken numbers, dates, emails and phone numbers, confirmation before every change
+- [ ] Passwords and codes are never spoken
+- [ ] Jobs, publisher, map and settings actions; questions go to the assistant
+- [ ] Text command box without speech recognition; one-time privacy note
+- [ ] Tests: ten phrasings per command and language, every route and every field reachable, Playwright flows
+- [ ] Help guide and instructions in `CLAUDE.md`
+
+## About page (new)
+
+- [ ] Eleven sections in English and Arabic, only true statements, live place counts
+- [ ] `/accessibility-statement`
+- [ ] Contact form: `contact_messages` table, rate limit, honeypot, admin list
+- [ ] Phone only as call and WhatsApp links, after the form
+- [ ] Title, description, Open Graph and JSON-LD
+- [ ] Voice: open about, call us, email us, send a message

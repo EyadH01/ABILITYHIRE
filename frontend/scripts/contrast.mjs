@@ -8,9 +8,9 @@ const CALM = '[data-theme="calm"]';
 const HIGH_CONTRAST = '[data-contrast="more"]';
 
 export const THEMES = {
-  light: { layers: [":root"], minimumContrast: 4.5, maximumChroma: 0.02 },
-  dark: { layers: [":root", DARK], minimumContrast: 4.5, maximumChroma: 0.02 },
-  calm: { layers: [":root", CALM], minimumContrast: 4.5, maximumChroma: 0.01 },
+  light: { layers: [":root"], minimumContrast: 4.5, maximumChroma: 0.008 },
+  dark: { layers: [":root", DARK], minimumContrast: 4.5, maximumChroma: 0.008 },
+  calm: { layers: [":root", CALM], minimumContrast: 4.5, maximumChroma: 0.008 },
   "light high contrast": { layers: [":root", HIGH_CONTRAST], minimumContrast: 7 },
   "dark high contrast": {
     layers: [":root", DARK, HIGH_CONTRAST, `${DARK}${HIGH_CONTRAST}`],
@@ -36,17 +36,13 @@ const CATEGORY_COLORS = [
 
 const PAIRS = [
   ...["page", "surface", "surface-raised"].flatMap((background) =>
-    ["text", "text-muted", "link", "border", "brand", "heading", ...STATUS_TONES].map((color) => [
-      color,
-      background,
-    ]),
+    ["text", "text-muted", "link", "border", "brand", ...STATUS_TONES].map((color) => [color, background]),
   ),
   ...STATUS_TONES.map((tone) => [tone, `${tone}-surface`]),
   ...STATUS_TONES.map((tone) => ["text", `${tone}-surface`]),
   ["on-brand", "brand"],
   ["on-brand", "brand-hover"],
   ["on-band", "band"],
-  ["heading-on-band", "band"],
   ["band-action", "band"],
   ["on-band-action", "band-action"],
   ["on-logo", "logo"],

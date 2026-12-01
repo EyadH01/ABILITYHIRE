@@ -8,7 +8,7 @@ export function Footer() {
   return (
     <footer
       aria-label={t("navigation.footer")}
-      className="mt-16 on-band border-t border-border-subtle more-contrast:border-t-0 bg-band pb-[calc(5rem+env(safe-area-inset-bottom))] text-on-band lg:pb-0"
+      className="mt-16 border-t border-border-subtle more-contrast:border-t-0 bg-band pb-[calc(5rem+env(safe-area-inset-bottom))] text-on-band lg:pb-0"
     >
       <div className="page-width flex flex-wrap items-center justify-between gap-x-10 gap-y-4 py-8">
         <div>
