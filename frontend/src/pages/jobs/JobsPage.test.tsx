@@ -35,10 +35,7 @@ const page = (jobs: Job[], changes = {}) => ({
 });
 const SIGNED_IN = {
   "/api/auth/me": [200, { user: SEEKER, can_restore: false }] as [number, unknown],
-  "/api/jobs/filters": [200, { cities: ["Amman", "Irbid"], disability_types: ["Deafness"] }] as [
-    number,
-    unknown,
-  ],
+  "/api/jobs/filters": [200, { disability_types: ["Deafness"] }] as [number, unknown],
 };
 
 describe("jobs page", () => {

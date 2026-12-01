@@ -3,11 +3,13 @@ import { useFilterOptions } from "../api/jobQueries";
 import { CheckboxGroup } from "../components/CheckboxGroup";
 import { Select } from "../components/Select";
 import { TextField } from "../components/TextField";
+import { LocationCombobox } from "../locations/LocationCombobox";
 import { ACCOMMODATIONS, JOB_TYPES } from "./job";
 import type { JobFilters } from "./jobFilters";
 
 interface JobFilterFieldsProps {
   filters: JobFilters;
+  appliedLocation: string | null;
   salaryError?: string;
   onChange: (filters: JobFilters) => void;
 }
@@ -16,7 +18,7 @@ function withSelected(options: string[], selected: string) {
   return !selected || options.includes(selected) ? options : [selected, ...options];
 }
 
-export function JobFilterFields({ filters, salaryError, onChange }: JobFilterFieldsProps) {
+export function JobFilterFields({ filters, appliedLocation, salaryError, onChange }: JobFilterFieldsProps) {
   const { t } = useTranslation();
   const { data: options } = useFilterOptions(true);
   const choices = (values: string[], selected: string) => [
@@ -25,11 +27,12 @@ export function JobFilterFields({ filters, salaryError, onChange }: JobFilterFie
   ];
   return (
     <div className="grid gap-6">
-      <Select
+      <LocationCombobox
+        key={appliedLocation}
         label={t("job.city")}
-        value={filters.city}
-        options={choices(options?.cities ?? [], filters.city)}
-        onChange={(event) => onChange({ ...filters, city: event.target.value })}
+        hasGovernorates
+        value={filters}
+        onChange={(location) => onChange({ ...filters, ...location })}
       />
       <TextField
         id="min-salary"

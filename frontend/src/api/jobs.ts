@@ -11,7 +11,6 @@ interface JobPage {
 }
 
 interface FilterOptions {
-  cities: string[];
   disability_types: string[];
 }
 

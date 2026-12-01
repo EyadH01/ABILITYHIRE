@@ -309,5 +309,8 @@
     "Madaba": "Madaba",
     "Ma'an": "Ma'an",
     "Jerash": "Jerash"
+  },
+  "location": {
+    "allOf": "All of {{governorate}} governorate"
   }
 }

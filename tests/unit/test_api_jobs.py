@@ -148,13 +148,9 @@ def test_featured_jobs_are_public_open_and_recent(client, add_job):
     assert titles(client.get("/api/jobs/featured").get_json()) == ["Job 5", "Job 4", "Job 3"]
 
 
-def test_filters_list_the_cities_of_open_jobs(client, add_job):
+def test_filters_list_every_need(client):
     sign_in(client)
-    for city, status in (("Irbid", "Open"), ("Amman", "Open"), ("Amman", "Open"), ("Zarqa", "Closed"), ("", "Open")):
-        add_job(City=city, Status=status)
-    result = client.get("/api/jobs/filters").get_json()
-    assert result["cities"] == ["Amman", "Irbid"]
-    assert len(result["disability_types"]) == 35
+    assert len(client.get("/api/jobs/filters").get_json()["disability_types"]) == 35
 
 
 def test_map_cities_are_public_and_counted(client, database):

@@ -17,6 +17,7 @@ import type { Job } from "../../jobs/job";
 import { JobFilterFields } from "../../jobs/JobFilterFields";
 import { countFilters, readFilters, writeFilters, type JobFilters } from "../../jobs/jobFilters";
 import { usePageTitle } from "../../layout/usePageTitle";
+import { keyOf } from "../../locations/locationChoice";
 import { SignInNeeded } from "../SignInNeeded";
 
 const NO_FILTERS = readFilters(new URLSearchParams());
@@ -63,6 +64,7 @@ function JobSearch() {
   };
   const fields = (
     <JobFilterFields
+      appliedLocation={keyOf(filters)}
       filters={draft}
       salaryError={isSalaryIgnored ? t("jobs.salaryError") : undefined}
       onChange={setDraft}

@@ -32,13 +32,30 @@ async function prepare(page: Page, language = "en", mode = "light") {
     route.fulfill({ json: { user: { id: 1, role: "seeker", first_name: "Sara" }, can_restore: false } }),
   );
   await page.route("**/api/jobs/filters", (route) =>
-    route.fulfill({ json: { cities: ["Amman", "Irbid"], disability_types: ["Deafness"] } }),
+    route.fulfill({ json: { disability_types: ["Deafness"] } }),
   );
   await page.route("**/api/jobs/featured", (route) =>
     route.fulfill({ json: { jobs: [job(1), job(2), job(3)] } }),
   );
   await page.route("**/api/map/cities", (route) =>
     route.fulfill({ json: { cities: ["Amman", "Irbid", "Zarqa"].map((name) => ({ name, places: 12 })) } }),
+  );
+  await page.route("**/api/locations", (route) =>
+    route.fulfill({
+      json: {
+        governorates: [
+          {
+            value: "Irbid",
+            name_en: "Irbid",
+            name_ar: "إربد",
+            cities: [
+              { value: "Irbid", name_en: "Irbid", name_ar: "إربد" },
+              { value: "Ramtha", name_en: "Ramtha", name_ar: "الرمثا" },
+            ],
+          },
+        ],
+      },
+    }),
   );
   await page.route("**/api/favorites/*", (route) => route.fulfill({ json: {} }));
   await page.route("**/api/jobs?*", (route) => {
@@ -88,7 +105,8 @@ test("search, filter, load more, save and go back", async ({ page, isMobile }) =
   if (isMobile) await page.getByRole("button", { name: "Filters", exact: true }).click();
   const fields = isMobile ? page.getByRole("dialog") : page.locator("main");
   await fields.getByRole("checkbox", { name: "Remote", exact: true }).check();
-  await fields.getByLabel("City").selectOption("Irbid");
+  await fields.getByRole("combobox", { name: /City/ }).fill("اربد");
+  await page.getByRole("option", { name: "Irbid", exact: true }).click();
   if (isMobile) await expectAccessible(page);
   await fields.getByRole("button", { name: "Show results" }).click();
   await expect(page).toHaveURL(/\/jobs\?city=Irbid&job_type=remote$/);

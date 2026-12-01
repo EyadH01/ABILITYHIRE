@@ -1,3 +1,5 @@
+from .jordan_locations import load_locations, names_to_search
+
 JOB_TYPES = ("full_time", "part_time", "remote", "hybrid", "internship", "contract")
 ACCOMMODATION_TAGS = (
     "wheelchair_access",
@@ -73,15 +75,17 @@ def parse_whole_number(value):
         return None
 
 
-def search_conditions(args):
+def search_conditions(args, locations):
     conditions, parameters, ignored = ["j.Status = 'Open'"], [], []
     keywords, city = args.get("keywords", "").strip(), args.get("city", "").strip()
     if keywords:
         conditions.append("(j.jobtitle LIKE %s OR j.jobdescription LIKE %s)")
         parameters += [f"%{keywords}%"] * 2
-    if city:
-        conditions.append("j.City LIKE %s")
-        parameters.append(f"%{city}%")
+    governorate = args.get("governorate", "").strip()
+    if city or governorate:
+        names = names_to_search(locations, city, governorate)
+        conditions.append(f"({' OR '.join(['j.City LIKE %s'] * len(names)) or '1 = 0'})")
+        parameters += [f"%{name}%" for name in names]
     if args.get("disability_type"):
         conditions.append("j.disability_type = %s")
         parameters.append(args["disability_type"])
@@ -104,7 +108,7 @@ def search_conditions(args):
 
 
 def search_jobs(cursor, args, user):
-    where, parameters, ignored = search_conditions(args)
+    where, parameters, ignored = search_conditions(args, load_locations(cursor))
     cursor.execute(f"SELECT COUNT(*) FROM job j WHERE {where}", parameters)
     total = cursor.fetchone()[0]
     page = max(parse_whole_number(args.get("page", "1")) or 1, 1)
@@ -131,8 +135,3 @@ def featured_jobs(cursor, limit):
         (limit,),
     )
     return [job_from_row(row) for row in cursor.fetchall()]
-
-
-def open_job_cities(cursor):
-    cursor.execute("SELECT DISTINCT City FROM job WHERE Status = 'Open' AND City <> '' ORDER BY City")
-    return [row[0] for row in cursor.fetchall()]

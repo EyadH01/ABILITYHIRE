@@ -326,5 +326,8 @@
     "Madaba": "مادبا",
     "Ma'an": "معان",
     "Jerash": "جرش"
+  },
+  "location": {
+    "allOf": "كل محافظة {{governorate}}"
   }
 }

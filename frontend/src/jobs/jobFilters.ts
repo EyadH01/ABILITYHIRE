@@ -3,6 +3,7 @@ import { ACCOMMODATIONS, JOB_TYPES, type Accommodation, type JobType } from "./j
 export interface JobFilters {
   keywords: string;
   city: string;
+  governorate: string;
   minSalary: string;
   disabilityType: string;
   jobTypes: JobType[];
@@ -13,6 +14,7 @@ export function readFilters(parameters: URLSearchParams): JobFilters {
   return {
     keywords: parameters.get("keywords") ?? "",
     city: parameters.get("city") ?? parameters.get("location") ?? "",
+    governorate: parameters.get("governorate") ?? "",
     minSalary: parameters.get("min_salary") ?? parameters.get("minSalary") ?? "",
     disabilityType: parameters.get("disability_type") ?? parameters.get("disabilityType") ?? "",
     jobTypes: JOB_TYPES.filter((type) => parameters.getAll("job_type").includes(type)),
@@ -25,6 +27,7 @@ export function writeFilters(filters: JobFilters) {
   const texts = {
     keywords: filters.keywords,
     city: filters.city,
+    governorate: filters.governorate,
     min_salary: filters.minSalary,
     disability_type: filters.disabilityType,
   };
