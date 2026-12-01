@@ -66,12 +66,27 @@ If `python main.py` reports a missing `libmysqlclient`, install `libmariadb-dev`
 | `SECRET_KEY` | Flask session key |
 | `MYSQL_HOST`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DB` | Local MySQL connection |
 | `DATABASE_URL` | Optional. Overrides the MySQL settings in production |
+| `GOOGLE_MAPS_BROWSER_KEY` | Browser key for the Maps JavaScript API, restricted to your website addresses. Without it, the map pages show a message instead of the map |
 | `GOOGLE_PLACES_API_KEY` | Optional. Server key for Places API (New). Without it, all categories come from OpenStreetMap |
 
 **Existing database:** apply new files in `Database/migrations/` in order, once each, before starting the new version:
 
 ```bash
 mysql -u root -p abilityhire < Database/migrations/001_accessible_locations_sources.sql
+```
+
+**Demo data:** the database starts without accounts. Add fake accounts (`demo.*@example.com`) and jobs, or remove them again:
+
+```bash
+python scripts/seed_demo_data.py      # prints the password of the new accounts
+python scripts/remove_demo_data.py
+```
+
+**Existing passwords:** passwords are stored as hashes. Accounts created before this change are hashed the next time they log in. To hash all of them now, back up the database and run the script once:
+
+```bash
+python scripts/hash_existing_passwords.py --dry-run   # only counts them
+python scripts/hash_existing_passwords.py
 ```
 
 **Accessible places:** load them from OpenStreetMap for Amman, Irbid, Zarqa, Madaba, Ma'an and Jerash. Each run adds new places and updates changed ones. It never deletes places or changes hand-added rows.
@@ -108,8 +123,11 @@ python -m pytest tests/unit
 | `/apply_job` | POST | Apply to a job |
 | `/add_favorite`, `/remove_favorite`, `/favorites` | POST, GET | Favorites |
 | `/notifications`, `/notifications/count` | GET | Notifications |
-| `/api/accessible_locations` | GET, POST, PUT, DELETE | Accessibility map data. Without filters GET returns the hand-added centers. Filters: `city`, `category`, `disability` (`mobility`, `visual`, `hearing`, `cognitive`), and `north`, `south`, `east`, `west` together |
+| `/api/accessible_locations` | GET, POST, PUT, DELETE | Accessibility map data. Reading is public; changes need sign-in (401, or 403 without a seeker or publisher role). Without filters GET returns the hand-added centers. Filters: `city`, `category`, `disability` (`mobility`, `visual`, `hearing`, `cognitive`), and `north`, `south`, `east`, `west` together |
 | `/api/accessible_places?category=&lat=&lng=&radius=&lang=` | GET | Accessible places near a point. `category`: `restaurants`, `hotels`, `shops`, `clinics`, `rehabilitation_centers`, `street_features`. `radius` up to 5000 m |
+| `/api/get_user_role` | GET | Role of the signed-in user, or `null` |
+| `/help` | GET | Help page |
+| `/update_settings` | POST | Save font size and notification settings |
 | `/api/cities` | GET | City list |
 | `/health` | GET | Health check |
 

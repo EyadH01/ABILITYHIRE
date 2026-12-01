@@ -6,9 +6,17 @@ from datetime import datetime, timedelta
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 import smtplib
-from werkzeug.security import generate_password_hash, check_password_hash
-import random
-import time
+from .passwords import hash_password, hash_stored_password, is_password_hash, password_matches
+from .pending_accounts import (
+    check_otp,
+    count_rejected_signup_attempt,
+    delete_pending_password_resets,
+    delete_pending_signup,
+    find_pending_signup,
+    find_verified_identifier,
+    save_pending_password_reset,
+    save_pending_signup,
+)
 from MySQLdb import IntegrityError
 
 auth = Blueprint('auth', __name__)
@@ -86,11 +94,11 @@ def forgot_password():
             flash('Email or phone number not found', 'danger')
             return redirect(url_for('auth.forgot_password'))
 
-        # Generate 6-digit OTP
-        otp = str(random.randint(100000, 999999))
-        session['otp'] = otp
-        session['otp_expiry'] = time.time() + 300  # OTP valid for 5 minutes
-        session['identifier'] = identifier
+        token, otp = save_pending_password_reset(mysql.connection, identifier)
+        if token is None:
+            flash('Too many password reset requests. Please try again in one hour.', 'danger')
+            return redirect(url_for('auth.forgot_password'))
+        session['password_reset_token'] = token
 
         # Send OTP via email (and optionally SMS)
         if is_email:
@@ -112,23 +120,25 @@ def verify_otp():
             flash('Please enter the OTP', 'danger')
             return redirect(url_for('auth.verify_otp'))
 
-        if 'otp' not in session or 'otp_expiry' not in session or 'identifier' not in session:
+        outcome = check_otp(mysql.connection, session.get('password_reset_token'), entered_otp)
+        if outcome == 'missing':
             flash('Session expired or invalid. Please start over.', 'danger')
             return redirect(url_for('auth.forgot_password'))
 
-        if time.time() > session['otp_expiry']:
-            session.pop('otp', None)
-            session.pop('otp_expiry', None)
-            session.pop('identifier', None)
+        if outcome == 'expired':
+            session.pop('password_reset_token', None)
             flash('OTP expired. Please request a new one.', 'danger')
             return redirect(url_for('auth.forgot_password'))
 
-        if entered_otp != session['otp']:
+        if outcome == 'too_many_attempts':
+            session.pop('password_reset_token', None)
+            flash('Too many incorrect codes. Please request a new one.', 'danger')
+            return redirect(url_for('auth.forgot_password'))
+
+        if outcome == 'incorrect':
             flash('Incorrect OTP. Please try again.', 'danger')
             return redirect(url_for('auth.verify_otp'))
 
-        # OTP verified
-        session['otp_verified'] = True
         flash('OTP verified. Please reset your password.', 'success')
         return redirect(url_for('auth.reset_password_otp'))
 
@@ -138,7 +148,12 @@ def verify_otp():
 # New route: reset password
 @auth.route('/reset-password-otp', methods=['GET', 'POST'])
 def reset_password_otp():
-    if 'otp_verified' not in session or not session['otp_verified']:
+    if 'password_reset_token' not in session:
+        flash('Unauthorized access. Please verify OTP first.', 'danger')
+        return redirect(url_for('auth.forgot_password'))
+
+    identifier = find_verified_identifier(mysql.connection, session['password_reset_token'])
+    if not identifier:
         flash('Unauthorized access. Please verify OTP first.', 'danger')
         return redirect(url_for('auth.forgot_password'))
 
@@ -158,27 +173,20 @@ def reset_password_otp():
             flash('Password must be at least 8 characters, include uppercase, lowercase, number, and special character.', 'danger')
             return redirect(url_for('auth.reset_password_otp'))
 
-        identifier = session.get('identifier')
-        if not identifier:
-            flash('Session expired. Please start over.', 'danger')
-            return redirect(url_for('auth.forgot_password'))
-
+        password_hash = hash_password(password)
         cursor = mysql.connection.cursor()
         is_email = re.match(r"[^@]+@[^@]+\.[^@]+", identifier)
         if is_email:
-            cursor.execute("UPDATE jobseeker SET password = %s WHERE email = %s", (password, identifier))
-            cursor.execute("UPDATE jobpublisher SET password = %s WHERE email = %s", (password, identifier))
+            cursor.execute("UPDATE jobseeker SET password = %s WHERE email = %s", (password_hash, identifier))
+            cursor.execute("UPDATE jobpublisher SET password = %s WHERE email = %s", (password_hash, identifier))
         else:
-            cursor.execute("UPDATE jobseeker SET password = %s WHERE phoneNumber = %s", (password, identifier))
-            cursor.execute("UPDATE jobpublisher SET password = %s WHERE phoneNumber = %s", (password, identifier))
+            cursor.execute("UPDATE jobseeker SET password = %s WHERE phoneNumber = %s", (password_hash, identifier))
+            cursor.execute("UPDATE jobpublisher SET password = %s WHERE phoneNumber = %s", (password_hash, identifier))
+        delete_pending_password_resets(cursor, identifier)
         mysql.connection.commit()
         cursor.close()
 
-        # Clear session data related to OTP
-        session.pop('otp', None)
-        session.pop('otp_expiry', None)
-        session.pop('identifier', None)
-        session.pop('otp_verified', None)
+        session.pop('password_reset_token', None)
 
         flash('Password reset successful! Please login.', 'success')
         return redirect(url_for('auth.login'))
@@ -237,7 +245,10 @@ def login():
 
         if seeker:
             seeker_id, seeker_fname, seeker_password = seeker
-            if seeker_password == password:
+            if password_matches(seeker_password, password):
+                if not is_password_hash(seeker_password):
+                    hash_stored_password(cur, 'jobseeker', seeker_id, seeker_password)
+                    mysql.connection.commit()
                 session['user_id'] = seeker_id
                 session['role'] = 'seeker'
                 session['basic_info'] = {'first_name': seeker_fname} 
@@ -248,17 +259,21 @@ def login():
         # Try login as Publisher
         cur.execute("SELECT publisherID, fname, password FROM jobpublisher WHERE email = %s", (email,))
         publisher = cur.fetchone()
-        cur.close()
 
         if publisher:
             publisher_id, publisher_fname, publisher_password = publisher
-            if publisher_password == password:
+            if password_matches(publisher_password, password):
+                if not is_password_hash(publisher_password):
+                    hash_stored_password(cur, 'jobpublisher', publisher_id, publisher_password)
+                    mysql.connection.commit()
+                cur.close()
                 session['user_id'] = publisher_id
                 session['role'] = 'publisher'
                 session['basic_info'] = {'first_name': publisher_fname}
                 flash("Login successful as Publisher!", "success")
                 return redirect(url_for('views.publisher_dashboard'))
 
+        cur.close()
         flash("Invalid email or password.", "danger")
         return redirect(url_for('auth.login'))
     
@@ -305,24 +320,23 @@ def signup():
         if seeker_email or publisher_email:
             flash(EMAIL_ALREADY_REGISTERED, 'danger')
             return redirect(url_for('auth.signup'))
-        # Store in session
-        session['basic_info'] = {
-            'first_name': request.form.get('firstName'),
-            'last_name': request.form.get('lastName'),
-            'email': request.form.get('email'),
-            'password': password,
-            'role': request.form.get('role')
-        }
-
         # Verify role selection
         role = request.form.get('role')
+        if role not in ('seeker', 'publisher'):
+            flash('Invalid role selection', 'danger')
+            return redirect(url_for('auth.signup'))
+
+        session['pending_signup_token'] = save_pending_signup(
+            mysql.connection,
+            request.form.get('firstName'),
+            request.form.get('lastName'),
+            email,
+            password,
+            role
+        )
         if role == 'seeker':
             return redirect(url_for('auth.seeker_info'))
-        elif role == 'publisher':
-            return redirect(url_for('auth.publisher_info'))
-        
-        flash('Invalid role selection', 'danger')
-        return redirect(url_for('auth.signup'))
+        return redirect(url_for('auth.publisher_info'))
 
     return render_template('signup.html')
 
@@ -331,7 +345,8 @@ def signup():
 def seeker_info():
     if request.method == 'POST':
         try:
-            if 'basic_info' not in session:
+            basic_info = find_pending_signup(mysql.connection, session.get('pending_signup_token'))
+            if not basic_info:
                 flash("Session expired. Please start over.", 'danger')
                 return redirect(url_for('auth.signup'))
 
@@ -355,12 +370,10 @@ def seeker_info():
             document_data = file.read()
 
             if is_phone_number_registered(phone):
+                count_rejected_signup_attempt(mysql.connection, session['pending_signup_token'])
                 flash(PHONE_NUMBER_ALREADY_REGISTERED, 'danger')
                 return render_template('seekerinfo.html')
 
-            # Get session data
-            basic_info = session['basic_info']
-            
             cursor = mysql.connection.cursor()
             cursor.execute("""
                 INSERT INTO jobseeker 
@@ -370,7 +383,7 @@ def seeker_info():
                 basic_info['first_name'],
                 basic_info['last_name'],
                 basic_info['email'],
-                basic_info['password'],  # Hashed password
+                basic_info['password'],
                 phone,
                 address,
                 city,
@@ -380,13 +393,14 @@ def seeker_info():
                 document_data
             ))
             
-            mysql.connection.commit()
             user_id = cursor.lastrowid
+            delete_pending_signup(cursor, session['pending_signup_token'])
+            mysql.connection.commit()
             cursor.close()
 
             session['user_id'] = user_id
             session['role'] = 'seeker'
-            session.pop('basic_info', None)
+            session.pop('pending_signup_token', None)
 
             flash('Registration successful!', 'success')
             return redirect(url_for('views.seekerdashboard'))
@@ -394,6 +408,7 @@ def seeker_info():
         except Exception as e:
             mysql.connection.rollback()
             if is_duplicate_entry(e):
+                count_rejected_signup_attempt(mysql.connection, session['pending_signup_token'])
                 flash(already_registered_message(request.form.get('phone')), 'danger')
                 return render_template('seekerinfo.html')
             flash(f'Registration failed: {str(e)}', 'danger')
@@ -405,7 +420,8 @@ def seeker_info():
 @auth.route('/publisherinfo', methods=['GET', 'POST'])
 def publisher_info():
     if request.method == 'POST':
-        if 'basic_info' not in session:
+        basic_info = find_pending_signup(mysql.connection, session.get('pending_signup_token'))
+        if not basic_info:
             flash("Please complete signup first.", 'danger')
             return redirect(url_for('auth.signup'))
 
@@ -417,13 +433,14 @@ def publisher_info():
         gender = request.form.get('gender')
 
         if is_phone_number_registered(phone):
+            count_rejected_signup_attempt(mysql.connection, session['pending_signup_token'])
             flash(PHONE_NUMBER_ALREADY_REGISTERED, 'danger')
             return render_template('publisherinfo.html')
 
-        fname = session['basic_info']['first_name']
-        lname = session['basic_info']['last_name']
-        email = session['basic_info']['email']
-        password = session['basic_info']['password']
+        fname = basic_info['first_name']
+        lname = basic_info['last_name']
+        email = basic_info['email']
+        password = basic_info['password']
 
         cursor = mysql.connection.cursor()
 
@@ -437,14 +454,17 @@ def publisher_info():
             cursor.close()
             if not is_duplicate_entry(error):
                 raise
+            count_rejected_signup_attempt(mysql.connection, session['pending_signup_token'])
             flash(already_registered_message(phone), 'danger')
             return render_template('publisherinfo.html')
 
+        publisher_id = cursor.lastrowid
+        delete_pending_signup(cursor, session['pending_signup_token'])
         mysql.connection.commit()
 
-        session['user_id'] = cursor.lastrowid
+        session['user_id'] = publisher_id
         session['role'] = 'publisher'
-        session.pop('basic_info', None)
+        session.pop('pending_signup_token', None)
 
         cursor.close()
 
@@ -536,10 +556,11 @@ def reset_password_token(token):
             return redirect(url_for('auth.reset_password_token', token=token))
 
         # Update password in jobseeker or jobpublisher
+        password_hash = hash_password(password)
         if is_seeker_email(email):
-            cursor.execute("UPDATE jobseeker SET password = %s WHERE email = %s", (password, email))
+            cursor.execute("UPDATE jobseeker SET password = %s WHERE email = %s", (password_hash, email))
         else:
-            cursor.execute("UPDATE jobpublisher SET password = %s WHERE email = %s", (password, email))
+            cursor.execute("UPDATE jobpublisher SET password = %s WHERE email = %s", (password_hash, email))
 
         cursor.execute("DELETE FROM password_resets WHERE token = %s", (token,))
         mysql.connection.commit()

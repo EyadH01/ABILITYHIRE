@@ -14,7 +14,8 @@ except ImportError:
     mysql_driver.cursors = types.SimpleNamespace(DictCursor=None)
     sys.modules.setdefault("MySQLdb", mysql_driver)
 
-from website import accessible_places_service, create_app
+from account_database import AccountDatabase
+from website import accessible_places_service, auth, create_app, views
 
 
 @pytest.fixture(autouse=True)
@@ -25,3 +26,11 @@ def empty_cache():
 @pytest.fixture
 def client():
     return create_app().test_client()
+
+
+@pytest.fixture
+def database(monkeypatch):
+    account_database = AccountDatabase()
+    monkeypatch.setattr(auth, "mysql", account_database)
+    monkeypatch.setattr(views, "mysql", account_database)
+    return account_database

@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, redirect, url_for, session, flash, request
+from flask import Blueprint, current_app, render_template, redirect, url_for, session, flash, request
 import MySQLdb
 from . import mysql  
 from .accessible_locations_filters import disabilities_served, location_conditions, parse_location_filters
@@ -25,6 +25,10 @@ def test_forget_password():
 @views.route('/test_accessibility_map')
 def test_accessibility_map():
     return render_template('accessibility_map.html')
+
+@views.route('/api/get_user_role')
+def get_user_role():
+    return jsonify({'role': session.get('role')})
 
 @views.route('/api/cities')
 def api_cities():
@@ -85,7 +89,11 @@ def api_accessible_locations():
         except Exception as e:
             logger.error(f"Error fetching accessible locations: {str(e)}")
             return jsonify({'error': str(e)}), 500
-    elif request.method == 'POST':
+    if 'user_id' not in session:
+        return jsonify({'error': 'Please sign in to add, edit or delete places'}), 401
+    if session.get('role') not in ('seeker', 'publisher'):
+        return jsonify({'error': 'Only job seekers and publishers can add, edit or delete places'}), 403
+    if request.method == 'POST':
         try:
             data = request.get_json()
             name = data.get('name')
@@ -248,6 +256,10 @@ def favorites():
         return redirect(url_for('views.home'))
 
 @views.app_context_processor
+def inject_google_maps_browser_key():
+    return {'google_maps_browser_key': current_app.config['GOOGLE_MAPS_BROWSER_KEY']}
+
+@views.app_context_processor
 def inject_unread_notifications():
     from flask import session
     unread_count = 0
@@ -256,8 +268,8 @@ def inject_unread_notifications():
             cur = mysql.connection.cursor()
             cur.execute("""
                 SELECT COUNT(*) FROM notifications
-                WHERE receiver_id = %s AND status = 'unread'
-            """, (session['user_id'],))
+                WHERE receiver_id = %s AND receiver_role = %s AND status = 'unread'
+            """, (session['user_id'], session.get('role')))
             unread_count = cur.fetchone()[0]
             cur.close()
         except Exception:
@@ -270,6 +282,10 @@ def user_training():
         flash("Please login to access user training.", "warning")
         return redirect(url_for('auth.login'))
     return render_template('user_training.html')
+
+@views.route('/help')
+def help_page():
+    return render_template('help.html')
 
 @views.route('/')
 def home():
@@ -376,8 +392,8 @@ def notifications_count():
         cur = mysql.connection.cursor()
         cur.execute("""
             SELECT COUNT(*) FROM notifications
-            WHERE receiver_id = %s AND status = 'unread'
-        """, (user_id,))
+            WHERE receiver_id = %s AND receiver_role = %s AND status = 'unread'
+        """, (user_id, session.get('role')))
         count = cur.fetchone()[0]
         cur.close()
         return jsonify({'unread_count': count})
@@ -400,10 +416,10 @@ def notifications():
             LEFT JOIN job j ON n.job_id = j.jobID
             LEFT JOIN jobseeker s ON n.sender_id = s.seekerID
             LEFT JOIN jobpublisher p ON n.sender_id = p.publisherID
-            WHERE n.receiver_id = %s
+            WHERE n.receiver_id = %s AND n.receiver_role = %s
             ORDER BY n.timestamp DESC
             LIMIT 50
-        """, (session['user_id'],))
+        """, (session['user_id'], session.get('role')))
         notifications = cur.fetchall()
         cur.close()
         return render_template('notifications.html', notifications=notifications)
@@ -421,8 +437,8 @@ def mark_all_read():
         cur.execute("""
             UPDATE notifications
             SET status = 'read'
-            WHERE receiver_id = %s AND status = 'unread'
-        """, (user_id,))
+            WHERE receiver_id = %s AND receiver_role = %s AND status = 'unread'
+        """, (user_id, session.get('role')))
         mysql.connection.commit()
         cur.close()
         return jsonify({'success': True})
@@ -528,6 +544,33 @@ def about():
     return render_template('about.html')
 
 
+def save_user_settings(conn, role, user_id, form):
+    cursor = conn.cursor()
+    font_size = form.get('fontSize', '16px')
+    notifications = 1 if form.get('notifications') == 'on' else 0
+
+    # Determine which column to use based on role
+    if role == 'seeker':
+        cursor.execute("""
+            INSERT INTO user_settings (seeker_id, font_size, notifications)
+            VALUES (%s, %s, %s)
+            ON DUPLICATE KEY UPDATE
+            font_size = VALUES(font_size),
+            notifications = VALUES(notifications)
+        """, (user_id, font_size, notifications))
+    elif role == 'publisher':
+        cursor.execute("""
+            INSERT INTO user_settings (publisher_id, font_size, notifications)
+            VALUES (%s, %s, %s)
+            ON DUPLICATE KEY UPDATE
+            font_size = VALUES(font_size),
+            notifications = VALUES(notifications)
+        """, (user_id, font_size, notifications))
+
+    conn.commit()
+    cursor.close()
+
+
 @views.route('/setting', methods=['GET', 'POST'])
 def setting():
     if 'user_id' not in session or 'role' not in session:
@@ -540,29 +583,7 @@ def setting():
 
     try:
         if request.method == 'POST':
-            cursor = conn.cursor()
-            font_size = request.form.get('fontSize', '16px')
-            notifications = 1 if request.form.get('notifications') == 'on' else 0
-
-            # Determine which column to use based on role
-            if role == 'seeker':
-                cursor.execute("""
-                    INSERT INTO user_settings (seeker_id, font_size, notifications)
-                    VALUES (%s, %s, %s)
-                    ON DUPLICATE KEY UPDATE
-                    font_size = VALUES(font_size),
-                    notifications = VALUES(notifications)
-                """, (user_id, font_size, notifications))
-            elif role == 'publisher':
-                cursor.execute("""
-                    INSERT INTO user_settings (publisher_id, font_size, notifications)
-                    VALUES (%s, %s, %s)
-                    ON DUPLICATE KEY UPDATE
-                    font_size = VALUES(font_size),
-                    notifications = VALUES(notifications)
-                """, (user_id, font_size, notifications))
-            
-            conn.commit()
+            save_user_settings(conn, role, user_id, request.form)
             flash('Settings saved successfully!', 'success')
 
         # GET Request Handling
@@ -827,8 +848,17 @@ def inject_settings():
 
 @views.route('/update_settings', methods=['POST'])
 def update_settings():
-    # TODO: Implement settings update logic
-    pass
+    if 'user_id' not in session or 'role' not in session:
+        return redirect(url_for('auth.login'))
+
+    conn = mysql.connection
+    try:
+        save_user_settings(conn, session['role'], session['user_id'], request.form)
+        flash('Settings saved successfully!', 'success')
+    except Exception as e:
+        conn.rollback()
+        flash(f'Error processing settings: {str(e)}', 'danger')
+    return redirect(url_for('views.setting'))
 
 
 @views.route('/postjobs', methods=['GET', 'POST'])
@@ -950,6 +980,24 @@ def delete_job():
 
 
 
+def notify_publisher_of_application(cursor, seeker_id, job_id):
+    cursor.execute("""
+        SELECT p.PublisherID, j.jobtitle
+        FROM job j
+        JOIN jobpublisher p ON j.PublisherID = p.PublisherID
+        LEFT JOIN user_settings s ON s.publisher_id = p.PublisherID
+        WHERE j.JobID = %s AND COALESCE(s.notifications, 1) = 1
+    """, (job_id,))
+    recipient = cursor.fetchone()
+    if not recipient:
+        return
+    publisher_id, job_title = recipient
+    cursor.execute("""
+        INSERT INTO notifications (sender_id, receiver_id, receiver_role, job_id, message, status, type)
+        VALUES (%s, %s, 'publisher', %s, %s, 'unread', 'apply')
+    """, (seeker_id, publisher_id, job_id, f'New application received for your job: {job_title}'))
+
+
 @views.route('/apply_job', methods=['POST'])
 def apply_job():
     import logging
@@ -980,7 +1028,10 @@ def apply_job():
             INSERT INTO applyto (seekerID, jobID, applytodate) 
             VALUES (%s, %s, CURDATE())
         """, (seeker_id, job_id))
-        
+
+        if session.get('role') == 'seeker':
+            notify_publisher_of_application(cur, seeker_id, job_id)
+
         mysql.connection.commit()
         cur.close()
         flash('Application submitted successfully!', 'success')

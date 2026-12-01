@@ -5,6 +5,7 @@ import MySQLdb
 import pytest
 
 from website import auth
+from website.passwords import is_password_hash, password_matches
 
 PHONE_NUMBER = "0790000000"
 EMAIL = "TEST_person@example.com"
@@ -20,50 +21,18 @@ PHONE_TAKEN_IN_ENGLISH = "This phone number is already registered"
 PHONE_TAKEN_IN_ARABIC = "رقم الهاتف هذا مسجل بالفعل"
 
 
-class FakeDatabase:
-    def __init__(self):
-        self.registered = set()
-        self.insert_error = None
-        self.registered_during_insert = set()
-        self.inserted_tables = []
-        self.committed = False
-        self.rolled_back = False
-        self.lastrowid = 7
-        self.connection = self
-        self.found = None
-
-    def cursor(self):
-        return self
-
-    def close(self):
-        pass
-
-    def commit(self):
-        self.committed = True
-
-    def rollback(self):
-        self.rolled_back = True
-
-    def execute(self, query, parameters=()):
-        insert = re.search(r"INSERT INTO (\w+)", query)
-        if insert:
-            if self.insert_error:
-                self.registered |= self.registered_during_insert
-                raise self.insert_error
-            self.inserted_tables.append(insert.group(1))
-            return
-        table = re.search(r"FROM (\w+)", query).group(1)
-        self.found = (parameters[0],) if (table, parameters[0]) in self.registered else None
-
-    def fetchone(self):
-        return self.found
+def register(database, table, **values):
+    database.add(table, **{"fname": "TEST_Other", **values})
 
 
-@pytest.fixture
-def database(monkeypatch):
-    fake_database = FakeDatabase()
-    monkeypatch.setattr(auth, "mysql", fake_database)
-    return fake_database
+def registered_accounts(database):
+    return [table for table in ("jobseeker", "jobpublisher") for _ in database.rows(f"SELECT 1 FROM {table}")]
+
+
+def fail_insert(database, error, table="jobseeker", **values):
+    database.insert_error = error
+    if values:
+        database.before_insert_error = lambda: register(database, table, **values)
 
 
 def submit_sign_up(client, role):
@@ -101,55 +70,54 @@ def assert_form_shows_phone_is_taken(response):
 @pytest.mark.parametrize("registered_table", ["jobseeker", "jobpublisher"])
 def test_registered_phone_number_returns_the_filled_form(client, database, role, registered_table):
     submit_sign_up(client, role)
-    database.registered = {(registered_table, PHONE_NUMBER)}
-    database.insert_error = DUPLICATE_ENTRY if registered_table == f"job{role}" else None
+    register(database, registered_table, phoneNumber=PHONE_NUMBER)
     response = submit_contact_details(client, role)
     assert_form_shows_phone_is_taken(response)
-    assert database.inserted_tables == []
+    assert registered_accounts(database) == [registered_table]
+    assert database.rows("SELECT email FROM pending_signups") == [(EMAIL,)]
     with client.session_transaction() as session:
-        assert session["basic_info"]["email"] == EMAIL
         assert "user_id" not in session
 
 
 @pytest.mark.parametrize("role", ["seeker", "publisher"])
 def test_phone_number_taken_during_insert_returns_the_filled_form(client, database, role):
     submit_sign_up(client, role)
-    database.insert_error = DUPLICATE_ENTRY
-    database.registered_during_insert = {("jobseeker", PHONE_NUMBER)}
+    other_table = "jobpublisher" if role == "seeker" else "jobseeker"
+    fail_insert(database, DUPLICATE_ENTRY, other_table, phoneNumber=PHONE_NUMBER)
     assert_form_shows_phone_is_taken(submit_contact_details(client, role))
-    assert database.rolled_back
-    assert not database.committed
+    assert registered_accounts(database) == [other_table]
 
 
 @pytest.mark.parametrize("role", ["seeker", "publisher"])
-def test_email_taken_during_insert_shows_the_email_message(client, database, role):
+def test_email_taken_during_insert_shows_the_email_message(client, database, monkeypatch, role):
     submit_sign_up(client, role)
-    database.insert_error = DUPLICATE_ENTRY
-    database.registered_during_insert = {("jobseeker", EMAIL)}
+    fail_insert(database, DUPLICATE_ENTRY, email=EMAIL)
+    rollbacks = []
+    monkeypatch.setattr(database, "rollback", lambda: rollbacks.append(True))
     response = submit_contact_details(client, role)
     assert response.status_code == 200
     assert auth.EMAIL_ALREADY_REGISTERED in response.get_data(as_text=True)
-    assert database.rolled_back
+    assert rollbacks
 
 
 def test_other_integrity_errors_are_not_reported_as_duplicates(client, database):
     client.application.config["PROPAGATE_EXCEPTIONS"] = True
     submit_sign_up(client, "publisher")
-    database.insert_error = MySQLdb.IntegrityError(1048, "Column cannot be null")
+    fail_insert(database, MySQLdb.IntegrityError(1048, "Column cannot be null"))
     with pytest.raises(MySQLdb.IntegrityError):
         submit_contact_details(client, "publisher")
 
 
 def test_seeker_form_keeps_the_selected_disability_type(client, database):
     submit_sign_up(client, "seeker")
-    database.registered = {("jobseeker", PHONE_NUMBER)}
+    register(database, "jobseeker", phoneNumber=PHONE_NUMBER)
     page = submit_contact_details(client, "seeker").get_data(as_text=True)
     assert re.search(r'<option value="mobility"\s+selected', page)
 
 
 @pytest.mark.parametrize("registered_table", ["jobseeker", "jobpublisher"])
 def test_registered_email_keeps_its_message(client, database, registered_table):
-    database.registered = {(registered_table, EMAIL)}
+    register(database, registered_table, email=EMAIL)
     response = submit_sign_up(client, "seeker")
     assert response.headers["Location"] == "/signup"
     page = client.get("/signup").get_data(as_text=True)
@@ -165,7 +133,15 @@ def test_successful_sign_up_redirects_to_the_dashboard(client, database, role, t
     response = submit_contact_details(client, role)
     assert response.status_code == 302
     assert response.headers["Location"] == dashboard
-    assert database.inserted_tables == [table]
-    assert database.committed
+    assert registered_accounts(database) == [table]
     with client.session_transaction() as session:
-        assert (session["user_id"], session["role"]) == (7, role)
+        assert (session["user_id"], session["role"]) == (1, role)
+
+
+@pytest.mark.parametrize(("role", "table"), [("seeker", "jobseeker"), ("publisher", "jobpublisher")])
+def test_sign_up_stores_a_hash_of_the_password(client, database, role, table):
+    submit_sign_up(client, role)
+    submit_contact_details(client, role)
+    [(stored_password,)] = database.rows(f"SELECT password FROM {table}")
+    assert is_password_hash(stored_password)
+    assert password_matches(stored_password, "Str0ng!Pass")
