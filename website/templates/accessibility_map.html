@@ -115,7 +115,11 @@
 <div id="loading">جارٍ تحميل المراكز...</div>
 <div id="directions-panel"></div>
 
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAtdrNZT1dNgQLDT6wy_ZZsLil795tupKw&libraries=places&callback=initMap" async defer></script>
+{% if google_maps_browser_key %}
+<script src="https://maps.googleapis.com/maps/api/js?key={{ google_maps_browser_key }}&libraries=places&callback=initMap" async defer></script>
+{% else %}
+<p role="status">The map is not available. الخريطة غير متاحة.</p>
+{% endif %}
 <script src="https://unpkg.com/@googlemaps/markerclustererplus/dist/index.min.js"></script>
 <script src="{{ url_for('static', filename='js/accessible_places_layer.js') }}"></script>
 

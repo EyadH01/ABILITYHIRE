@@ -38,6 +38,8 @@ def create_app():
         app.config['MYSQL_PASSWORD'] = os.environ.get('MYSQL_PASSWORD', '1234')
         app.config['MYSQL_DB'] = os.environ.get('MYSQL_DB', 'abilityhire')
 
+    app.config['GOOGLE_MAPS_BROWSER_KEY'] = os.environ.get('GOOGLE_MAPS_BROWSER_KEY', '')
+
     # Babel configuration
     app.config['BABEL_DEFAULT_LOCALE'] = 'en'
     app.config['BABEL_SUPPORTED_LOCALES'] = ['en', 'ar']

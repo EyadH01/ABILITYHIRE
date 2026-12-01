@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, redirect, url_for, session, flash, request
+from flask import Blueprint, current_app, render_template, redirect, url_for, session, flash, request
 import MySQLdb
 from . import mysql  
 from .accessible_locations_filters import disabilities_served, location_conditions, parse_location_filters
@@ -250,6 +250,10 @@ def favorites():
         flash(f"Error loading favorites: {str(e)}", "danger")
         print(f"Error loading favorites: {str(e)}")
         return redirect(url_for('views.home'))
+
+@views.app_context_processor
+def inject_google_maps_browser_key():
+    return {'google_maps_browser_key': current_app.config['GOOGLE_MAPS_BROWSER_KEY']}
 
 @views.app_context_processor
 def inject_unread_notifications():

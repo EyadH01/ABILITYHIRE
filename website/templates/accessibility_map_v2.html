@@ -232,8 +232,12 @@
     }
   </script>
 
+  {% if google_maps_browser_key %}
   <script async defer
-    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDD2fG9hoxvssB17d1w2oOrtzJLXE9dIo8&libraries=geometry&callback=initMap">
+    src="https://maps.googleapis.com/maps/api/js?key={{ google_maps_browser_key }}&libraries=geometry&callback=initMap">
   </script>
+  {% else %}
+  <p role="status">The map is not available. الخريطة غير متاحة.</p>
+  {% endif %}
 </body>
 </html>

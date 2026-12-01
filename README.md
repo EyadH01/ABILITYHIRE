@@ -66,6 +66,7 @@ If `python main.py` reports a missing `libmysqlclient`, install `libmariadb-dev`
 | `SECRET_KEY` | Flask session key |
 | `MYSQL_HOST`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DB` | Local MySQL connection |
 | `DATABASE_URL` | Optional. Overrides the MySQL settings in production |
+| `GOOGLE_MAPS_BROWSER_KEY` | Browser key for the Maps JavaScript API, restricted to your website addresses. Without it, the map pages show a message instead of the map |
 | `GOOGLE_PLACES_API_KEY` | Optional. Server key for Places API (New). Without it, all categories come from OpenStreetMap |
 
 **Existing database:** apply new files in `Database/migrations/` in order, once each, before starting the new version:
