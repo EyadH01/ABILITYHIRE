@@ -235,36 +235,36 @@
     <form method="POST" action="{{ url_for('auth.seeker_info') }}" enctype="multipart/form-data">
       <div class="form-group">
         <label id="phone-label">Phone Number</label>
-        <input type="tel" name="phone" required>
+        <input type="tel" name="phone" value="{{ request.form.get('phone', '') }}" required>
       </div>
       <div class="form-group">
         <label id="address-label">Address</label>
-        <input type="text" name="address" required>
+        <input type="text" name="address" value="{{ request.form.get('address', '') }}" required>
       </div>
       <div class="form-group">
         <label id="city-label">City</label>
-        <input type="text" name="city" required>
+        <input type="text" name="city" value="{{ request.form.get('city', '') }}" required>
       </div>
       <div class="form-group">
         <label id="country-label">Country</label>
-        <input type="text" name="country" required>
+        <input type="text" name="country" value="{{ request.form.get('country', '') }}" required>
       </div>
       <div class="form-group">
         <label id="gender-label">Gender:</label>
         <div class="gender-options">
-          <label><input type="radio" name="gender" value="male" required> <span id="male-label">Male</span></label>
-          <label><input type="radio" name="gender" value="female"> <span id="female-label">Female</span></label>
+          <label><input type="radio" name="gender" value="male" {{ 'checked' if request.form.get('gender') == 'male' }} required> <span id="male-label">Male</span></label>
+          <label><input type="radio" name="gender" value="female" {{ 'checked' if request.form.get('gender') == 'female' }}> <span id="female-label">Female</span></label>
         </div>
       </div>
       <div class="form-group">
         <label for="disabilityType">Disability Type:</label>
         <select name="disabilityType" id="disabilityType" required>
           <option value="" disabled selected>Select your disability type</option>
-          <option value="visual">Visual</option>
-          <option value="hearing">Hearing</option>
-          <option value="mobility">Mobility</option>
-          <option value="cognitive">Cognitive</option>
-          <option value="other">Other</option>
+          <option value="visual" {{ 'selected' if request.form.get('disabilityType') == 'visual' }}>Visual</option>
+          <option value="hearing" {{ 'selected' if request.form.get('disabilityType') == 'hearing' }}>Hearing</option>
+          <option value="mobility" {{ 'selected' if request.form.get('disabilityType') == 'mobility' }}>Mobility</option>
+          <option value="cognitive" {{ 'selected' if request.form.get('disabilityType') == 'cognitive' }}>Cognitive</option>
+          <option value="other" {{ 'selected' if request.form.get('disabilityType') == 'other' }}>Other</option>
         </select>
       </div>
       <div class="form-group">

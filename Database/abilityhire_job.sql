@@ -28,8 +28,8 @@ CREATE TABLE `job` (
   `Salary` decimal(10,2) NOT NULL,
   `City` varchar(255) NOT NULL,
   `Status` enum('Open','Closed','In Progress') NOT NULL DEFAULT 'Open',
-  `jobtitle` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
-  `jobdescription` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci,
+  `jobtitle` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `jobdescription` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `PublisherID` int NOT NULL,
   `disability_type` varchar(100) DEFAULT NULL,
   PRIMARY KEY (`JobID`),
@@ -38,7 +38,7 @@ CREATE TABLE `job` (
   FULLTEXT KEY `JobTitle` (`jobtitle`),
   FULLTEXT KEY `ft_jobtitle_jobdescription` (`jobtitle`,`jobdescription`),
   CONSTRAINT `fk_job_publisher` FOREIGN KEY (`PublisherID`) REFERENCES `jobpublisher` (`PublisherID`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=78 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=78 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --

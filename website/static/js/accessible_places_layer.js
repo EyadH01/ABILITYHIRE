@@ -12,6 +12,8 @@ const ACCESSIBLE_FEATURE_LABELS = {
     wheelchair_restroom: { en: "Accessible restroom", ar: "دورة مياه مهيأة" },
     wheelchair_seating: { en: "Wheelchair seating", ar: "جلوس للكراسي المتحركة" },
     wheelchair_parking: { en: "Accessible parking", ar: "موقف مهيأ" },
+    wheelchair_limited: { en: "Partly wheelchair accessible", ar: "مهيأ جزئياً للكراسي المتحركة" },
+    rehabilitation_services: { en: "Rehabilitation services", ar: "خدمات تأهيل" },
     elevator: { en: "Elevator", ar: "مصعد" },
     ramp: { en: "Wheelchair ramp", ar: "منحدر للكراسي" },
     accessible_toilet: { en: "Accessible toilet", ar: "دورة مياه مهيأة" },
@@ -22,6 +24,7 @@ const ACCESSIBLE_FEATURE_LABELS = {
 function addAccessiblePlacesLayer(map, getLanguage) {
     const markersByCategory = {};
     const lastLoadedCenter = {};
+    const labelTexts = [];
     const infoWindow = new google.maps.InfoWindow();
     const panel = document.createElement("div");
     panel.className = "accessible-places-panel";
@@ -91,9 +94,20 @@ function addAccessiblePlacesLayer(map, getLanguage) {
         checkbox.type = "checkbox";
         checkbox.dataset.category = category;
         checkbox.addEventListener("change", () => (checkbox.checked ? load(category, true) : clear(category)));
-        row.append(checkbox, " ", label(entry));
+        const labelText = document.createElement("span");
+        labelTexts.push({ labelText, entry });
+        row.append(checkbox, " ", labelText);
         panel.appendChild(row);
     });
+
+    function updateLabels() {
+        labelTexts.forEach(({ labelText, entry }) => {
+            labelText.textContent = label(entry);
+        });
+    }
+
+    updateLabels();
+    new MutationObserver(updateLabels).observe(document.body, { attributes: true, attributeFilter: ["dir"] });
 
     map.addListener("idle", () => {
         panel.querySelectorAll("input:checked").forEach(checkbox => load(checkbox.dataset.category));

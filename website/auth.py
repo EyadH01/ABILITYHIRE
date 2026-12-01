@@ -9,8 +9,37 @@ import smtplib
 from werkzeug.security import generate_password_hash, check_password_hash
 import random
 import time
+from MySQLdb import IntegrityError
 
 auth = Blueprint('auth', __name__)
+
+DUPLICATE_ENTRY_ERROR_CODE = 1062
+EMAIL_ALREADY_REGISTERED = 'Email already exists. Please use a different email or login.'
+PHONE_NUMBER_ALREADY_REGISTERED = (
+    'This phone number is already registered. Please use a different number or login. '
+    'رقم الهاتف هذا مسجل بالفعل. يرجى استخدام رقم آخر أو تسجيل الدخول.'
+)
+
+
+def is_phone_number_registered(phone_number):
+    cur = mysql.connection.cursor()
+    cur.execute("SELECT phoneNumber FROM jobseeker WHERE phoneNumber = %s", (phone_number,))
+    seeker_phone_number = cur.fetchone()
+    cur.execute("SELECT phoneNumber FROM jobpublisher WHERE phoneNumber = %s", (phone_number,))
+    publisher_phone_number = cur.fetchone()
+    cur.close()
+    return bool(seeker_phone_number or publisher_phone_number)
+
+
+def is_duplicate_entry(error):
+    return isinstance(error, IntegrityError) and error.args[0] == DUPLICATE_ENTRY_ERROR_CODE
+
+
+def already_registered_message(phone_number):
+    if is_phone_number_registered(phone_number):
+        return PHONE_NUMBER_ALREADY_REGISTERED
+    return EMAIL_ALREADY_REGISTERED
+
 
 def is_strong_password(password):
     # Password must be at least 8 characters, include uppercase, lowercase, number, and special character
@@ -274,7 +303,7 @@ def signup():
         cur.close()
 
         if seeker_email or publisher_email:
-            flash('Email already exists. Please use a different email or login.', 'danger')
+            flash(EMAIL_ALREADY_REGISTERED, 'danger')
             return redirect(url_for('auth.signup'))
         # Store in session
         session['basic_info'] = {
@@ -325,6 +354,10 @@ def seeker_info():
             disability_type = request.form.get('disabilityType')
             document_data = file.read()
 
+            if is_phone_number_registered(phone):
+                flash(PHONE_NUMBER_ALREADY_REGISTERED, 'danger')
+                return render_template('seekerinfo.html')
+
             # Get session data
             basic_info = session['basic_info']
             
@@ -360,6 +393,9 @@ def seeker_info():
 
         except Exception as e:
             mysql.connection.rollback()
+            if is_duplicate_entry(e):
+                flash(already_registered_message(request.form.get('phone')), 'danger')
+                return render_template('seekerinfo.html')
             flash(f'Registration failed: {str(e)}', 'danger')
             return redirect(url_for('auth.signup'))
 
@@ -380,6 +416,10 @@ def publisher_info():
         country = request.form.get('country')
         gender = request.form.get('gender')
 
+        if is_phone_number_registered(phone):
+            flash(PHONE_NUMBER_ALREADY_REGISTERED, 'danger')
+            return render_template('publisherinfo.html')
+
         fname = session['basic_info']['first_name']
         lname = session['basic_info']['last_name']
         email = session['basic_info']['email']
@@ -387,10 +427,18 @@ def publisher_info():
 
         cursor = mysql.connection.cursor()
 
-        cursor.execute("""
-            INSERT INTO jobpublisher (fname, lname, email, password, phoneNumber, address, city, country, gender)
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
-        """, (fname, lname, email, password, phone, address, city, country, gender))
+        try:
+            cursor.execute("""
+                INSERT INTO jobpublisher (fname, lname, email, password, phoneNumber, address, city, country, gender)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+            """, (fname, lname, email, password, phone, address, city, country, gender))
+        except IntegrityError as error:
+            mysql.connection.rollback()
+            cursor.close()
+            if not is_duplicate_entry(error):
+                raise
+            flash(already_registered_message(phone), 'danger')
+            return render_template('publisherinfo.html')
 
         mysql.connection.commit()
 

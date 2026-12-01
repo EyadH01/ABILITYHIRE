@@ -394,7 +394,7 @@ def notifications():
         return render_template('notifications.html', notifications=notifications)
     except Exception as e:
         flash(f"Error loading notifications: {str(e)}", "danger")
-        return redirect(url_for('home'))
+        return redirect(url_for('views.home'))
 
 @views.route('/notifications/mark_all_read', methods=['POST'])
 def mark_all_read():
