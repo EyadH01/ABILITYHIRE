@@ -1,4 +1,6 @@
 import { useState, type ReactNode } from "react";
+import { COLOR_FILTER_IDS } from "../accessibility/colorFilterIds";
+import { ColorFilters } from "../accessibility/ColorFilters";
 import { Logo, LogoMark } from "../brand/Logo";
 import { PathScene } from "../brand/PathScene";
 import { Breadcrumbs } from "../components/Breadcrumbs";
@@ -25,6 +27,9 @@ import { TextField } from "../components/TextField";
 import { STATUS_TONES } from "../components/statusTone";
 import { useToasts } from "../components/useToasts";
 import { usePageTitle } from "../layout/usePageTitle";
+import { PLACE_CATEGORY_IDS } from "../places/placeCategories";
+import { PlaceLegend } from "../places/PlaceLegend";
+import { PlaceMarker } from "../places/PlaceMarker";
 import { usePreferences } from "../preferences/usePreferences";
 import { SAMPLE_CITIES, SAMPLE_JOBS, SAMPLE_PLACE, SWATCHES } from "./samples";
 
@@ -118,6 +123,45 @@ function Foundations() {
         </div>
       </Section>
     </>
+  );
+}
+
+function ColorVisionSection() {
+  const [filter, setFilter] = useState("none");
+  return (
+    <Section title="Categories and color vision">
+      <ColorFilters />
+      <div className="max-w-sm">
+        <Select
+          label="Show as seen with"
+          value={filter}
+          onChange={(event) => setFilter(event.target.value)}
+          options={["none", ...COLOR_FILTER_IDS].map((id) => ({
+            value: id,
+            label: id === "none" ? "Full color vision" : id,
+          }))}
+        />
+      </div>
+      <div
+        data-testid="color-vision-sample"
+        className="grid gap-6 bg-page p-4"
+        style={{ filter: filter === "none" ? undefined : `url(#color-filter-${filter})` }}
+      >
+        <PlaceLegend />
+        <div className="flex flex-wrap items-center gap-6">
+          {PLACE_CATEGORY_IDS.map((category) => (
+            <PlaceMarker key={category} category={category} isSelected className="size-10" />
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-3">
+          {STATUS_TONES.map((tone) => (
+            <StatusPill key={tone} tone={tone}>
+              {tone}
+            </StatusPill>
+          ))}
+        </div>
+      </div>
+    </Section>
   );
 }
 
@@ -294,6 +338,7 @@ export default function DesignPage() {
         <ThemeControls />
       </div>
       <Foundations />
+      <ColorVisionSection />
       <ActionComponents />
       <FormComponents />
       <ContentComponents />

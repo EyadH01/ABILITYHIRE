@@ -71,7 +71,45 @@ Screenshots of the home page and the style guide in every theme, at 1440 and 360
 - Large backgrounds (`page`, `surface`, `surface-raised`, `band`) have a limit on their color strength, measured as OKLCH chroma: 0.02 in light and dark, 0.01 in calm. Chroma is used instead of HSL saturation because HSL calls an almost white color fully saturated. The old hero background measures more than four times the limit. The high-contrast themes have no limit.
 - The dark and calm themes use no pure black or white for backgrounds and text.
 
-`npm run test` fails when a value crosses a limit. Measured ratios (print them again with `node scripts/contrast.mjs`):
+`npm run test` fails when a value crosses a limit. Print every table again with `node scripts/contrast.mjs`.
+
+### Categories and color vision
+
+Map categories and status tones start from the hues of the Okabe-Ito palette (blue, sky blue, bluish green, vermillion, reddish purple, orange, grey) and are muted to fit each theme. Their lightness was chosen so that every pair stays apart with every type of color vision.
+
+- **Threshold:** every pair in a group differs by at least 12 (CIEDE2000) with full color vision, protanopia, deuteranopia and tritanopia. The simulation uses the Machado 2009 matrices at full strength, in linear light. Markers also reach 3:1 against every background and against their icon.
+- **Never color alone:** every category has its own icon, its own shape and a text label. Hospital square, clinic circle, rehabilitation hexagon, restaurant diamond, hotel pentagon, shop octagon, street feature triangle. Status pills always have an icon and text.
+- **Markers** have a light and a dark outline, so one of them shows on any map. Selection changes the size and the outline, not the color.
+- In grayscale some colors share a lightness. Shape, icon and label tell them apart.
+- The style guide shows all of it as seen with each type of color vision.
+
+| Color | light | dark | calm | light high contrast | dark high contrast |
+|---|---|---|---|---|---|
+| `category-hospitals` | #122a6b | #69aee8 | #3e5d7e | #031c77 | #689bf1 |
+| `category-clinics` | #2982b9 | #a3ebff | #00374c | #0076ae | #43deff |
+| `category-rehabilitation` | #1f7047 | #269076 | #5e8669 | #00663c | #90c49d |
+| `category-restaurants` | #732410 | #d7925c | #7a513b | #901c0a | #e27f4c |
+| `category-hotels` | #8e4477 | #ab6ba3 | #9e748d | #a93a7a | #c793b7 |
+| `category-shops` | #8f7300 | #f2d985 | #4c2e0c | #907300 | #f8c75c |
+| `category-street` | #4a4a4a | #a1a1a2 | #585859 | #45444c | #d5d5d6 |
+| `success` | #13724c | #9bf3ce | #466b59 | #005940 | #86fac7 |
+| `info` | #00467b | #8cb4f2 | #283a58 | #002c79 | #6bb3fd |
+| `warning` | #864f00 | #e5c781 | #65452a | #7c4500 | #f4cc68 |
+| `danger` | #671c22 | #e0908c | #3f1a14 | #5f0004 | #fb918a |
+| `neutral` | #48454b | #b6b5ba | #404042 | #302f37 | #c0bec4 |
+
+Smallest difference between any two colors of a group:
+
+| Theme | full color vision | protanopia | deuteranopia | tritanopia |
+|---|---|---|---|---|
+| light | 19.5 | 12.9 | 12.7 | 12.7 |
+| dark | 18.5 | 12.6 | 12.9 | 13.5 |
+| calm | 13.2 | 12.6 | 12.8 | 12.7 |
+| light high contrast | 20.6 | 12.8 | 12.8 | 12.8 |
+| dark high contrast | 22.3 | 12.8 | 12.7 | 12.7 |
+| calm high contrast | 20.6 | 12.8 | 12.8 | 12.8 |
+
+### Contrast
 
 | Pair | light | dark | calm | light high contrast | dark high contrast | calm high contrast |
 |---|---|---|---|---|---|---|
@@ -81,38 +119,38 @@ Screenshots of the home page and the style guide in every theme, at 1440 and 360
 | `border` on `page` | 4.9 | 6.0 | 5.1 | 21.0 | 21.0 | 21.0 |
 | `brand` on `page` | 6.8 | 8.8 | 6.2 | 17.2 | 14.7 | 17.2 |
 | `heading` on `page` | 9.4 | 11.7 | 11.3 | 21.0 | 21.0 | 21.0 |
-| `success` on `page` | 6.8 | 9.6 | 6.7 | 12.0 | 16.8 | 12.0 |
-| `info` on `page` | 6.8 | 9.7 | 6.9 | 13.1 | 13.5 | 13.1 |
-| `warning` on `page` | 7.1 | 10.1 | 6.8 | 12.7 | 16.3 | 12.7 |
-| `danger` on `page` | 7.3 | 9.2 | 7.3 | 11.9 | 12.9 | 11.9 |
-| `neutral` on `page` | 7.6 | 9.3 | 7.0 | 21.0 | 21.0 | 21.0 |
+| `success` on `page` | 5.6 | 12.9 | 5.4 | 8.4 | 16.5 | 8.4 |
+| `info` on `page` | 9.2 | 8.0 | 10.4 | 12.8 | 9.5 | 12.8 |
+| `warning` on `page` | 6.3 | 10.3 | 7.8 | 7.8 | 13.7 | 7.8 |
+| `danger` on `page` | 11.2 | 6.8 | 14.0 | 14.1 | 9.5 | 14.1 |
+| `neutral` on `page` | 8.9 | 8.3 | 9.4 | 13.2 | 11.4 | 13.2 |
 | `text` on `surface` | 13.1 | 12.5 | 10.6 | 21.0 | 21.0 | 21.0 |
 | `text-muted` on `surface` | 6.4 | 8.4 | 6.1 | 21.0 | 21.0 | 21.0 |
 | `link` on `surface` | 7.1 | 8.5 | 6.6 | 14.8 | 16.9 | 14.8 |
 | `border` on `surface` | 4.6 | 5.4 | 4.8 | 21.0 | 21.0 | 21.0 |
 | `brand` on `surface` | 6.4 | 8.0 | 5.8 | 17.2 | 14.7 | 17.2 |
 | `heading` on `surface` | 8.9 | 10.6 | 10.6 | 21.0 | 21.0 | 21.0 |
-| `success` on `surface` | 6.4 | 8.7 | 6.3 | 12.0 | 16.8 | 12.0 |
-| `info` on `surface` | 6.4 | 8.8 | 6.4 | 13.1 | 13.5 | 13.1 |
-| `warning` on `surface` | 6.7 | 9.1 | 6.4 | 12.7 | 16.3 | 12.7 |
-| `danger` on `surface` | 6.9 | 8.3 | 6.8 | 11.9 | 12.9 | 11.9 |
-| `neutral` on `surface` | 7.1 | 8.4 | 6.6 | 21.0 | 21.0 | 21.0 |
+| `success` on `surface` | 5.3 | 11.7 | 5.1 | 8.4 | 16.5 | 8.4 |
+| `info` on `surface` | 8.6 | 7.2 | 9.8 | 12.8 | 9.5 | 12.8 |
+| `warning` on `surface` | 6.0 | 9.3 | 7.4 | 7.8 | 13.7 | 7.8 |
+| `danger` on `surface` | 10.6 | 6.2 | 13.1 | 14.1 | 9.5 | 14.1 |
+| `neutral` on `surface` | 8.4 | 7.5 | 8.8 | 13.2 | 11.4 | 13.2 |
 | `text` on `surface-raised` | 14.8 | 11.3 | 11.8 | 21.0 | 21.0 | 21.0 |
 | `text-muted` on `surface-raised` | 7.2 | 7.6 | 6.8 | 21.0 | 21.0 | 21.0 |
 | `link` on `surface-raised` | 8.0 | 7.7 | 7.3 | 14.8 | 16.9 | 14.8 |
 | `border` on `surface-raised` | 5.1 | 4.9 | 5.3 | 21.0 | 21.0 | 21.0 |
 | `brand` on `surface-raised` | 7.2 | 7.2 | 6.5 | 17.2 | 14.7 | 17.2 |
 | `heading` on `surface-raised` | 10.0 | 9.6 | 11.8 | 21.0 | 21.0 | 21.0 |
-| `success` on `surface-raised` | 7.2 | 7.9 | 7.0 | 12.0 | 16.8 | 12.0 |
-| `info` on `surface-raised` | 7.2 | 7.9 | 7.2 | 13.1 | 13.5 | 13.1 |
-| `warning` on `surface-raised` | 7.5 | 8.3 | 7.1 | 12.7 | 16.3 | 12.7 |
-| `danger` on `surface-raised` | 7.7 | 7.5 | 7.6 | 11.9 | 12.9 | 11.9 |
-| `neutral` on `surface-raised` | 8.0 | 7.6 | 7.4 | 21.0 | 21.0 | 21.0 |
-| `success` on `success-surface` | 6.3 | 7.4 | 6.3 | 12.0 | 16.8 | 12.0 |
-| `info` on `info-surface` | 6.2 | 7.5 | 6.5 | 13.1 | 13.5 | 13.1 |
-| `warning` on `warning-surface` | 6.6 | 7.8 | 6.4 | 12.7 | 16.3 | 12.7 |
-| `danger` on `danger-surface` | 6.6 | 7.2 | 6.7 | 11.9 | 12.9 | 11.9 |
-| `neutral` on `neutral-surface` | 6.7 | 6.6 | 6.3 | 21.0 | 21.0 | 21.0 |
+| `success` on `surface-raised` | 5.9 | 10.6 | 5.7 | 8.4 | 16.5 | 8.4 |
+| `info` on `surface-raised` | 9.7 | 6.5 | 10.9 | 12.8 | 9.5 | 12.8 |
+| `warning` on `surface-raised` | 6.7 | 8.4 | 8.2 | 7.8 | 13.7 | 7.8 |
+| `danger` on `surface-raised` | 11.9 | 5.6 | 14.6 | 14.1 | 9.5 | 14.1 |
+| `neutral` on `surface-raised` | 9.4 | 6.8 | 9.8 | 13.2 | 11.4 | 13.2 |
+| `success` on `success-surface` | 5.1 | 9.9 | 5.2 | 8.4 | 16.5 | 8.4 |
+| `info` on `info-surface` | 8.4 | 6.2 | 9.8 | 12.8 | 9.5 | 12.8 |
+| `warning` on `warning-surface` | 5.9 | 7.9 | 7.4 | 7.8 | 13.7 | 7.8 |
+| `danger` on `danger-surface` | 10.1 | 5.4 | 12.9 | 14.1 | 9.5 | 14.1 |
+| `neutral` on `neutral-surface` | 7.9 | 5.8 | 8.4 | 13.2 | 11.4 | 13.2 |
 | `text` on `success-surface` | 12.8 | 10.6 | 10.7 | 21.0 | 21.0 | 21.0 |
 | `text` on `info-surface` | 12.7 | 10.7 | 10.6 | 21.0 | 21.0 | 21.0 |
 | `text` on `warning-surface` | 13.0 | 10.7 | 10.6 | 21.0 | 21.0 | 21.0 |
@@ -126,7 +164,7 @@ Screenshots of the home page and the style guide in every theme, at 1440 and 360
 | `on-band-action` on `band-action` | 7.2 | 8.6 | 6.5 | 13.4 | 14.7 | 13.4 |
 | `on-logo` on `logo` | 7.2 | 7.1 | 6.5 | 17.2 | 21.0 | 17.2 |
 | `on-guide` on `guide` | 7.1 | 7.2 | 7.0 | 13.4 | 14.7 | 13.4 |
-| `on-danger` on `danger` | 7.7 | 9.0 | 7.6 | 11.9 | 12.9 | 11.9 |
+| `on-danger` on `danger` | 11.9 | 6.7 | 14.6 | 14.1 | 9.5 | 14.1 |
 | `focus-outer` on `page` | 8.7 | 10.6 | 8.0 | 21.0 | 14.7 | 21.0 |
 | `focus-outer` on `surface` | 8.2 | 9.6 | 7.6 | 21.0 | 14.7 | 21.0 |
 | `focus-outer` on `focus-inner` | 9.3 | 10.6 | 8.4 | 13.4 | 14.7 | 13.4 |

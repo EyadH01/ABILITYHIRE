@@ -23,16 +23,16 @@
   --link: #62437f;
   --focus-inner: #ffffff;
   --focus-outer: #563b72;
-  --success: #2c6146;
+  --success: #13724c;
   --success-surface: #e7f1eb;
-  --info: #335a80;
+  --info: #00467b;
   --info-surface: #e8eff6;
-  --warning: #6d500f;
+  --warning: #864f00;
   --warning-surface: #f9f0da;
-  --danger: #8f3248;
+  --danger: #671c22;
   --danger-surface: #f8e9ec;
   --on-danger: #ffffff;
-  --neutral: #574c61;
+  --neutral: #48454b;
   --neutral-surface: #edeaf0;
   --hair-dark: #352a3d;
   --hair-brown: #7f5f3e;
@@ -51,6 +51,14 @@
   --skin-medium: #b98760;
   --skin-light: #deb899;
   --scrim: rgb(46 36 55 / 50%);
+  --category-hospitals: #122a6b;
+  --category-clinics: #2982b9;
+  --category-rehabilitation: #1f7047;
+  --category-restaurants: #732410;
+  --category-hotels: #8e4477;
+  --category-shops: #8f7300;
+  --category-street: #4a4a4a;
+  --on-category: #ffffff;
 }
 
 [data-theme="dark"] {
@@ -78,16 +86,16 @@
   --link: #cfb9e3;
   --focus-inner: #1f1c22;
   --focus-outer: #d8c7e8;
-  --success: #9bcfb1;
+  --success: #9bf3ce;
   --success-surface: #25352c;
-  --info: #a9c8e6;
+  --info: #8cb4f2;
   --info-surface: #253240;
-  --warning: #e3c584;
+  --warning: #e5c781;
   --warning-surface: #39301d;
-  --danger: #eab0bb;
+  --danger: #e0908c;
   --danger-surface: #43282f;
   --on-danger: #2c1a1f;
-  --neutral: #c6becd;
+  --neutral: #b6b5ba;
   --neutral-surface: #3b3541;
   --hair-dark: #4a3f52;
   --hair-brown: #8a6b4b;
@@ -95,6 +103,14 @@
   --cane-edge: #8d8397;
   --wheelchair: #b9aec3;
   --scrim: rgb(12 10 14 / 66%);
+  --category-hospitals: #69aee8;
+  --category-clinics: #a3ebff;
+  --category-rehabilitation: #269076;
+  --category-restaurants: #d7925c;
+  --category-hotels: #ab6ba3;
+  --category-shops: #f2d985;
+  --category-street: #a1a1a2;
+  --on-category: #1f1c22;
 }
 
 [data-theme="calm"] {
@@ -121,16 +137,16 @@
   --link: #574f66;
   --focus-inner: #faf9f7;
   --focus-outer: #4e475b;
-  --success: #3f5c4d;
+  --success: #466b59;
   --success-surface: #ebefec;
-  --info: #44566a;
+  --info: #283a58;
   --info-surface: #ebeef1;
-  --warning: #62533a;
+  --warning: #65452a;
   --warning-surface: #f1ede4;
-  --danger: #74424c;
+  --danger: #3f1a14;
   --danger-surface: #f1eaeb;
   --on-danger: #faf9f7;
-  --neutral: #55515b;
+  --neutral: #404042;
   --neutral-surface: #e9e7e9;
   --hair-dark: #5a5560;
   --hair-brown: #7d756b;
@@ -149,6 +165,14 @@
   --skin-medium: #b09d8e;
   --skin-light: #cdbfb3;
   --scrim: rgb(54 51 59 / 45%);
+  --category-hospitals: #3e5d7e;
+  --category-clinics: #00374c;
+  --category-rehabilitation: #5e8669;
+  --category-restaurants: #7a513b;
+  --category-hotels: #9e748d;
+  --category-shops: #4c2e0c;
+  --category-street: #585859;
+  --on-category: #faf9f7;
 }
 
 [data-contrast="more"] {
@@ -175,16 +199,16 @@
   --link: #3d0a63;
   --focus-inner: #ffc629;
   --focus-outer: #000000;
-  --success: #00401f;
+  --success: #005940;
   --success-surface: #ffffff;
-  --info: #002f66;
+  --info: #002c79;
   --info-surface: #ffffff;
-  --warning: #4a2c00;
+  --warning: #7c4500;
   --warning-surface: #ffffff;
-  --danger: #750019;
+  --danger: #5f0004;
   --danger-surface: #ffffff;
   --on-danger: #ffffff;
-  --neutral: #000000;
+  --neutral: #302f37;
   --neutral-surface: #ffffff;
   --hair-dark: #1c0f25;
   --hair-brown: #7a4b12;
@@ -202,6 +226,14 @@
   --skin-deep: #7a4a2e;
   --skin-medium: #b9794d;
   --skin-light: #e2b48c;
+  --category-hospitals: #031c77;
+  --category-clinics: #0076ae;
+  --category-rehabilitation: #00663c;
+  --category-restaurants: #901c0a;
+  --category-hotels: #a93a7a;
+  --category-shops: #907300;
+  --category-street: #45444c;
+  --on-category: #ffffff;
 }
 
 [data-theme="dark"][data-contrast="more"] {
@@ -225,15 +257,23 @@
   --link: #ffe685;
   --focus-inner: #000000;
   --focus-outer: #ffd43b;
-  --success: #7dffb0;
+  --success: #86fac7;
   --success-surface: #000000;
-  --info: #a8d4ff;
+  --info: #6bb3fd;
   --info-surface: #000000;
-  --warning: #ffe08a;
+  --warning: #f4cc68;
   --warning-surface: #000000;
-  --danger: #ffb8c4;
+  --danger: #fb918a;
   --danger-surface: #000000;
   --on-danger: #000000;
-  --neutral: #ffffff;
+  --neutral: #c0bec4;
   --neutral-surface: #000000;
+  --category-hospitals: #689bf1;
+  --category-clinics: #43deff;
+  --category-rehabilitation: #90c49d;
+  --category-restaurants: #e27f4c;
+  --category-hotels: #c793b7;
+  --category-shops: #f8c75c;
+  --category-street: #d5d5d6;
+  --on-category: #000000;
 }

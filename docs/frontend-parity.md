@@ -202,13 +202,13 @@ Job details, search, dashboards
 
 ## Color-blind safety (new)
 
-- [ ] Categorical palette based on Okabe-Ito in every theme, documented with its values
+- [x] Categorical palette based on Okabe-Ito in every theme, documented with its values
 - [ ] Every category has an icon, a shape and a label in markers, legends and lists
 - [ ] Markers have an outline that works on light and dark tiles; selection changes size and outline
 - [ ] Charts and progress have patterns or direct labels
 - [ ] Links in text are underlined; focus and errors use shape and text
-- [ ] Test: protanopia, deuteranopia and tritanopia on every pair, with a documented threshold
-- [ ] Test: every legend and marker has an icon, a shape and a label
+- [x] Test: protanopia, deuteranopia and tritanopia on every pair, with a documented threshold
+- [x] Test: every legend and marker has an icon, a shape and a label
 - [ ] Categories stay distinct with each color filter of the accessibility panel
 
 ## Connections (new)

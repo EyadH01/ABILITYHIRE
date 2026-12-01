@@ -145,5 +145,14 @@
   "footer": {
     "line": "لكل قدرة مكان في العمل.",
     "contact": "تواصل معنا"
+  },
+  "placeCategory": {
+    "hospitals": "مستشفيات",
+    "clinics": "عيادات",
+    "rehabilitation_centers": "مراكز تأهيل",
+    "restaurants": "مطاعم",
+    "hotels": "فنادق",
+    "shops": "محلات",
+    "street_features": "منحدرات ومصاعد ودورات مياه ومواقف"
   }
 }

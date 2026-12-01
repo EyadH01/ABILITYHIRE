@@ -38,6 +38,14 @@
   --color-on-danger: var(--on-danger);
   --color-neutral: var(--neutral);
   --color-neutral-surface: var(--neutral-surface);
+  --color-category-hospitals: var(--category-hospitals);
+  --color-category-clinics: var(--category-clinics);
+  --color-category-rehabilitation: var(--category-rehabilitation);
+  --color-category-restaurants: var(--category-restaurants);
+  --color-category-hotels: var(--category-hotels);
+  --color-category-shops: var(--category-shops);
+  --color-category-street: var(--category-street);
+  --color-on-category: var(--on-category);
   --color-scrim: var(--scrim);
   --font-sans: "Readex Pro Variable", "Noto Sans Arabic", system-ui, sans-serif;
   --radius-slab: 0.5rem;

@@ -30,7 +30,7 @@ const JOB: Job = {
 const PLACE: Place = {
   id: 1,
   name: "Center",
-  category: "Clinics",
+  category: "clinics",
   features: ["Ramp", "Elevator"],
   address: "Street 1",
   phoneNumber: "0790000000",
@@ -118,6 +118,7 @@ describe("PlaceCard", () => {
     renderWithApp(<PlaceCard place={PLACE} />);
     expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual(["Ramp", "Elevator"]);
     expect(screen.getByText("1.2 km away")).toBeTruthy();
+    expect(screen.getByText("Clinics")).toBeTruthy();
     await userEvent.click(screen.getByRole("button", { name: "Directions to Center" }));
     await userEvent.click(screen.getByRole("button", { name: "Call Center" }));
     expect(openDirections).toHaveBeenCalledWith(PLACE);

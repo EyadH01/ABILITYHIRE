@@ -137,5 +137,14 @@
   "footer": {
     "line": "Every ability has a place at work.",
     "contact": "Contact"
+  },
+  "placeCategory": {
+    "hospitals": "Hospitals",
+    "clinics": "Clinics",
+    "rehabilitation_centers": "Rehabilitation centers",
+    "restaurants": "Restaurants",
+    "hotels": "Hotels",
+    "shops": "Shops",
+    "street_features": "Ramps, elevators, toilets, parking"
   }
 }

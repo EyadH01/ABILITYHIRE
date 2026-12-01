@@ -34,7 +34,7 @@ export const SAMPLE_JOBS: Job[] = [
 export const SAMPLE_PLACE: Place = {
   id: 1,
   name: "Example rehabilitation center",
-  category: "Rehabilitation centers",
+  category: "rehabilitation_centers",
   features: ["Wheelchair ramp", "Elevator", "Accessible toilet"],
   address: "Example street, Amman",
   phoneNumber: "0790000000",

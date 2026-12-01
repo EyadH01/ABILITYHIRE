@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { COLOR_VISION_TYPES, differenceAsSeenWith, linearChannels } from "./colorVision.mjs";
 
 const TOKENS_FILE = fileURLToPath(new URL("../src/styles/tokens.css", import.meta.url));
 const DARK = '[data-theme="dark"]';
@@ -19,7 +20,19 @@ export const THEMES = {
 };
 
 export const BACKGROUNDS = ["page", "surface", "surface-raised", "band"];
+export const MINIMUM_COLOR_DIFFERENCE = 12;
+const MINIMUM_MARKER_CONTRAST = 3;
 const STATUS_TONES = ["success", "info", "warning", "danger", "neutral"];
+
+const CATEGORY_COLORS = [
+  "hospitals",
+  "clinics",
+  "rehabilitation",
+  "restaurants",
+  "hotels",
+  "shops",
+  "street",
+].map((category) => `category-${category}`);
 
 const PAIRS = [
   ...["page", "surface", "surface-raised"].flatMap((background) =>
@@ -48,12 +61,6 @@ function readLayer(css, selector) {
   const escaped = selector.replace(/[[\]"=:]/g, "\\$&");
   const block = css.match(new RegExp(`(?:^|\\n)${escaped} \\{([^}]*)\\}`))[1];
   return Object.fromEntries([...block.matchAll(/--([\w-]+): (#[0-9a-f]{6});/g)].map((m) => [m[1], m[2]]));
-}
-
-function linearChannels(hex) {
-  return [1, 3, 5]
-    .map((start) => parseInt(hex.slice(start, start + 2), 16) / 255)
-    .map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
 }
 
 function luminance(hex) {
@@ -111,6 +118,68 @@ export function measureBackgroundChroma() {
     );
 }
 
+export function measureMarkerContrast() {
+  return Object.entries(readThemes()).flatMap(([theme, tokens]) =>
+    CATEGORY_COLORS.flatMap((color) =>
+      ["page", "surface", "surface-raised", "on-category"].map((background) => ({
+        theme,
+        color,
+        background,
+        ratio: contrastRatio(tokens[color], tokens[background]),
+        minimum: MINIMUM_MARKER_CONTRAST,
+      })),
+    ),
+  );
+}
+
+export function measureColorDifferences() {
+  return Object.entries(readThemes()).flatMap(([theme, tokens]) =>
+    [CATEGORY_COLORS, STATUS_TONES].flatMap((colors) =>
+      colors.flatMap((first, index) =>
+        colors.slice(index + 1).flatMap((second) =>
+          Object.keys(COLOR_VISION_TYPES).map((vision) => ({
+            theme,
+            first,
+            second,
+            vision,
+            difference: differenceAsSeenWith(tokens[first], tokens[second], vision),
+          })),
+        ),
+      ),
+    ),
+  );
+}
+
+function categoricalTable() {
+  const themes = readThemes();
+  const names = Object.keys(themes).filter((name) => name !== "calm high contrast");
+  return [
+    `| Color | ${names.join(" | ")} |`,
+    `|---|${"---|".repeat(names.length)}`,
+    ...[...CATEGORY_COLORS, ...STATUS_TONES].map(
+      (color) => `| \`${color}\` | ${names.map((name) => themes[name][color]).join(" | ")} |`,
+    ),
+  ].join("\n");
+}
+
+function smallestDifferenceTable() {
+  const differences = measureColorDifferences();
+  const visions = Object.keys(COLOR_VISION_TYPES);
+  const smallest = (theme, vision) =>
+    Math.min(
+      ...differences
+        .filter((row) => row.theme === theme && row.vision === vision)
+        .map((row) => row.difference),
+    ).toFixed(1);
+  return [
+    `| Theme | ${visions.join(" | ")} |`,
+    `|---|${"---|".repeat(visions.length)}`,
+    ...Object.keys(THEMES).map(
+      (theme) => `| ${theme} | ${visions.map((v) => smallest(theme, v)).join(" | ")} |`,
+    ),
+  ].join("\n");
+}
+
 function contrastTable() {
   const rows = measureContrast();
   const themes = Object.keys(THEMES);
@@ -130,5 +199,5 @@ function contrastTable() {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  console.log(contrastTable());
+  console.log([categoricalTable(), smallestDifferenceTable(), contrastTable()].join("\n\n"));
 }

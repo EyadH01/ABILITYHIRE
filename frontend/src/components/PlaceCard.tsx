@@ -2,12 +2,14 @@ import { Navigation, Phone } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { formatDistance } from "../i18n/format";
 import { platform } from "../platform";
+import { PLACE_CATEGORIES, type PlaceCategory } from "../places/placeCategories";
+import { PlaceMarker } from "../places/PlaceMarker";
 import { Button } from "./Button";
 
 export interface Place {
   id: number;
   name: string;
-  category: string;
+  category: PlaceCategory;
   features: string[];
   address: string | null;
   phoneNumber: string | null;
@@ -24,7 +26,10 @@ export function PlaceCard({ place }: { place: Place }) {
         <h3 className="text-xl">
           <bdi>{place.name}</bdi>
         </h3>
-        <p className="text-text-muted">{place.category}</p>
+        <p className="mt-1 flex items-center gap-2 text-text-muted">
+          <PlaceMarker category={place.category} className="size-8 shrink-0" />
+          {t(PLACE_CATEGORIES[place.category].label)}
+        </p>
       </div>
       <dl className="grid gap-2">
         <div>
