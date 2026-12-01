@@ -10,6 +10,8 @@ load_dotenv()
 
 mysql = MySQL()
 
+NATIVE_APP_ORIGINS = ['capacitor://localhost', 'https://localhost']
+
 def create_app():
     app = Flask(__name__)
     app.secret_key = os.environ.get('SECRET_KEY', 'supersecret-key-123')
@@ -57,16 +59,24 @@ def create_app():
 
     mysql.init_app(app)
 
-    # Enable CORS for production domain (update with your Render URL)
-    CORS(app, resources={r"/*": {"origins": ["https://your-app-name.onrender.com"]}})
+    # The native apps and the origins in CORS_ORIGINS may call the API with a bearer token
+    configured_origins = [origin.strip() for origin in os.environ.get('CORS_ORIGINS', '').split(',') if origin.strip()]
+    CORS(app, resources={
+        r"/api/*": {"origins": NATIVE_APP_ORIGINS + configured_origins},
+        r"/notifications/*": {"origins": NATIVE_APP_ORIGINS + configured_origins},
+    })
 
     from .auth import auth
     from .views import views
     from .accessible_places import accessible_places
+    from .api_auth import api_auth
+    from .frontend import frontend
 
     app.register_blueprint(auth)
     app.register_blueprint(views)
     app.register_blueprint(accessible_places)
+    app.register_blueprint(api_auth)
+    app.register_blueprint(frontend)
 
     # Add health check endpoint
     @app.route('/health')

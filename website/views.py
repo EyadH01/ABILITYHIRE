@@ -1,6 +1,7 @@
 from flask import Blueprint, current_app, render_template, redirect, url_for, session, flash, request
 import MySQLdb
 from . import mysql  
+from .api_auth import current_user
 from .accessible_locations_filters import disabilities_served, location_conditions, parse_location_filters
 import base64
 
@@ -89,9 +90,10 @@ def api_accessible_locations():
         except Exception as e:
             logger.error(f"Error fetching accessible locations: {str(e)}")
             return jsonify({'error': str(e)}), 500
-    if 'user_id' not in session:
+    user = current_user()
+    if user is None:
         return jsonify({'error': 'Please sign in to add, edit or delete places'}), 401
-    if session.get('role') not in ('seeker', 'publisher'):
+    if user['role'] not in ('seeker', 'publisher'):
         return jsonify({'error': 'Only job seekers and publishers can add, edit or delete places'}), 403
     if request.method == 'POST':
         try:
@@ -385,15 +387,15 @@ def seekerdashboard():
 
 @views.route('/notifications/count')
 def notifications_count():
-    if 'user_id' not in session:
+    user = current_user()
+    if user is None:
         return jsonify({'unread_count': 0})
-    user_id = session['user_id']
     try:
         cur = mysql.connection.cursor()
         cur.execute("""
             SELECT COUNT(*) FROM notifications
             WHERE receiver_id = %s AND receiver_role = %s AND status = 'unread'
-        """, (user_id, session.get('role')))
+        """, (user['id'], user['role']))
         count = cur.fetchone()[0]
         cur.close()
         return jsonify({'unread_count': count})
@@ -429,16 +431,16 @@ def notifications():
 
 @views.route('/notifications/mark_all_read', methods=['POST'])
 def mark_all_read():
-    if 'user_id' not in session:
+    user = current_user()
+    if user is None:
         return jsonify({'success': False, 'message': 'Unauthorized'}), 401
-    user_id = session['user_id']
     try:
         cur = mysql.connection.cursor()
         cur.execute("""
             UPDATE notifications
             SET status = 'read'
             WHERE receiver_id = %s AND receiver_role = %s AND status = 'unread'
-        """, (user_id, session.get('role')))
+        """, (user['id'], user['role']))
         mysql.connection.commit()
         cur.close()
         return jsonify({'success': True})

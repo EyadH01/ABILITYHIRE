@@ -6,7 +6,8 @@ from datetime import datetime, timedelta
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 import smtplib
-from .passwords import hash_password, hash_stored_password, is_password_hash, password_matches
+from .accounts import find_account_by_password, sign_out_everywhere
+from .passwords import hash_password
 from .pending_accounts import (
     check_otp,
     count_rejected_signup_attempt,
@@ -183,6 +184,7 @@ def reset_password_otp():
             cursor.execute("UPDATE jobseeker SET password = %s WHERE phoneNumber = %s", (password_hash, identifier))
             cursor.execute("UPDATE jobpublisher SET password = %s WHERE phoneNumber = %s", (password_hash, identifier))
         delete_pending_password_resets(cursor, identifier)
+        sign_out_everywhere(cursor, 'email' if is_email else 'phoneNumber', identifier)
         mysql.connection.commit()
         cursor.close()
 
@@ -237,43 +239,17 @@ def login():
         email = request.form['email']
         password = request.form['password']
 
-        cur = mysql.connection.cursor()
-
-        # Try login as Seeker
-        cur.execute("SELECT seekerID, fname, password FROM jobseeker WHERE email = %s", (email,))
-        seeker = cur.fetchone()
-
-        if seeker:
-            seeker_id, seeker_fname, seeker_password = seeker
-            if password_matches(seeker_password, password):
-                if not is_password_hash(seeker_password):
-                    hash_stored_password(cur, 'jobseeker', seeker_id, seeker_password)
-                    mysql.connection.commit()
-                session['user_id'] = seeker_id
-                session['role'] = 'seeker'
-                session['basic_info'] = {'first_name': seeker_fname} 
+        account = find_account_by_password(mysql.connection, email, password)
+        if account:
+            session['user_id'] = account['id']
+            session['role'] = account['role']
+            session['basic_info'] = {'first_name': account['first_name']}
+            if account['role'] == 'seeker':
                 flash("Login successful as Job Seeker!", "success")
-                cur.close()
                 return redirect(url_for('views.seekerdashboard'))
+            flash("Login successful as Publisher!", "success")
+            return redirect(url_for('views.publisher_dashboard'))
 
-        # Try login as Publisher
-        cur.execute("SELECT publisherID, fname, password FROM jobpublisher WHERE email = %s", (email,))
-        publisher = cur.fetchone()
-
-        if publisher:
-            publisher_id, publisher_fname, publisher_password = publisher
-            if password_matches(publisher_password, password):
-                if not is_password_hash(publisher_password):
-                    hash_stored_password(cur, 'jobpublisher', publisher_id, publisher_password)
-                    mysql.connection.commit()
-                cur.close()
-                session['user_id'] = publisher_id
-                session['role'] = 'publisher'
-                session['basic_info'] = {'first_name': publisher_fname}
-                flash("Login successful as Publisher!", "success")
-                return redirect(url_for('views.publisher_dashboard'))
-
-        cur.close()
         flash("Invalid email or password.", "danger")
         return redirect(url_for('auth.login'))
     
@@ -563,6 +539,7 @@ def reset_password_token(token):
             cursor.execute("UPDATE jobpublisher SET password = %s WHERE email = %s", (password_hash, email))
 
         cursor.execute("DELETE FROM password_resets WHERE token = %s", (token,))
+        sign_out_everywhere(cursor, 'email', email)
         mysql.connection.commit()
         cursor.close()
 
