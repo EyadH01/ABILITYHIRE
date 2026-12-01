@@ -75,7 +75,7 @@ If `python main.py` reports a missing `libmysqlclient`, install `libmariadb-dev`
 mysql -u root -p abilityhire < Database/migrations/001_accessible_locations_sources.sql
 ```
 
-**Demo data:** the database starts without accounts. Add fake accounts (`demo.*@example.com`) and jobs, or remove them again:
+**Demo data:** the database starts without accounts and jobs. Add fake seekers and publishers (`demo.*@example.com`) and the jobs of those publishers, or remove them again:
 
 ```bash
 python scripts/seed_demo_data.py      # prints the password of the new accounts

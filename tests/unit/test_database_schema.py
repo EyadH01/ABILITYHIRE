@@ -28,11 +28,15 @@ def test_jobseeker_schema_has_every_column_the_application_uses():
     assert all(f"`{column}`" in schema for column in JOBSEEKER_COLUMNS)
 
 
-@pytest.mark.parametrize("table", ["jobseeker", "jobpublisher"])
-def test_account_schema_contains_no_rows(table):
+@pytest.mark.parametrize("table", ["jobseeker", "jobpublisher", "job"])
+def test_account_and_job_schemas_contain_no_rows(table):
     schema = read_dump(DATABASE_DIRECTORY / f"abilityhire_{table}.sql")
     assert f"CREATE TABLE `{table}`" in schema
     assert "INSERT INTO" not in schema
+
+
+def test_there_is_no_full_database_backup():
+    assert not (DATABASE_DIRECTORY.parent / "database_backup.sql").exists()
 
 
 def test_dumps_use_a_collation_supported_by_mariadb_and_mysql():
